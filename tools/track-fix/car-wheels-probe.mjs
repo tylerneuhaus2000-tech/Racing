@@ -1,0 +1,12 @@
+import { NodeIO } from '@gltf-transform/core'; import { ALL_EXTENSIONS } from '@gltf-transform/extensions'; import { MeshoptDecoder } from 'meshoptimizer';
+await MeshoptDecoder.ready; const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
+const doc = await io.read(process.argv[2]); const node = doc.getRoot().listNodes()[0]; const mesh = node.getMesh(); const S = node.getScale()[0], T = node.getTranslation();
+const L = 4.6; let lenRaw = 0; // Laenge aus EXT_Carpaint
+function comps(prim) { const a = prim.getAttribute('POSITION'); const n = a.getCount(), idx = prim.getIndices().getArray(); const par = new Int32Array(n).map((_, i) => i); const find = x => { while (par[x] !== x) { par[x] = par[par[x]]; x = par[x]; } return x; };
+  for (let t = 0; t < idx.length; t += 3) { const r = find(idx[t]); par[find(idx[t+1])] = r; par[find(idx[t+2])] = r; }
+  const g = new Map(); const e = [0,0,0]; for (let v = 0; v < n; v++) { const r = find(v); a.getElement(v, e); let c = g.get(r); if (!c) g.set(r, c = { n: 0, mn: [1e18,1e18,1e18], mx: [-1e18,-1e18,-1e18], s: [0,0,0] }); c.n++; for (let k = 0; k < 3; k++) { c.mn[k] = Math.min(c.mn[k], e[k]); c.mx[k] = Math.max(c.mx[k], e[k]); c.s[k] += e[k]; } } return [...g.values()]; }
+const prims = mesh.listPrimitives(); const byMat = n => prims.filter(p => p.getMaterial()?.getName() === n);
+let gmn = [1e18,1e18,1e18], gmx = [-1e18,-1e18,-1e18]; for (const p of prims) { const a = p.getAttribute('POSITION'); const mn = a.getMin([0,0,0]), mx = a.getMax([0,0,0]); for (let k = 0; k < 3; k++) { gmn[k] = Math.min(gmn[k], mn[k]); gmx[k] = Math.max(gmx[k], mx[k]); } }
+console.log('accessor normalized?', prims[0].getAttribute('POSITION').getNormalized(), 'componentType', prims[0].getAttribute('POSITION').getComponentType(), 'raw box', gmn, gmx);
+const ext = gmx.map((v, k) => v - gmn[k]); console.log('Rohmasse x,y,z', ext, ' Verhaeltnis zur Laenge(z)', ext.map(v => (v / ext[2] * L).toFixed(2)));
+for (const name of ['EXT_RIM', 'MI_Tyre_Flex_Dry_L', 'EXT_Disc']) for (const p of byMat(name)) { const cs = comps(p).filter(c => c.n > 50); console.log(name, 'Komponenten >50 Vertices:', cs.length); for (const c of cs.slice(0, 12)) console.log('   n', c.n, 'ctr', c.s.map((v, k) => ((v / c.n) - (gmn[k] + gmx[k]) / 2) / ext[2] * L).map(v => v.toFixed(2)).join(','), 'size', c.mx.map((v, k) => ((v - c.mn[k]) / ext[2] * L).toFixed(2)).join('x')); }

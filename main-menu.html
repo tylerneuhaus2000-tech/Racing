@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b10">
+  <title>GRIDLINE – Spielauswahl</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b10;
+      --panel: #111821;
+      --panel-hi: #17212c;
+      --line: #283442;
+      --text: #edf2f6;
+      --muted: #9aa8b5;
+      --red: #ed2634;
+      --mint: #7ce0bb;
+      --gold: #f4c875;
+      font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 78% 13%, #22303a7a, transparent 40%),
+        radial-gradient(ellipse at 14% 85%, #32111660, transparent 34%),
+        var(--bg);
+    }
+    a, button { color: inherit; font: inherit; }
+    .shell { width: min(1280px, calc(100% - 64px)); margin: 0 auto; }
+    .topbar {
+      height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ffffff12;
+    }
+    .brand { display: flex; align-items: center; gap: 13px; text-decoration: none; }
+    .brand-mark {
+      width: 36px; height: 36px; display: grid; place-items: center;
+      border: 1px solid #ed26345c; color: var(--red); font-weight: 950;
+      font-style: italic; transform: skew(-9deg); font-size: 18px;
+    }
+    .brand-name { font-size: 14px; font-weight: 900; letter-spacing: .2em; }
+    .brand-name span { color: var(--red); }
+    .brand-sub { margin-top: 4px; color: #83909d; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; }
+    .top-meta { display: flex; align-items: center; gap: 10px; color: #83909d; font: 700 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 12px #7ce0bb80; }
+    main { padding: 54px 0 34px; }
+    .intro { position: relative; max-width: 860px; margin-bottom: 38px; }
+    .eyebrow { display: flex; align-items: center; gap: 10px; color: var(--red); font: 800 10px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .22em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; display: block; width: 26px; height: 2px; background: currentColor; }
+    h1 { margin: 18px 0 14px; max-width: 820px; font-size: clamp(38px, 5.5vw, 70px); line-height: .99; letter-spacing: -.055em; font-weight: 850; }
+    h1 span { color: #b8c5ce; }
+    .lead { max-width: 610px; color: var(--muted); font-size: 16px; line-height: 1.65; margin: 0; }
+    .mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: stretch; }
+    .mode-card {
+      position: relative; min-height: 300px; overflow: hidden; isolation: isolate;
+      display: flex; flex-direction: column; padding: 26px 28px 24px;
+      background: linear-gradient(145deg, #18232e, #11171f 72%);
+      border: 1px solid var(--line); border-radius: 12px;
+    }
+    .mode-card::after {
+      content: ""; position: absolute; z-index: -1; right: -70px; top: 34px;
+      width: 260px; height: 200px; opacity: .13; border: 1px solid currentColor;
+      border-radius: 48% 52% 40% 60%; transform: rotate(-24deg);
+      box-shadow: 0 0 0 12px #ffffff00, 0 0 0 13px currentColor, 0 0 0 27px #ffffff00, 0 0 0 28px currentColor;
+    }
+    .mode-card.rc { color: #f2f4f5; border-top: 2px solid var(--red); }
+    .mode-card.rc::after { color: var(--red); }
+    .mode-card.tm { color: #f2f4f5; border-top: 2px solid #c99a55; }
+    .mode-card.tm::after { color: #c99a55; right: -100px; top: 54px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .mode-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 9px; color: var(--red); background: #ed263418; border: 1px solid #ed263440; }
+    .tm .mode-icon { color: var(--gold); background: #f4c87512; border-color: #f4c87538; }
+    .mode-icon svg { width: 22px; height: 22px; }
+    .status { display: inline-flex; align-items: center; gap: 7px; border: 1px solid #ffffff20; border-radius: 999px; padding: 7px 10px; color: #aab6c1; font: 800 9px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .1em; text-transform: uppercase; }
+    .status.ready { color: var(--mint); border-color: #7ce0bb38; background: #7ce0bb0b; }
+    .status.planned { color: var(--gold); border-color: #f4c87538; background: #f4c8750b; }
+    .status .dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    h2 { margin: 26px 0 9px; font-size: 27px; letter-spacing: -.03em; }
+    .card-copy { max-width: 440px; margin: 0; color: #a8b3bd; line-height: 1.55; font-size: 14px; }
+    .feature-line { margin: 19px 0 24px; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; color: #c4cdd5; font-size: 11px; }
+    .feature-line li { padding: 6px 9px; border: 1px solid #ffffff14; border-radius: 5px; background: #ffffff05; }
+    .card-actions { margin-top: auto; display: flex; align-items: center; gap: 12px; }
+    .action {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      min-height: 46px; padding: 0 17px; text-decoration: none; cursor: pointer;
+      border: 1px solid #ed2634; border-radius: 6px; background: var(--red);
+      color: #fff; font-size: 12px; font-weight: 850; letter-spacing: .035em;
+      transition: background .16s ease, transform .16s ease, border-color .16s ease;
+    }
+    .action:hover { background: #ff3542; border-color: #ff3542; transform: translateY(-1px); }
+    .action svg { width: 15px; height: 15px; }
+    .action.subtle { border-color: #ffffff28; background: #ffffff08; color: #e0e6eb; }
+    .action.subtle:hover { border-color: #f4c8758c; background: #f4c87512; }
+    .disclosure { border: 0; padding: 8px 0; background: transparent; color: #d2d9de; font-size: 11px; font-weight: 750; cursor: pointer; }
+    .disclosure:hover { color: var(--gold); }
+    .preview { margin-top: 16px; padding: 14px 15px; border: 1px solid #f4c87526; border-radius: 7px; background: #080b107a; color: #c5cdd4; font-size: 12px; line-height: 1.5; }
+    .preview[hidden] { display: none; }
+    .preview strong { display: block; margin-bottom: 8px; color: var(--gold); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .preview ul { margin: 0; padding-left: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px 20px; }
+    .sim-link {
+      margin-top: 20px; padding: 16px 18px; display: flex; align-items: center; gap: 14px;
+      border: 1px solid #ffffff17; border-radius: 9px; background: #ffffff04;
+      color: #d5dde3; text-decoration: none; transition: border-color .16s, background .16s;
+    }
+    .sim-link:hover { border-color: #73849380; background: #ffffff08; }
+    .sim-badge { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 auto; border: 1px solid #ffffff20; border-radius: 7px; color: #b9c8d4; font-size: 14px; }
+    .sim-copy { flex: 1; }
+    .sim-copy b { display: block; margin-bottom: 3px; font-size: 12px; }
+    .sim-copy small { color: #8f9ca8; font-size: 11px; }
+    .sim-arrow { color: #9cabb7; font-size: 20px; }
+    footer { padding: 20px 0 28px; display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid #ffffff12; color: #778591; font: 700 9px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .12em; text-transform: uppercase; }
+    :focus-visible { outline: 3px solid #f4c875; outline-offset: 4px; }
+    @media (max-width: 760px) {
+      .shell { width: min(calc(100% - 36px), 560px); }
+      .topbar { height: 70px; }
+      .top-meta { font-size: 8px; }
+      main { padding: 48px 0 34px; }
+      .intro { margin-bottom: 27px; }
+      h1 { font-size: clamp(39px, 12vw, 58px); }
+      .lead { font-size: 14px; }
+      .mode-grid { grid-template-columns: 1fr; gap: 12px; }
+      .mode-card { min-height: 275px; padding: 21px 20px; }
+      h2 { margin-top: 22px; }
+      .preview ul { grid-template-columns: 1fr; }
+      footer { flex-direction: column; gap: 4px; }
+    }
+    @media (max-width: 390px) {
+      .top-meta { max-width: 90px; line-height: 1.5; text-align: right; }
+      .card-actions { align-items: flex-start; flex-direction: column; gap: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="main-menu.html" aria-label="GRIDLINE Spielauswahl">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span><span class="brand-name">GRID<span>/</span>LINE</span><span class="brand-sub">Motorsport universe</span></span>
+      </a>
+      <div class="top-meta"><span class="live-dot" aria-hidden="true"></span>Dein nächster Einsatz</div>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow">Wähle deinen Kommandostand</div>
+        <h1 id="page-title">Ein Sport.<br><span>Zwei Perspektiven.</span></h1>
+        <p class="lead">Übernimm die Rennleitung oder baue dein eigenes Team auf. Jede Entscheidung verändert, wie sich dein Rennwochenende entwickelt.</p>
+      </section>
+
+      <section class="mode-grid" aria-label="Spielmodi">
+        <article class="mode-card rc">
+          <div class="card-head">
+            <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4m0 1h12l-2.5 3L17 11H5"/><path d="M9 16h8"/></svg></span>
+            <span class="status ready"><i class="dot" aria-hidden="true"></i>Jetzt spielbar</span>
+          </div>
+          <h2>Race Control</h2>
+          <p class="card-copy">Du entscheidest, wenn es auf der Strecke kritisch wird. Überwache das Feld, untersuche Vorfälle und steuere die Rennleitung.</p>
+          <ul class="feature-line" aria-label="Race-Control-Funktionen"><li>Flaggen &amp; Safety Car</li><li>Vorfall-Replays</li><li>Eigene Saison</li></ul>
+          <div class="card-actions">
+            <a class="action" href="race-control/index.html">Race Control öffnen <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </article>
+
+        <article class="mode-card tm">
+          <div class="card-head">
+            <span class="mode-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h16v11H4zM8 8.5V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2.5M4 12h16m-10 0v2h4v-2"/></svg></span>
+            <span class="status ready"><i class="dot" aria-hidden="true"></i>Jetzt spielbar</span>
+          </div>
+          <h2>Team Manager</h2>
+          <p class="card-copy">Wähle dein Team und führe es durch die Saison: manage Fahrer, Verträge und Budget, entwickle das Auto und entscheide die Rennstrategie.</p>
+          <ul class="feature-line" aria-label="Team-Manager-Funktionen"><li>Fahrer &amp; Verträge</li><li>Entwicklung &amp; Budget</li><li>Rennstrategie</li></ul>
+          <div class="card-actions">
+            <a class="action" href="race-control/index.html?mode=team-manager">Team Manager starten <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </article>
+      </section>
+
+      <a class="sim-link" href="gt3-web-racer.html">
+        <span class="sim-badge" aria-hidden="true">↗</span>
+        <span class="sim-copy"><b>Direkt auf die Strecke</b><small>GT3-Rennsimulation mit bestehenden Fahrzeugen und Strecken</small></span>
+        <span class="sim-arrow" aria-hidden="true">→</span>
+      </a>
+    </main>
+
+    <footer><span>GRIDLINE · Motorsport Simulation</span><span>Rennleitung. Teamführung. Rennsport.</span></footer>
+  </div>
+</body>
+</html>

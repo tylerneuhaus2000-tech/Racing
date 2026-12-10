@@ -20,6 +20,8 @@ export function renderBoard(container, state) {
     const tile = document.createElement("article");
     const owner = state.players.find(player => player.id === field.ownerId);
     tile.className = "field";
+    const activeChapter = state.chapterIndex === 0 ? index <= 9 : state.chapterIndex === 1 ? index >= 10 && index <= 29 : index >= 30;
+    tile.classList.add(activeChapter ? "chapter-focus" : "chapter-muted");
     if ([0, 10, 20, 30].includes(index)) tile.classList.add("corner-field");
     if (state.players[state.currentPlayer]?.position === index) tile.classList.add("current-field");
     if (owner) tile.classList.add("owned-field");

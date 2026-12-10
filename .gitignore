@@ -35,3 +35,10 @@ qa/**/videos/
 **/xcuserdata/
 MehrdistanzMac/**/mehrdistanz-backup-*.json
 MehrdistanzMac/**/mehrdistanz-results-*.csv
+
+# track-fix tools
+tools/track-fix/.venv/
+
+# Linien-Suche (grosse Ausgaben)
+tools/sweep/out/
+tools/sweep/out/

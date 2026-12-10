@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Linien-Editor – Red Bull Ring</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--bg:#0c0f14;--panel:#141a22;--line:#26303c;--txt:#e8edf3;--dim:#8a97a8;--acc:#ffb020;--good:#3dff7a;--bad:#ff4458}
+  *{box-sizing:border-box} html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+  #app{display:grid;grid-template-columns:1fr 320px;height:100%}
+  #cv{width:100%;height:100%;display:block;cursor:crosshair;background:#0a0d11}
+  #side{background:var(--panel);border-left:1px solid var(--line);padding:14px;overflow:auto}
+  h1{font-size:15px;margin:0 0 2px;letter-spacing:.04em} .sub{color:var(--dim);font-size:11px;margin-bottom:12px}
+  .card{background:#10161d;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+  .big{font-size:30px;font-weight:800;color:var(--acc);letter-spacing:-.02em}
+  .row{display:flex;justify-content:space-between;gap:8px;padding:2px 0} .row span:first-child{color:var(--dim)}
+  label{display:block;color:var(--dim);font-size:11px;margin:8px 0 2px} input[type=range]{width:100%}
+  button{background:#1b2430;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:7px 10px;cursor:pointer;font:inherit;margin:2px 2px 2px 0}
+  button:hover{border-color:var(--acc)} button.pri{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
+  .chk{display:flex;align-items:center;gap:8px;margin:4px 0;color:var(--txt)} .chk input{accent-color:var(--acc)}
+  .hint{color:var(--dim);font-size:11px;line-height:1.6} kbd{background:#1b2430;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+  #slow div{display:flex;justify-content:space-between;padding:1px 0;cursor:pointer} #slow div:hover{color:var(--acc)}
+  .warn{color:var(--bad)} #tip{position:fixed;pointer-events:none;background:rgba(10,13,18,.92);border:1px solid var(--line);border-radius:8px;padding:5px 8px;font-size:12px;display:none}
+</style></head>
+<body>
+<div id="app">
+  <canvas id="cv"></canvas>
+  <div id="side">
+    <h1>Linien-Editor</h1><div class="sub">Red Bull Ring · ideale Linie selbst einzeichnen</div>
+    <div class="card"><div class="big" id="lap">--.- s</div><div class="sub" style="margin:0">geplante fliegende Runde</div>
+      <div class="row"><span>Länge</span><b id="len">-</b></div><div class="row"><span>Höchsttempo</span><b id="vmax">-</b></div>
+      <div class="row"><span>Langsamster Punkt</span><b id="vmin">-</b></div><div class="row"><span>Enge Stellen (&lt; 12 m)</span><b id="tight">-</b></div>
+      <div class="row"><span>Vs. Ausgangslinie</span><b id="diff">-</b></div></div>
+    <div class="card"><b>Langsame Punkte</b> <span class="hint">(Klick = hinzoomen)</span><div id="slow" style="margin-top:6px"></div></div>
+    <div class="card">
+      <label>Auto-Tempo (Grip-Faktor) <b id="paceV">1.30</b></label><input id="pace" type="range" min="0.8" max="1.4" step="0.01" value="1.3">
+      <label>Motorleistung (Faktor) <b id="powV">1.10</b></label><input id="pow" type="range" min="0.6" max="1.2" step="0.01" value="1.1">
+      <div class="chk"><input type="checkbox" id="clamp" checked><span>Punkte in der Fahrbahn halten</span></div>
+      <div class="chk"><input type="checkbox" id="showMap" checked><span>Untergrund-Karte</span></div>
+      <div class="chk"><input type="checkbox" id="showDef" checked><span>Standardlinie (grau) zeigen</span></div>
+      <div class="chk"><input type="checkbox" id="showNodes" checked><span>Punkte zeigen</span></div></div>
+    <div class="card">
+      <button class="pri" id="save">Speichern (JSON)</button><button id="load">Laden…</button><input type="file" id="file" accept=".json" style="display:none">
+      <br><button id="undo">Rückgängig</button><button id="reset">Standardlinie</button><button id="smooth">Glätten</button>
+      <div class="hint" style="margin-top:8px">Gespeicherte Datei nach <b>assets/tracks/redbull_ring_line.json</b> bzw. <b>silverstone_gp_line.json</b> legen.</div></div>
+    <div class="card hint">
+      <b style="color:var(--txt)">Bedienung</b><br>
+      <kbd>Ziehen</kbd> Punkt verschieben<br><kbd>Doppelklick</kbd> auf die Linie: Punkt einfügen<br>
+      <kbd>Alt</kbd>+Klick oder <kbd>Entf</kbd> auf Punkt: löschen<br><kbd>Mausrad</kbd> zoomen · Leertaste/Mitte/Ziehen im Leeren: verschieben<br>
+      <kbd>⌘/Strg</kbd>+<kbd>Z</kbd> rückgängig<br>Farbe: <span style="color:#ff2a2a">langsam</span> → <span style="color:#ffe033">mittel</span> → <span style="color:#3dff7a">schnell</span></div>
+  </div>
+</div>
+<div id="tip"></div>
+<script>document.write('<script src="./autopilot/autopilot.js?t=' + Date.now() + '"><\/script>');</script>
+<script>
+(async function(){
+  const $ = id => document.getElementById(id);
+  const cv = $('cv'), ctx = cv.getContext('2d'), tip = $('tip');
+  const bust = '?t=' + Date.now();
+  const TK = new URLSearchParams(location.search).get('track') === 'silverstone' ? { g: 'silverstone_gp_ground', def: 'tracks/silverstone-def.js', defBase: '../tools/track-fix/silverstone-def.js', line: 'silverstone_gp_line.json', id: 'silverstone-gp' } : { g: 'redbull_ring_2025_ground', defBase: '../assets/tracks/redbull-ring.js', line: 'redbull_ring_line.json', id: 'redbullring-custom' };
+  const meta = await (await fetch('../assets/tracks/' + TK.g + '.json' + bust, { cache: 'no-store' })).json();
+  const img = new Image(); img.src = '../assets/tracks/' + TK.g + '_surf.png' + bust; await img.decode();
+  const src = await (await fetch(TK.defBase + bust, { cache: 'no-store' })).text();
+  const def = JSON.parse(src.match(/TRACKS\.push\((\{.*\})\);/s)[1]);
+  const R = def.pts, S = [];
+  for(let i = 0; i < R.length; i++){ const a = R[i], b = R[(i+1)%R.length], n = Math.max(1, Math.round(Math.hypot(b[0]-a[0], b[1]-a[1]) / 3)); for(let k = 0; k < n; k++){ const t = k/n; S.push({ pos: { x: a[0]+(b[0]-a[0])*t, y: a[2]+(b[2]-a[2])*t, z: a[1]+(b[1]-a[1])*t } }); } }
+  const track = { samples: S, N: S.length, halfW: def.halfWidth };
+  const C = S.map(s => s.pos);                         // Mittellinie (fuers Klemmen)
+  const params = () => ({ pace: +$('pace').value, powerFactor: +$('pow').value, brakeLead: 0.65 });
+  const apDef = Autopilot.create(track, {}, params());  // Standardlinie des Autopiloten (grau gestrichelt)
+  const defLine = { x: Array.from(apDef.line.px), z: Array.from(apDef.line.pz) };
+  const STEP = 12;                                      // ein Punkt alle ~24 m
+  const toNodes = (L, step) => { const out = []; for(let i = 0; i < L.x.length; i += step) out.push([L.x[i], L.z[i]]); return out; };
+  let nodes = toNodes(defLine, STEP), history = [], ap = null, ap0 = null, lineSeg = [];
+
+  // ---------- Spline (geschlossener Catmull-Rom) ----------
+  function sample(nodes){
+    const n = nodes.length, xs = [], zs = [], seg = [];
+    for(let i = 0; i < n; i++){
+      const p0 = nodes[(i-1+n)%n], p1 = nodes[i], p2 = nodes[(i+1)%n], p3 = nodes[(i+2)%n];
+      const len = Math.hypot(p2[0]-p1[0], p2[1]-p1[1]), steps = Math.max(2, Math.ceil(len / 3));
+      for(let k = 0; k < steps; k++){ const t = k/steps, t2 = t*t, t3 = t2*t;
+        const f = (a,b,c,d) => 0.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3);
+        xs.push(f(p0[0],p1[0],p2[0],p3[0])); zs.push(f(p0[1],p1[1],p2[1],p3[1])); seg.push(i); }
+    }
+    return { x: xs, z: zs, seg };
+  }
+  function recompute(){
+    const L = sample(nodes); lineSeg = L.seg;
+    ap = Autopilot.create(track, {}, Object.assign(params(), { customLine: L }));
+    if(!ap0 || ap0._p !== JSON.stringify(params())){ ap0 = Autopilot.create(track, {}, Object.assign(params(), { customLine: sample(toNodes(defLine, STEP)) })); ap0._p = JSON.stringify(params()); }
+    const v = ap.line.v, kap = ap.line.kap, n = ap.line.n, segL = [];
+    let len = 0; for(let i = 0; i < n; i++){ len += Math.hypot(ap.line.px[(i+1)%n]-ap.line.px[i], ap.line.pz[(i+1)%n]-ap.line.pz[i]); }
+    const vmax = Math.max(...v), vmin = Math.min(...v); let tight = 0, inT = false;
+    for(let i = 0; i < n; i++){ const t = Math.abs(kap[i]) > 1/12; if(t && !inT) tight++; inT = t; }
+    $('lap').textContent = ap.lapTimeEst.toFixed(1) + ' s'; $('len').textContent = (len/1000).toFixed(2) + ' km';
+    $('vmax').textContent = (vmax*3.6).toFixed(0) + ' km/h'; $('vmin').textContent = (vmin*3.6).toFixed(0) + ' km/h';
+    $('tight').innerHTML = tight ? '<span class="warn">' + tight + '</span>' : '0';
+    const d = ap.lapTimeEst - ap0.lapTimeEst; $('diff').innerHTML = '<span style="color:' + (d <= 0 ? 'var(--good)' : 'var(--bad)') + '">' + (d >= 0 ? '+' : '') + d.toFixed(2) + ' s</span>';
+    const mins = []; for(let i = 0; i < n; i++){ let m = true; for(let k = -40; k <= 40; k++) if(v[(i+k+n)%n] < v[i]){ m = false; break; } if(m && v[i] < vmax*0.66) mins.push(i); }
+    $('slow').innerHTML = mins.map(i => '<div data-i="' + i + '"><span>Punkt ' + (i+1) + '</span><b>' + (v[i]*3.6).toFixed(0) + ' km/h · R ' + (1/Math.max(1e-4, Math.abs(kap[i]))).toFixed(0) + ' m</b></div>').join('');
+    draw();
+  }
+
+  // ---------- Ansicht ----------
+  const view = { x: 0, y: 0, s: 1 };
+  const w2i = (x, z) => [(x - meta.minX) / meta.cell, (z - meta.minZ) / meta.cell];
+  const w2s = (x, z) => { const [ix, iz] = w2i(x, z); return [ix * view.s + view.x, iz * view.s + view.y]; };
+  const s2w = (sx, sy) => [((sx - view.x) / view.s) * meta.cell + meta.minX, ((sy - view.y) / view.s) * meta.cell + meta.minZ];
+  function fit(){ let a = 1e9, b = -1e9, c = 1e9, d = -1e9; for(const p of C){ a = Math.min(a, p.x); b = Math.max(b, p.x); c = Math.min(c, p.z); d = Math.max(d, p.z); }
+    const [i0, j0] = w2i(a-60, c-60), [i1, j1] = w2i(b+60, d+60); view.s = Math.min(cv.width / (i1-i0), cv.height / (j1-j0)); view.x = -i0*view.s + (cv.width - (i1-i0)*view.s)/2; view.y = -j0*view.s + (cv.height - (j1-j0)*view.s)/2; }
+  function resize(){ const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1; cv.width = r.width*dpr; cv.height = r.height*dpr; }
+  const col = (v, lo, hi) => { const t = (v-lo)/(hi-lo); return 'rgb(' + Math.round(255*Math.min(1, 2*(1-t))) + ',' + Math.round(255*Math.min(1, 2*t)) + ',40)'; };
+  function draw(){
+    const dpr = devicePixelRatio || 1; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#0a0d11'; ctx.fillRect(0, 0, cv.width, cv.height);
+    if($('showMap').checked){ ctx.imageSmoothingEnabled = view.s < 2; ctx.drawImage(img, view.x, view.y, img.width*view.s, img.height*view.s); }
+    if($('showDef').checked){ ctx.strokeStyle = 'rgba(200,200,210,.55)'; ctx.lineWidth = 2*dpr; ctx.setLineDash([6*dpr, 5*dpr]); ctx.beginPath(); for(let i = 0; i <= defLine.x.length; i++){ const [x, y] = w2s(defLine.x[i%defLine.x.length], defLine.z[i%defLine.x.length]); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke(); ctx.setLineDash([]); }
+    if(!ap) return; const L = ap.line, n = L.n, lo = Math.min(...L.v), hi = Math.max(...L.v); ctx.lineWidth = Math.max(3, 3.2*view.s*0.7)*dpr; ctx.lineCap = 'round';
+    for(let i = 0; i < n; i++){ const j = (i+1)%n; const [a, b] = w2s(L.px[i], L.pz[i]), [c, d] = w2s(L.px[j], L.pz[j]); ctx.strokeStyle = col(L.v[i], lo, hi); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); }
+    const [sx, sz] = w2s(L.px[0], L.pz[0]); ctx.fillStyle = '#fff'; ctx.fillRect(sx-7*dpr, sz-7*dpr, 14*dpr, 14*dpr); ctx.fillStyle = '#fff'; ctx.font = (13*dpr) + 'px ui-monospace'; ctx.fillText('START/ZIEL', sx+12*dpr, sz+4*dpr);
+    if($('showNodes').checked) nodes.forEach((p, k) => { const [x, y] = w2s(p[0], p[1]); ctx.beginPath(); ctx.arc(x, y, (k === hover ? 8 : 5.5)*dpr, 0, 6.3); ctx.fillStyle = k === drag ? '#ffb020' : '#fff'; ctx.fill(); ctx.lineWidth = 2*dpr; ctx.strokeStyle = '#000'; ctx.stroke(); });
+  }
+
+  // ---------- Bedienung ----------
+  let hover = -1, drag = -1, pan = null, space = false;
+  const pt = e => { const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1; return [(e.clientX - r.left)*dpr, (e.clientY - r.top)*dpr]; };
+  const nearNode = (sx, sy) => { let b = -1, bd = (14*(devicePixelRatio||1))**2; nodes.forEach((p, k) => { const [x, y] = w2s(p[0], p[1]); const d = (x-sx)**2 + (y-sy)**2; if(d < bd){ bd = d; b = k; } }); return b; };
+  function clampToRoad(x, z){ if(!$('clamp').checked) return [x, z]; let bi = 0, bd = 1e18; for(let i = 0; i < C.length; i++){ const d = (C[i].x-x)**2 + (C[i].z-z)**2; if(d < bd){ bd = d; bi = i; } }
+    const a = C[(bi+1)%C.length], b = C[(bi-1+C.length)%C.length]; let tx = a.x-b.x, tz = a.z-b.z; const l = Math.hypot(tx, tz) || 1; tx /= l; tz /= l; const nx = tz, nz = -tx;
+    const lat = (x-C[bi].x)*nx + (z-C[bi].z)*nz, lim = def.halfWidth - 1.0, c = Math.max(-lim, Math.min(lim, lat)); return [x + nx*(c-lat), z + nz*(c-lat)]; }
+  const push = () => { history.push(JSON.stringify(nodes)); if(history.length > 80) history.shift(); };
+  cv.addEventListener('mousedown', e => { const [sx, sy] = pt(e); const k = nearNode(sx, sy);
+    if(k >= 0 && e.altKey){ if(nodes.length > 12){ push(); nodes.splice(k, 1); recompute(); } return; }
+    if(k >= 0 && !space && e.button === 0){ push(); drag = k; } else pan = { sx, sy, vx: view.x, vy: view.y }; });
+  addEventListener('mousemove', e => { const [sx, sy] = pt(e);
+    if(drag >= 0){ const [x, z] = s2w(sx, sy); nodes[drag] = clampToRoad(x, z); recompute(); }
+    else if(pan){ view.x = pan.vx + (sx - pan.sx); view.y = pan.vy + (sy - pan.sy); draw(); }
+    else { const h = nearNode(sx, sy); if(h !== hover){ hover = h; draw(); }
+      if(ap && h < 0){ let bi = -1, bd = (10*(devicePixelRatio||1))**2; for(let i = 0; i < ap.line.n; i += 2){ const [x, y] = w2s(ap.line.px[i], ap.line.pz[i]); const d = (x-sx)**2 + (y-sy)**2; if(d < bd){ bd = d; bi = i; } }
+        if(bi >= 0){ tip.style.display = 'block'; tip.style.left = (e.clientX+14) + 'px'; tip.style.top = (e.clientY+14) + 'px'; tip.innerHTML = '<b>' + (ap.line.v[bi]*3.6).toFixed(0) + ' km/h</b> · Radius ' + (1/Math.max(1e-4, Math.abs(ap.line.kap[bi]))).toFixed(0) + ' m'; } else tip.style.display = 'none'; } else tip.style.display = 'none'; } });
+  addEventListener('mouseup', e => { if(drag >= 0){ const [sx, sy] = pt(e); const [x, z] = s2w(sx, sy); nodes[drag] = clampToRoad(x, z); drag = -1; recompute(); } drag = -1; pan = null; });
+  cv.addEventListener('dblclick', e => { const [sx, sy] = pt(e); if(nearNode(sx, sy) >= 0 || !ap) return; let bi = -1, bd = (16*(devicePixelRatio||1))**2;
+    const Ls = sample(nodes); for(let i = 0; i < Ls.x.length; i++){ const [x, y] = w2s(Ls.x[i], Ls.z[i]); const d = (x-sx)**2 + (y-sy)**2; if(d < bd){ bd = d; bi = i; } }
+    if(bi >= 0){ push(); nodes.splice(Ls.seg[bi] + 1, 0, [Ls.x[bi], Ls.z[bi]]); recompute(); } });
+  cv.addEventListener('wheel', e => { e.preventDefault(); const [sx, sy] = pt(e), f = Math.exp(-e.deltaY*0.0015); const ns = Math.max(0.3, Math.min(30, view.s*f)); view.x = sx - (sx-view.x)*(ns/view.s); view.y = sy - (sy-view.y)*(ns/view.s); view.s = ns; draw(); }, { passive: false });
+  addEventListener('keydown', e => { if(e.code === 'Space'){ space = true; e.preventDefault(); }
+    if((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); undo(); }
+    if((e.key === 'Delete' || e.key === 'Backspace') && hover >= 0 && nodes.length > 12){ push(); nodes.splice(hover, 1); hover = -1; recompute(); } });
+  addEventListener('keyup', e => { if(e.code === 'Space') space = false; });
+  function undo(){ const h = history.pop(); if(h){ nodes = JSON.parse(h); recompute(); } }
+  $('undo').onclick = undo; $('reset').onclick = () => { push(); nodes = toNodes(defLine, STEP); recompute(); };
+  $('smooth').onclick = () => { push(); const n = nodes.length; nodes = nodes.map((p, i) => { const a = nodes[(i-1+n)%n], b = nodes[(i+1)%n]; return clampToRoad(p[0]*0.5 + (a[0]+b[0])*0.25, p[1]*0.5 + (a[1]+b[1])*0.25); }); recompute(); };
+  ['pace', 'pow'].forEach(id => $(id).oninput = () => { $('paceV').textContent = (+$('pace').value).toFixed(2); $('powV').textContent = (+$('pow').value).toFixed(2); recompute(); });
+  ['clamp', 'showMap', 'showDef', 'showNodes'].forEach(id => $(id).onchange = draw);
+  $('slow').onclick = e => { const el = e.target.closest('div[data-i]'); if(!el || !ap) return; const i = +el.dataset.i; const [ix, iz] = w2i(ap.line.px[i], ap.line.pz[i]); view.s = 6; view.x = cv.width/2 - ix*view.s; view.y = cv.height/2 - iz*view.s; draw(); };
+  $('save').onclick = () => { const out = { track: TK.id, created: new Date().toISOString(), params: params(), lapTimeEst: +ap.lapTimeEst.toFixed(2), nodes: nodes.map(p => [+p[0].toFixed(2), +p[1].toFixed(2)]) };
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' })); a.download = TK.line; a.click(); };
+  $('load').onclick = () => $('file').click(); $('file').onchange = async e => { const f = e.target.files[0]; if(!f) return; try { const j = JSON.parse(await f.text()); if(Array.isArray(j.nodes) && j.nodes.length >= 12){ push(); nodes = j.nodes; recompute(); } else alert('Datei hat keine gueltige Linie'); } catch(err){ alert('Konnte Datei nicht lesen'); } };
+  addEventListener('resize', () => { resize(); draw(); });
+  try { const sj = await (await fetch('../assets/tracks/' + TK.line + '' + bust, { cache: 'no-store' })).json(); if(Array.isArray(sj.nodes) && sj.nodes.length >= 12) nodes = sj.nodes; } catch(e) {}
+  window.lineEditor = { get nodes(){ return nodes; }, w2s, recompute, get lap(){ return ap.lapTimeEst; }, get line(){ return ap.line; } };
+  resize(); fit(); recompute();
+})();
+</script></body></html>

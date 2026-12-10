@@ -49,6 +49,53 @@ export function showInfoCard(card, onContinue) {
   overlay.querySelector(".continue-btn").addEventListener("click", finish);
 }
 
+export function showStoryScene(scene, player, onDone, team = []) {
+  playTone("card");
+  const overlay = document.createElement("div");
+  overlay.className = "overlay story-overlay";
+  overlay.innerHTML = `<article class="modal-card story-card">
+    <button class="modal-close" data-close aria-label="Geschichte schließen">×</button>
+    <div class="story-rule"></div>
+    <div class="kicker">${scene.book || "Literatur im Exil"}</div>
+    <small class="story-date">${scene.date || "Historische Szene"}</small>
+    <h2>${scene.title}</h2>
+    <p class="story-copy">${scene.opening || scene.text}</p>
+    ${scene.scene ? `<p class="story-copy secondary">${scene.scene}</p>` : ""}
+    ${scene.transition ? `<aside class="story-bridge"><small>Was danach kommt</small><p>${scene.transition}</p></aside>` : ""}
+    ${scene.framing ? `<p class="story-framing">${scene.framing}</p>` : ""}
+    ${scene.needsVerification ? `<span class="needs-verification">Quellenprüfung empfohlen</span>` : ""}
+    <p class="choice-prompt">${scene.choices?.length ? `${player.name}, was tust du im Spiel?` : ""}</p>
+    <div class="decision-list story-choices">${(scene.choices || []).map((choice, index) => `<button data-choice="${index}"><strong>${choice.label}</strong><br><span>${choice.detail}</span></button>`).join("")}</div>
+    <p class="effect-line"></p>
+    <div class="modal-actions"></div>
+  </article>`;
+  document.body.appendChild(overlay);
+  const finish = wireModalExit(overlay, onDone);
+  const buttons = [...overlay.querySelectorAll("[data-choice]")];
+  buttons.forEach(button => button.addEventListener("click", () => {
+    const choice = scene.choices[Number(button.dataset.choice)];
+    const recipients = scene.teamChoice && team.length ? team : [player];
+    recipients.forEach(recipient => applyEffects(recipient, choice.effects));
+    player.storyChoices = (player.storyChoices || 0) + 1;
+    buttons.forEach(item => { item.disabled = true; });
+    button.classList.add("selected-choice");
+    overlay.querySelector(".effect-line").textContent = `${choice.detail}. ${effectText(choice.effects)}.`;
+    overlay.querySelector(".choice-prompt").textContent = scene.teamChoice ? "Gemeinsame Entscheidung: Alle erhalten diese Auswirkungen." : "Diese Entscheidung verändert deine Ressourcen.";
+    const next = document.createElement("button");
+    next.className = "continue-btn";
+    next.textContent = "Weiterreisen";
+    next.addEventListener("click", finish);
+    overlay.querySelector(".modal-actions").appendChild(next);
+  }));
+  if (!buttons.length) {
+    const next = document.createElement("button");
+    next.className = "continue-btn";
+    next.textContent = "Weiterreisen";
+    next.addEventListener("click", finish);
+    overlay.querySelector(".modal-actions").appendChild(next);
+  }
+}
+
 export function showQuiz(card, player, onDone) {
   playTone("card");
   const overlay = document.createElement("div");

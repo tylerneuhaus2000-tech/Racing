@@ -41,6 +41,19 @@
   letter-spacing: .15em;
   text-transform: uppercase;
 }
+.story-card { border-top: 9px solid var(--red); }
+.story-rule { position: absolute; top: 0; left: 34%; width: 1px; height: 100%; background: #a6333510; pointer-events: none; }
+.story-date { display: block; margin: 8px 0; color: var(--muted); font: 800 12px ui-sans-serif, system-ui, sans-serif; }
+.story-copy { font-size: 18px; line-height: 1.62; max-width: 62ch; }
+.story-copy.secondary { color: #565650; font-size: 15px; }
+.story-bridge { margin: 18px 0; padding: 13px 16px; border-left: 4px solid var(--blue); background: #e4eeee; }
+.story-bridge small { color: var(--blue); font: 900 10px ui-sans-serif, system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.story-bridge p { margin: 5px 0 0; color: #35444a; line-height: 1.5; }
+.story-framing { color: var(--muted); font: 12px/1.45 ui-sans-serif, system-ui, sans-serif; }
+.choice-prompt { margin: 22px 0 0; color: var(--red); font: 900 12px ui-sans-serif, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+.story-choices button { background: #fffaf0; padding: 15px; }
+.story-choices button span { display: inline-block; margin-top: 5px; color: #5d5c56; font-size: 14px; }
+.story-choices button.selected-choice { border-color: var(--green); background: #e4efe4; }
 .modal-card h2 { margin: 8px 0 12px; font-size: 32px; }
 .answer-list, .decision-list { display: grid; gap: 10px; margin-top: 18px; }
 .answer-list button, .decision-list button {

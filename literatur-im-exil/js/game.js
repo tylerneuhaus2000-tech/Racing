@@ -5,23 +5,27 @@ import { rollDie, animateDice } from "./dice.js";
 import { renderBoard } from "./board.js";
 import { movePlayer } from "./movement.js";
 import { applyEffects, effectText } from "./resources.js";
-import { drawDecision, drawEvent, drawLiterature, showDecision, showInfoCard, showQuiz } from "./cards.js";
+import { drawDecision, drawEvent, drawLiterature, showDecision, showInfoCard, showQuiz, showStoryScene } from "./cards.js";
+import { chapters, placeNotes, storyEvents } from "../data/story.js";
 import { clearSave, loadGame, saveGame } from "./savegame.js";
 import { playTone, setSound } from "./audio.js";
 
 const DEBUG = false;
-const SAVE_VERSION = 2;
+const SAVE_VERSION = 3;
 const app = document.querySelector("#app");
 
 let state = {
   version: SAVE_VERSION,
   phase: "SETUP",
   round: 1,
-  maxRounds: 15,
+  maxRounds: 12,
+  chapterIndex: 0,
   currentPlayer: 0,
   players: [],
   board: boardFields,
   activeEvents: [],
+  seenStories: [],
+  chronicle: [],
   history: [],
   debug: DEBUG,
   sound: false,
@@ -92,6 +96,10 @@ function bindSetup() {
         const savedField = savedBoard.find(item => item.id === field.id);
         return { ...field, ownerId: savedField?.ownerId ?? null, level: savedField?.level || 0 };
       }), render };
+      state.activeEvents ||= [];
+      state.seenStories ||= [];
+      state.chronicle ||= [];
+      state.chapterIndex = Math.min(state.chapterIndex || 0, chapters.length - 1);
       state.players = state.players.map(p => ({ ...p, ownedLocations: p.ownedLocations || [], collectedLocations: p.collectedLocations || [], character: characters.find(c => c.id === p.character.id || c.id === p.character) || p.character }));
       state.phase = "TURN_START";
       render();
@@ -113,16 +121,25 @@ function startGame() {
   state.phase = "TURN_START";
   state.round = 1;
   state.currentPlayer = 0;
+  state.chapterIndex = 0;
+  state.seenStories = [];
+  state.chronicle = [];
+  state.activeEvents = [];
   log("Die Reise beginnt im Januar 1933.");
-  render();
+  showStoryScene(chapters[0], state.players[0], () => {
+    state.chronicle.unshift({ title: chapters[0].title, text: chapters[0].opening });
+    state.phase = "TURN_START";
+    render();
+  }, state.players);
 }
 
 function renderGame() {
   const player = state.players[state.currentPlayer];
+  const chapter = chapters[state.chapterIndex] || chapters[2];
   app.innerHTML = `<main class="game-layout">
     <div class="board-wrap" id="board"></div>
     <aside class="hud">
-      <h1>Runde ${state.round} / ${state.maxRounds}</h1>
+      <header class="chapter-status"><small>Kapitel ${state.chapterIndex + 1} · ${chapter.date}</small><h1>${chapter.title}</h1><p>${chapter.summary}</p><div class="chapter-progress"><i style="width:${Math.round((state.chapterIndex + 1) / chapters.length * 100)}%"></i></div><b>Runde ${state.round} / ${state.maxRounds}</b></header>
       <section class="player-card"><div class="player-head"><div class="portrait" style="background:${player.character.color}">${player.character.initials}</div><div><strong>${player.name}</strong><br>${player.character.name}<br><small>${player.character.ability}: ${player.character.abilityRule}</small></div></div></section>
       <div class="resources">
         <div>Geld<span>${player.money}</span></div><div>Dokumente<span>${player.documents}</span></div>
@@ -140,6 +157,7 @@ function renderGame() {
         <a class="ghost-btn" href="index.html">Menü</a>
       </div>
       <section class="inventory"><strong>Inventar</strong><p>${player.ownedLocations?.length || 0} Orte gekauft · ${player.collectedLocations.length} Orte dokumentiert · ${player.correct}/${player.answered} Fragen richtig</p></section>
+      <section class="chronicle"><strong>Chronik</strong>${(state.chronicle || []).slice(0, 3).map(entry => `<p><b>${entry.title}</b><br>${entry.text}</p>`).join("") || "<p>Die Reise beginnt gleich.</p>"}</section>
       <section class="log">${state.history.map(item => `<div>${item}</div>`).join("")}</section>
     </aside>
   </main>`;
@@ -147,15 +165,26 @@ function renderGame() {
   app.querySelector("#roll").addEventListener("click", takeTurn);
   app.querySelector("#save").addEventListener("click", () => { saveGame(state); log("Spielstand lokal gespeichert."); render(); });
   app.querySelector("#sound").addEventListener("click", () => { state.sound = !state.sound; setSound(state.sound); playTone("click"); render(); });
-  app.querySelector("#cardInfo").addEventListener("click", () => showInfoCard({ title: "Kartensystem", text: "Literaturkarten stellen Fragen, Ereignisse verändern Ressourcen oder Weltlage, Entscheidungen haben mehrere vertretbare Wege." }));
+  app.querySelector("#cardInfo").textContent = "Chronik";
+  app.querySelector("#cardInfo").addEventListener("click", () => showInfoCard({ title: "Chronik der Reise", text: (state.chronicle || []).map(entry => `<strong>${entry.title}</strong><br>${entry.text}`).join("<br><br>") || "Noch keine Kapitel erlebt." }));
   app.querySelector("#figureInfo").addEventListener("click", () => showInfoCard({ title: player.character.name, text: `${player.character.description}<br><br><strong>${player.character.ability}</strong>: ${player.character.abilityRule}` }));
-  app.querySelector("#rulesInfo").addEventListener("click", () => showInfoCard({ title: "Regeln", text: "Würfle einmal pro Zug, bewege die Figur und löse das Feld aus. Ortsfelder können gekauft werden. Landet ein anderer Spieler dort, zahlt er eine kleine Abgabe. Nach 15 Runden gewinnt die höchste Literaturpunktzahl." }));
+  app.querySelector("#rulesInfo").addEventListener("click", () => showInfoCard({ title: "Regeln", text: "Würfle einmal pro Zug. Kaufe Orte, erhalte Miete und vervollständige Farbgruppen. Literaturfragen, historische Szenen und Entscheidungen bringen Literaturpunkte. Nach 12 Runden gewinnt die höchste Literaturwertung." }));
   app.querySelector("#support")?.addEventListener("click", () => supportPlayer(player));
 }
 
 async function takeTurn() {
   if (state.phase !== "TURN_START") return;
   const player = state.players[state.currentPlayer];
+  const chapterChanged = updateChapter();
+  if (chapterChanged) {
+    state.phase = "STORY";
+    showStoryScene(chapters[state.chapterIndex], player, () => {
+      state.chronicle.unshift({ title: chapters[state.chapterIndex].title, text: chapters[state.chapterIndex].opening });
+      state.phase = "TURN_START";
+      render();
+    }, state.players);
+    return;
+  }
   if ((player.skipTurns || 0) > 0) {
     player.skipTurns -= 1;
     log(`${player.name} wartet diese Runde aus.`);
@@ -176,6 +205,25 @@ async function takeTurn() {
   resolveField(player);
 }
 
+function updateChapter() {
+  const next = state.round < 4 ? 0 : state.round < 8 ? 1 : 2;
+  if (next === state.chapterIndex) return;
+  state.chapterIndex = next;
+  if (next === 1 && !state.activeEvents.includes("exileChapter")) {
+    state.activeEvents.push("exileChapter");
+    state.players.forEach(p => applyEffects(p, { contacts: 1 }));
+    log("Kapitel II: Das Exil beginnt. Alle erhalten einen Kontakt für ihr Netzwerk.");
+  }
+  if (next === 2 && !state.activeEvents.includes("france1940")) {
+    state.activeEvents.push("france1940");
+    state.players.forEach(p => applyEffects(p, { documents: 1 }));
+    log("Kapitel III: Frankreich 1940. Alle erhalten ein Dokument für die neue Fluchtphase.");
+  }
+  const chapter = chapters[next];
+  log(`${chapter.title} — ${chapter.summary}`);
+  return true;
+}
+
 function resolveField(player) {
   state.phase = "FIELD_EVENT";
   const field = state.board[player.position];
@@ -186,7 +234,11 @@ function resolveField(player) {
   }
   if (field.type === "location" || field.type === "travel") return resolveProperty(player, field);
   if (field.type === "literature") return showQuiz(drawLiterature(field.era), player, endTurn);
-  if (field.type === "event") return resolveEvent(player, field);
+  if (field.type === "event") {
+    const story = storyEvents[field.id];
+    if (story && !state.seenStories.includes(story.id)) return resolveStoryEvent(player, story);
+    return resolveEvent(player, field);
+  }
   if (field.type === "decision") return showDecision(drawDecision(field.era), player, endTurn);
   if (field.type === "tax") return resolveTax(player, field);
   if (field.type === "rest") {
@@ -277,7 +329,8 @@ function showPropertyPurchase(player, field) {
   overlay.innerHTML = `<article class="modal-card"><button class="modal-close" data-close aria-label="Ort schließen">×</button>
     <div class="kicker">${field.group || field.era} · Kaufbares Feld</div>
     <h2>${field.name}</h2>
-    <p>Dieses Feld ist noch frei. Du kannst es kaufen. Andere Spieler zahlen hier später Miete. Wenn du eine ganze Farbgruppe besitzt, steigt die Miete.</p>
+    <p>${placeNotes[field.id] || "Dieses Feld ist noch frei. Du kannst es kaufen. Andere Spieler zahlen hier später Miete. Wenn du eine ganze Farbgruppe besitzt, steigt die Miete."}</p>
+    <p>Du kannst den Ort für deine Gruppe sichern. Eine vollständige Farbgruppe verdoppelt die Grundmiete.</p>
     <p><strong>Preis:</strong> ${field.price} Geld · <strong>Miete:</strong> ${field.fee} Geld · <strong>Dein Geld:</strong> ${player.money}</p>
     <div class="modal-actions two">
       <button class="continue-btn" id="buyLocation" ${canBuy ? "" : "disabled"}>${canBuy ? label : "Zu wenig Geld"}</button>
@@ -360,6 +413,17 @@ function resolveEvent(player, field) {
   showInfoCard({ ...card, text: `${card.text}<br><br><strong>${effectText(effects)}</strong><br>${card.context}` }, endTurn);
 }
 
+function resolveStoryEvent(player, scene) {
+  state.seenStories.push(scene.id);
+  state.phase = "STORY";
+  showStoryScene(scene, player, () => {
+    state.chronicle.unshift({ title: scene.title, text: scene.text });
+    state.chronicle = state.chronicle.slice(0, 20);
+    log(`${scene.title}: ${player.name} hat eine Entscheidung getroffen.`);
+    endTurn();
+  });
+}
+
 function resolveTravel(player, field) {
   let costMoney = player.character.id === "anna-seghers" && player.documents > 0 ? 0 : 1;
   let costDocs = state.activeEvents.includes("pressure") || state.activeEvents.includes("marseilleDanger") ? 1 : 0;
@@ -422,7 +486,11 @@ function supportPlayer(player) {
 
 function renderGameOver() {
   const ranking = [...state.players].sort((a, b) => b.literature - a.literature || b.correct - a.correct);
-  app.innerHTML = `<main class="game-over"><span class="stamp">Die Reise endet</span><h1>Ergebnis</h1>
+  const totalHelped = state.players.reduce((sum, player) => sum + (player.helped || 0), 0);
+  const epilogue = totalHelped > 0
+    ? `Auf dieser Partie wurden ${totalHelped} konkrete Unterstützungen geleistet. Die Reise erzählt damit nicht nur von Fluchtwegen, sondern auch davon, wie Hilfe durch Menschen und Netzwerke möglich wurde.`
+    : "Die Reise führte von den ersten Wochen der Diktatur über das Exil bis zur erneuten Gefahr in Frankreich 1940. Die Bücher zeigen, dass hinter Ortsnamen einzelne Lebenswege und literarische Stimmen stehen.";
+  app.innerHTML = `<main class="game-over"><span class="stamp">Die Reise endet</span><h1>Was bleibt</h1><p class="epilogue">${epilogue}</p><p class="epilogue-note">${state.chronicle.length} Szenen wurden in der Chronik festgehalten. Literaturpunkte stehen für bewahrte und weitergetragene Stimmen.</p><h2>Ergebnis</h2>
     <div class="chapter-grid">${ranking.map((p, i) => `<article><strong>${["Gold", "Silber", "Bronze", "Platz 4"][i]}</strong><span>${p.name} - ${p.literature} Literaturpunkte</span><small>${p.character.name} · ${p.correct}/${p.answered} Fragen · ${p.documents} Dokumente · ${p.helped} Hilfen · ${p.collectedLocations.length} Orte</small></article>`).join("")}</div>
     <button class="primary-btn" id="again">Noch einmal</button> <a class="ghost-btn" href="index.html">Hauptmenü</a></main>`;
   app.querySelector("#again").addEventListener("click", () => { state.phase = "SETUP"; setup.selected = {}; render(); });

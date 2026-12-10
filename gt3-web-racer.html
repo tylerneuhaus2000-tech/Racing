@@ -1323,6 +1323,74 @@ body.hud-edit #input-meter{pointer-events:auto;z-index:85}
 .legal-footer a{color:#3a4450;text-decoration:none;margin:0 8px}
 .legal-footer a:hover{color:var(--blue)}
 </style>
+
+<style id="hud-v2">
+/* ===== HUD v4 nach dem Spielbild von librecorsa.org: Session-Karte oben links, runde Tacho-Pille oben Mitte, Umwelt oben rechts,
+   Eingabe-Verlauf unten links, MFD-Leiste unten rechts. Die alten Elemente bleiben (die Spiellogik schreibt weiter hinein), sind aber
+   versteckt; Reifen/Schaden erscheinen als MFD (Taste I). Die neuen Elemente (#lc) lesen ihre Werte aus den alten. ===== */
+#eng-widget,#input-meter{visibility:hidden!important; pointer-events:none!important; left:-9999px!important}
+#hud #tower,#hud #dash,#hud #gforce,#hud #stats-bar{position:absolute!important; left:-9999px!important; top:0!important; visibility:hidden!important; pointer-events:none!important}
+#hud #tyrebox,#hud #dmg-panel{visibility:hidden!important; pointer-events:none!important}
+body.lc-mfd #hud #tyrebox,body.lc-mfd #hud #dmg-panel{visibility:visible!important}
+#hud #dmg-panel{top:auto!important; left:auto!important; right:14px!important; bottom:206px!important; width:176px!important}
+#hud #tyrebox{top:auto!important; left:auto!important; right:14px!important; bottom:14px!important; width:0}
+body.lc-mfd #hud #tyrebox{width:260px!important; bottom:60px!important}
+#hud #tyrebox,#hud #dmg-panel{background:#0c0e13!important; border:1px solid #20242e!important; border-radius:4px!important; box-shadow:none!important; backdrop-filter:none!important}
+#hud #tyrebox .tb-grid{display:grid!important; grid-template-columns:repeat(4,1fr)!important; gap:4px!important}
+#hud #camlabel{top:auto!important; bottom:6px!important; left:50%!important; transform:translateX(-50%)!important; opacity:.5; font-size:9px!important; background:none!important; border:0!important}
+#hud #leaderboard{top:150px!important; left:14px!important; border-radius:4px!important}
+#hud #minimap{position:absolute!important; top:96px!important; right:14px!important; left:auto!important; width:150px!important; height:150px!important; background:transparent!important; border:0!important; box-shadow:none!important; opacity:.95}
+
+#lc{position:absolute; inset:0; pointer-events:none; z-index:21; font-family:var(--mono); color:#fff; --y:#ffd84a; --bg:#0c0e13; --edge:#20242e; --g:#2be3a0; --r:#ff3b4d}
+#lc .box{background:var(--bg); border:1px solid var(--edge); border-radius:4px}
+#lc .tag{display:inline-block; background:var(--y); color:#101216; font:800 italic 15px/1 var(--mono); padding:6px 14px; transform:skewX(-14deg); letter-spacing:.02em}
+#lc .tag>i{display:inline-block; transform:skewX(14deg); font-style:italic}
+#lc #lc-card{position:absolute; top:14px; left:14px; width:292px; padding:12px 14px}
+#lc #lc-card .r1{display:flex; justify-content:space-between; align-items:center; font:800 15px/1 var(--mono); letter-spacing:0; white-space:nowrap}
+#lc #lc-card .r1 span{font-size:15px; display:flex; gap:6px; align-items:center}
+#lc #lc-card .r2{display:flex; justify-content:space-between; margin:10px 0 8px}
+#lc #lc-card .r3{display:flex; align-items:center; gap:14px}
+#lc #lc-lapn{background:var(--y); color:#101216; font:800 18px/1 var(--mono); width:34px; height:30px; display:flex; align-items:center; justify-content:center; border-radius:4px}
+#lc #lc-cur{font:800 17px/1 var(--mono); color:var(--y); flex:1; text-align:center}
+#lc #lc-best{font:700 15px/1 var(--mono); color:#aeb4c0}
+#lc #lc-pill{position:absolute; top:14px; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:14px; padding:8px 20px 8px 8px; border-radius:999px; background:var(--bg); border:1px solid var(--edge)}
+#lc #lc-gear{width:54px; height:54px; border-radius:50%; background:#2a2d35; border:3px solid #3a3e49; font:800 30px/48px var(--mono); text-align:center}
+#lc .mid{display:flex; flex-direction:column; gap:6px}
+#lc #lc-dots{display:flex; gap:7px; justify-content:center} #lc #lc-dots span{width:13px; height:13px; border-radius:50%; background:#2b2e37}
+#lc .vals{display:flex; gap:28px; justify-content:center} #lc .vals div{text-align:center} #lc .vals small{display:block; font:800 12px/1 var(--mono); letter-spacing:.06em; color:#e8ecf3} #lc .vals b{display:block; font:800 22px/1.15 var(--mono)}
+#lc #lc-abs{width:46px; height:40px; display:flex; align-items:center; justify-content:center; font:800 10px var(--mono); border:2px solid #cfd4de; border-radius:50%; margin-left:4px}
+#lc #lc-env{position:absolute; top:14px; right:14px; display:flex; gap:26px; padding:10px 18px; border-radius:2px}
+#lc #lc-env div{text-align:center} #lc #lc-env small{display:block; font:800 11px/1 var(--mono); letter-spacing:.06em; margin-bottom:5px} #lc #lc-env b{font:800 17px/1 var(--mono)}
+#lc #lc-trace{position:absolute; left:14px; bottom:14px; width:264px; height:82px; padding:0; border-radius:2px}
+#lc #lc-mfd{position:absolute; right:14px; bottom:14px; display:flex; align-items:center; gap:12px; padding:8px 14px 8px 8px; border-radius:2px; font:800 14px/1 var(--mono)}
+#lc #lc-mfd .s{width:16px; height:16px; border-radius:50%; border:2px solid var(--r); color:var(--r); font:800 9px/12px var(--mono); text-align:center}
+#lc #lc-mfd .key{margin-left:18px; width:24px; height:24px; border-radius:50%; background:#2a2d35; font:800 12px/24px var(--mono); text-align:center}
+
+#hud #tyrebox,#hud #dmg-panel{display:none!important}
+#lc #lc-banner{position:absolute; top:92px; left:50%; transform:translateX(-50%); display:none; align-items:center; gap:16px; padding:12px 22px 12px 14px; background:#0f1218; border:2px solid #ff3b4d; box-shadow:0 0 28px rgba(255,59,77,.45); min-width:470px}
+#lc #lc-banner.on{display:flex}
+#lc #lc-banner .t{background:#ff2a3c; color:#101216; font:800 italic 17px/1 var(--mono); padding:11px 16px 11px 12px; transform:skewX(-14deg); display:flex; gap:10px; align-items:center; white-space:nowrap}
+#lc #lc-banner .t>*{transform:skewX(14deg)}
+#lc #lc-banner b{display:block; font:800 21px/1.1 var(--mono); letter-spacing:.02em; white-space:nowrap} #lc #lc-banner small{display:block; font:800 15px/1.3 var(--mono); color:#8b919d; letter-spacing:.05em}
+#lc #lc-sheet{position:absolute; right:14px; top:98px; width:340px; background:rgba(22,22,24,.94); padding:14px; border-radius:6px; display:none; pointer-events:none}
+#lc #lc-sheet.on{display:block}
+#lc .tabs{display:flex; gap:8px; margin-bottom:10px; align-items:center}
+#lc .tabs div{flex:1; text-align:center; padding:11px 0; border-radius:12px; background:#2c2c30; color:#e6e8ee; font:800 15px/1 var(--mono); letter-spacing:.05em}
+#lc .tabs div.on{background:#fff; color:#111}
+#lc .tabs .k{flex:0 0 32px; height:32px; padding:0; border-radius:50%; background:#16161a; border:2px solid #3a3d48; line-height:28px; font-size:13px}
+#lc .row2{display:flex; justify-content:space-between; align-items:center; padding:12px 14px; margin-bottom:6px; border-radius:11px; background:#2a2a2e; font:700 15px/1 var(--mono); color:#e6e8ee}
+#lc .row2 b{font-weight:800} #lc .row2.sel{background:#fff; color:#111} #lc .row2 .dim{color:#7e828e}
+#lc .seg{display:flex; gap:3px; margin-top:7px} #lc .seg i{flex:1; height:6px; background:#4a4d57} #lc .row2.sel .seg i.on{background:#ffd84a}
+#lc .lbl{font:800 12px/1 var(--mono); letter-spacing:.1em; color:#9a9ea9; margin:10px 2px 6px}
+#lc .bb{display:flex; justify-content:space-between; align-items:center; padding:13px 16px; border-radius:22px; background:#2a2a2e; font:800 15px/1 var(--mono); margin-top:8px} #lc .bb.sel{background:#fff; color:#111} #lc .bb small{opacity:.65}
+#lc .keys{display:flex; gap:14px; margin-top:12px; font:800 12px/1 var(--mono); color:#c9ccd5; align-items:center; flex-wrap:wrap}
+#lc .keys span.c{display:inline-flex; width:26px; height:26px; border-radius:50%; border:2px solid #3a3d48; background:#16161a; align-items:center; justify-content:center; margin-right:3px}
+#lc .tyres{display:grid; grid-template-columns:1fr 1fr; gap:8px}
+#lc .tcard{background:#2a2a2e; border-radius:12px; padding:10px 12px} #lc .tcard .big{font:800 30px/1 var(--mono)} #lc .tcard small{display:block; font:700 12px/1.45 var(--mono); color:#8e929e; margin-top:5px}
+#lc .win{display:flex; justify-content:space-between; font:800 12px/1 var(--mono); color:#9a9ea9; margin:2px 2px 8px; letter-spacing:.06em}
+#lc .foot{margin-top:10px; padding:13px 16px; border-radius:20px; background:#2a2a2e; font:800 14px/1.2 var(--mono); display:flex; justify-content:space-between}
+body.lc-sheet #lc #lc-mfd{opacity:.45}
+</style>
 </head>
 <body>
 <div id="view"></div>
@@ -1923,7 +1991,10 @@ body.hud-edit #input-meter{pointer-events:auto;z-index:85}
       <!-- Logo -->
       <div id="ms-logo" style="display:flex;flex-direction:column;gap:4px">
         <span style="letter-spacing:.02em">GRID<span class="ms-logo-slash">/</span>LINE</span>
-        <a href="/index.html" style="font:600 9px var(--mono);color:rgba(255,255,255,.35);letter-spacing:.15em;text-decoration:none" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.35)'">ANDERE SPIELE &rsaquo;</a>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a href="main-menu.html" style="font:700 9px var(--mono);color:rgba(255,255,255,.52);letter-spacing:.15em;text-decoration:none" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.52)'">SPIELAUSWAHL &rsaquo;</a>
+          <a href="index.html" style="font:600 9px var(--mono);color:rgba(255,255,255,.35);letter-spacing:.15em;text-decoration:none" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,.35)'">ANDERE SPIELE &rsaquo;</a>
+        </div>
       </div>
 
       <!-- Player center -->
@@ -2979,12 +3050,14 @@ body.hud-edit #input-meter{pointer-events:auto;z-index:85}
 <script src="assets/GLTFLoader.js" defer></script>
 <script src="assets/vehicle-animation.js?v=1" defer></script>
 <script src="assets/meshopt_decoder.js" defer></script>
-<script src="assets/tracks.js?v=20260911d" defer></script>
+<script src="assets/tracks.js?v=20261210c" defer></script>
 <script src="assets/tracks/bahrain-gp.js?v=20260914b" defer></script>
 <script src="assets/tracks/hanoi-street-circuit.js?v=20260914a" defer></script>
 <!-- Production replacements: each file removes the legacy track entry before
      registering the corrected mesh, centerline and elevation profile. -->
-<script src="assets/tracks/redbull-ring.js?v=20260913h" defer></script>
+<script src="assets/tracks/redbull-ring.js?v=20260913l" defer></script>
+<script src="assets/tracks/redbull-ring-line.js?v=1" defer></script>
+<script src="assets/tracks/silverstone-gp-line.js?v=3" defer></script>
 <script src="assets/tracks/spa_francorchamps_2022.js?v=20260914a" defer></script>
 <script src="assets/tracks/monza-mesh.js?v=20260910h" defer></script>
 <script src="assets/tracks/silverstone-gp-ai.js?v=1" defer></script>
@@ -3329,7 +3402,7 @@ const CARS = [
     id:'ferrari296gt3', name:'Ferrari 296 GT3', classType:'gt3',
     color:0xd8102a, accent:0x1a1a1a, rim:0xe0c357,
     model:{
-      url:'assets/models/ferrari_296_gt3.glb',
+      url:'assets/models/ferrari_296_gt3_lod.glb',
       scale:1,
       targetLength:4.7,
       yOffset:0,
@@ -4293,7 +4366,7 @@ class SoundManager {
     if(this.sampleManifest || this.sampleManifestLoading) return;
     this.sampleManifestLoading=true;
     try{
-      const res = await fetch('assets/sounds/engine/manifest.json?v=20260915a', {cache:'no-store'});
+      const res = await fetch('assets/sounds/engine/manifest.json?v=30260915a', {cache:'no-store'});
       if(res.ok) this.sampleManifest = await res.json();
     }catch(e){
       this.sampleManifest = null;
@@ -4611,6 +4684,70 @@ const Tex = {
 };
 
 /* ============================ STRECKE ============================ */
+/* ============================ PIT-SYSTEM (neu) ============================
+   Datengetrieben: def.pitSystem = { speedLimit, lanes:[{id,name,path[[x,z,y]],gateIn,laneStart,laneEnd,gateOut,len,half,
+   entryIdx,exitIdx,boxRowOffset,boxes[[x,z,y,heading]]}] }. Jede Boxengasse ist ein Pfad (Einfahrt -> Fast Lane -> Ausfahrt);
+   Boxen liegen neben dem Pfad. Auto, KI, Boxenstopp-Logik und Anzeige fragen nur noch dieses Objekt. */
+class PitSystem{
+  constructor(track, spec){
+    this.track=track; this.limitKmh=spec.speedLimit||80; this.lanes=[]; this.boxes=[];
+    for(const L of spec.lanes){
+      const path=L.path.map(p=>({x:p[0],z:p[1],y:p[2]})), cum=[0];
+      for(let i=1;i<path.length;i++) cum.push(cum[i-1]+Math.hypot(path[i].x-path[i-1].x,path[i].z-path[i-1].z));
+      let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9; for(const p of path){ x0=Math.min(x0,p.x); x1=Math.max(x1,p.x); z0=Math.min(z0,p.z); z1=Math.max(z1,p.z); }
+      const lane={id:L.id,name:L.name,path,cum,len:cum[cum.length-1],gateIn:L.gateIn,laneStart:L.laneStart,laneEnd:L.laneEnd,gateOut:L.gateOut,
+        half:L.half||6.8,entryIdx:L.entryIdx,exitIdx:L.exitIdx,boxRow:L.boxRowOffset||3.4,bb:[x0-L.half-3,x1+L.half+3,z0-L.half-3,z1+L.half+3],boxes:[]};
+      /* Einfahrt/Ausfahrt als Streckenindex des Spiels (die Daten kennen nur Pfade) */
+      const near=(x,z)=>{ let bd=1e18,bi=0; const S=track.samples; for(let i=0;i<S.length;i++){ const d=(S[i].pos.x-x)**2+(S[i].pos.z-z)**2; if(d<bd){ bd=d; bi=i; } } return bi; };
+      lane.entryIdx=near(path[0].x,path[0].z); lane.exitIdx=near(path[path.length-1].x,path[path.length-1].z);
+      this.lanes.push(lane);
+      for(let b=0;b<L.boxes.length;b++){
+        const d=L.boxes[b], box={slot:this.boxes.length,lane:lane,laneBox:b,stopPos:new THREE.Vector3(d[0],d[2],d[1]),heading:d[3],sampleIdx:0,lateralOff:0,serviceRadius:4.5};
+        const pr=this.locate(lane,d[0],d[1]); box.s=pr.s; lane.boxes.push(box); this.boxes.push(box);
+      }
+    }
+  }
+  /** Nächster Punkt auf dem Pfad: {s, d, i} (s = Pfadlänge ab Anfang, d = Abstand) */
+  locate(lane,x,z){
+    const P=lane.path; let bd=1e18,bs=0,bi=0;
+    for(let i=0;i<P.length-1;i++){
+      const a=P[i],b=P[i+1],abx=b.x-a.x,abz=b.z-a.z,den=abx*abx+abz*abz;
+      const t=den>1e-9?Math.max(0,Math.min(1,((x-a.x)*abx+(z-a.z)*abz)/den)):0;
+      const dx=x-(a.x+abx*t),dz=z-(a.z+abz*t),d2=dx*dx+dz*dz;
+      if(d2<bd){ bd=d2; bi=i; bs=lane.cum[i]+(lane.cum[i+1]-lane.cum[i])*t; }
+    }
+    return {s:bs,d:Math.sqrt(bd),i:bi};
+  }
+  /** Punkt + Fahrtrichtung bei Pfadlänge s */
+  pointAt(lane,s){
+    const P=lane.path,cum=lane.cum; s=Math.max(0,Math.min(lane.len,s));
+    let lo=0,hi=P.length-2; while(lo<hi){ const m=(lo+hi+1)>>1; if(cum[m]<=s) lo=m; else hi=m-1; }
+    const a=P[lo],b=P[lo+1],seg=Math.max(1e-6,cum[lo+1]-cum[lo]),t=Math.max(0,Math.min(1,(s-cum[lo])/seg));
+    return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t,y:a.y+(b.y-a.y)*t,tx:(b.x-a.x)/seg,tz:(b.z-a.z)/seg};
+  }
+  /** Position in einer Boxengasse (Fast Lane + Arbeitsbereich) oder null */
+  query(x,z){
+    for(const lane of this.lanes){
+      const bb=lane.bb; if(x<bb[0]||x>bb[1]||z<bb[2]||z>bb[3]) continue;
+      const r=this.locate(lane,x,z);
+      if(r.d<=lane.half && r.s>=lane.gateIn && r.s<=lane.gateOut) return {lane,s:r.s,d:r.d};
+    }
+    return null;
+  }
+  /** Boxengasse, deren Einfahrt als nächstes vor dem Streckenindex idx kommt */
+  laneAhead(idx){
+    const N=this.track.N; let best=null,bd=1e9;
+    for(const l of this.lanes){ const d=(l.entryIdx-idx+N)%N; if(d<bd){ bd=d; best=l; } }
+    return best;
+  }
+  /** Freie Box in einer Gasse (reserved = Set belegter Slots); bevorzugt die erste ab minS */
+  freeBox(lane,reserved,minS){
+    for(const b of lane.boxes) if(!reserved.has(b.slot) && b.s>=(minS||0)) return b;
+    for(const b of lane.boxes) if(!reserved.has(b.slot)) return b;
+    return null;
+  }
+}
+
 class Track {
   /** Baut Fahrbahn, Kerbs, Banketten, Leitplanken, Zäune, Tribünen, Umgebung */
   constructor(def, scene){
@@ -4632,6 +4769,7 @@ class Track {
     this.group = new THREE.Group();
     scene.add(this.group);
     this.buildSpline();
+    if(def.pitSystem){ try{ this.pit=new PitSystem(this,def.pitSystem); this.buildPitVisuals(); }catch(e){ console.warn('[Track] PitSystem:',e); this.pit=null; } }
     if(def.meshUrl && def.mesh && def.mesh.rawSurface){
       /* rawSurface: die GLB liefert die komplette sichtbare Strecke selbst —
          Fahrbahn, Kerbs, Linien, Auslaufzonen, Terrain. Es wird NICHTS
@@ -4987,6 +5125,24 @@ class Track {
       for(let i=0;i<N;i++) rawOff[i]=idealOff[i];
     }
 
+    /* Eigene Linie aus dem Linien-Editor (assets/tracks/redbull-ring-line.js): Querversatz und Tempo je Sample aus den gebackenen Punkten */
+    let ilNeed=null;
+    const IL=this.def.idealLine;
+    if(IL && IL.x && IL.x.length>50){
+      const M=IL.x.length, vs=new Float32Array(N); ilNeed=new Float32Array(N);
+      for(let i=0;i<N;i++){
+        const sp=S[i]; let bj=-1, bd=1e18;
+        const j0=Math.round(i*M/N);
+        for(let d=-80; d<=80; d++){ const j=((j0+d)%M+M)%M, dx=IL.x[j]-sp.pos.x, dz=IL.z[j]-sp.pos.z, q=dx*dx+dz*dz; if(q<bd){ bd=q; bj=j; } }
+        if(bd>400){ bd=1e18; for(let j=0;j<M;j++){ const dx=IL.x[j]-sp.pos.x, dz=IL.z[j]-sp.pos.z, q=dx*dx+dz*dz; if(q<bd){ bd=q; bj=j; } } }
+        idealOff[i]=clamp((IL.x[bj]-sp.pos.x)*sp.side.x+(IL.z[bj]-sp.pos.z)*sp.side.z, -this.halfW+0.4, this.halfW-0.4);
+        vs[i]=IL.v[bj];
+      }
+      const look=Math.max(2,Math.round(50/seg));
+      for(let i=0;i<N;i++){ let vm=vs[i]; for(let k=1;k<=look;k++) vm=Math.min(vm,vs[(i+k)%N]); ilNeed[i]=clamp((vs[i]-vm)/Math.max(vs[i],1),0,1); }
+    }
+
+    if(IL && IL.x && IL.x.length>50){ this._buildIdealFromPoints(IL); return; }
     /* ── 4. Mesh mit 5-Zonen-Farbe ── */
     const positions=[], colors=[], indices=[];
     const bandH=0.55;   // Halbbreite des Bandes in Metern → 1.1m total
@@ -4998,7 +5154,7 @@ class Track {
       const cz=s.pos.z+s.side.z*off;
       const y=s.pos.y+0.06;
 
-      const brakeNeed=clamp((vCorner[idx]-vTarget[idx])/Math.max(vCorner[idx],1),0,1);
+      const brakeNeed=ilNeed ? ilNeed[idx] : clamp((vCorner[idx]-vTarget[idx])/Math.max(vCorner[idx],1),0,1);
       let r,g,b;
       if(brakeNeed>0.38){
         r=0.97; g=0.04; b=0.04;             // Dunkelrot: Vollbremsung
@@ -5029,7 +5185,7 @@ class Track {
     geo.setAttribute('color',   new THREE.Float32BufferAttribute(colors,3));
     geo.setIndex(indices);
     const mat=new THREE.MeshBasicMaterial({
-      vertexColors:true, transparent:true, opacity:0.90,
+      vertexColors:true, transparent:true, opacity:0.90, side:THREE.DoubleSide,
       depthWrite:false,
       polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-2,
     });
@@ -5038,8 +5194,35 @@ class Track {
     mesh.frustumCulled=false;
     mesh.visible=false;
     this.idealLineMesh=mesh;
+    /* Band auf die Hoehe des Bodenrasters legen (sobald es geladen ist): liegt es nur auf der Mittellinienhoehe, verschwindet es stellenweise im Asphalt */
+    this._fixIdealY=()=>{ const a=geo.attributes.position; for(let i=0;i<a.count;i++){ const g=this.groundAt(a.getX(i),a.getZ(i)); if(g!==null) a.setY(i,g+0.10); } a.needsUpdate=true; };
     this.group.add(mesh);
     this.idealLineVisible=false;
+  }
+
+  /** Ideallinie direkt aus den gebackenen Linien-Punkten (x,z,v): Band folgt exakt der Linie, Hoehe aus dem Bodenraster, Farbe nach Bremsbedarf */
+  _buildIdealFromPoints(IL){
+    const M=IL.x.length, X=IL.x, Z=IL.z, V=IL.v, S=this.samples, N=this.N;
+    let len=0; for(let i=0;i<M;i++) len+=Math.hypot(X[(i+1)%M]-X[i],Z[(i+1)%M]-Z[i]);
+    const look=Math.max(2,Math.round(50/(len/M)));
+    const need=new Float32Array(M);
+    for(let i=0;i<M;i++){ let vm=V[i]; for(let k=1;k<=look;k++) vm=Math.min(vm,V[(i+k)%M]); need[i]=clamp((V[i]-vm)/Math.max(V[i],1),0,1); }
+    const col=b=>{ if(b>0.38) return [0.97,0.04,0.04]; if(b>0.20) return [0.97,lerp(0.38,0.05,(b-0.20)/0.18),0.03]; if(b>0.09) return [0.97,lerp(0.65,0.38,(b-0.09)/0.11),0.03]; if(b>0.03) return [lerp(0.82,0.97,(b-0.03)/0.06),lerp(0.94,0.65,(b-0.03)/0.06),0.03]; return [0.08,0.90,0.16]; };
+    const positions=[], colors=[], indices=[], hw=0.65;
+    for(let i=0;i<=M;i++){
+      const k=i%M, a=(k-1+M)%M, b=(k+1)%M; let tx=X[b]-X[a], tz=Z[b]-Z[a]; const tl=Math.hypot(tx,tz)||1; tx/=tl; tz/=tl;
+      let bj=0,bd=1e18; const j0=Math.round(k*N/M); for(let d=-60;d<=60;d++){ const j=((j0+d)%N+N)%N, dx=S[j].pos.x-X[k], dz=S[j].pos.z-Z[k], q=dx*dx+dz*dz; if(q<bd){ bd=q; bj=j; } }
+      const y=S[bj].pos.y+0.10, c=col(need[k]);
+      positions.push(X[k]+tz*hw,y,Z[k]-tx*hw, X[k]-tz*hw,y,Z[k]+tx*hw); colors.push(...c,...c);
+      if(i>0){ const r0=(i-1)*2; indices.push(r0,r0+1,r0+2,r0+1,r0+3,r0+2); }
+    }
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3)); geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3)); geo.setIndex(indices);
+    const mat=new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.92,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+    const mesh=new THREE.Mesh(geo,mat); mesh.renderOrder=5; mesh.frustumCulled=false; mesh.visible=false;
+    this.idealLineMesh=mesh;
+    this._fixIdealY=()=>{ const a=geo.attributes.position; for(let i=0;i<a.count;i++){ const g=this.groundAt(a.getX(i),a.getZ(i)); if(g!==null) a.setY(i,g+0.10); } a.needsUpdate=true; };
+    this.group.add(mesh); this.idealLineVisible=false;
   }
 
   setIdealLineVisible(v){
@@ -5248,6 +5431,28 @@ class Track {
       this.group.add(new THREE.Mesh(g2,fenceMat));
     };
     buildWall(1); buildWall(-1);
+  }
+
+  /** Neues Pit-System: Boxen-Markierungen, Mechaniker-Lichter und Ein-/Ausfahrt-Tore je Boxengasse */
+  buildPitVisuals(){
+    const pit=this.pit; this.pitBoxes=pit.boxes;
+    for(const box of pit.boxes){
+      const marker=new THREE.Mesh(new THREE.PlaneGeometry(3.1,5.2),new THREE.MeshBasicMaterial({color:0xffd400,transparent:true,opacity:0.58,side:THREE.DoubleSide}));
+      marker.rotation.x=-Math.PI/2; marker.rotation.z=box.heading;
+      marker.position.copy(box.stopPos); marker.position.y+=0.05; this.group.add(marker);
+      const lightMat=new THREE.MeshBasicMaterial({color:0x222222});
+      const light=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.12,0.22),lightMat);
+      light.position.copy(box.stopPos); light.position.y+=0.16; this.group.add(light);
+      box.marker=marker; box.light=light; box.lightMat=lightMat;
+    }
+    const gate=(lane,s,color)=>{
+      const q=pit.pointAt(lane,s), w=lane.half-0.8, g=new THREE.Group();
+      const postMat=new THREE.MeshLambertMaterial({color}), geo=new THREE.BoxGeometry(0.22,2.8,0.22);
+      const l=new THREE.Mesh(geo,postMat), r=new THREE.Mesh(geo,postMat), beam=new THREE.Mesh(new THREE.BoxGeometry(w*2,0.22,0.22),new THREE.MeshLambertMaterial({color:0x171a1e}));
+      l.position.set(-w,1.4,0); r.position.set(w,1.4,0); beam.position.set(0,2.8,0); g.add(l,r,beam);
+      g.rotation.y=Math.atan2(q.tx,q.tz); g.position.set(q.x,q.y,q.z); this.group.add(g);
+    };
+    for(const lane of pit.lanes){ gate(lane,lane.gateIn,0x22c463); gate(lane,lane.gateOut,0xffb017); }
   }
 
   /** Baut die Boxengasse: graues Asphaltband + Boxen-Gebäude + Tempolimit-Schild */
@@ -6437,6 +6642,59 @@ class Track {
   }
 
   /** Liefert für eine Position: nächster Sample-Index, Lateral-Offset, Bodenhöhe, Untergrund */
+  /* Bodenhoehe aus dem gebackenen Raster der Strecken-GLB (tools/track-fix, tools/bake-ground-grid.mjs): die Hoehe dort, wo das Rad
+     wirklich steht, nicht die Mittellinienhoehe (Querneigung bis 0.8 m). null ohne Raster / ausserhalb. */
+  groundAt(x, z){
+    if(!this.def.groundGrid) return null;
+    let g = this._gg;
+    if(!g){
+      g = this._gg = { ready: false };
+      Promise.all([fetch(this.def.groundGrid + '.json?v=10').then(r => r.json()), fetch(this.def.groundGrid + '.bin?v=10').then(r => r.arrayBuffer()), fetch(this.def.groundGrid + '_surf.bin?v=10').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null), fetch(this.def.groundGrid + '_walls.json?v=10').then(r => r.ok ? r.json() : null).catch(() => null), fetch(this.def.groundGrid + '_walls.bin?v=10').then(r => r.ok ? r.arrayBuffer() : null).catch(() => null)])
+        .then(([m, buf, sbuf, wm, wbuf]) => { Object.assign(g, m, { data: new Uint16Array(buf), surf: sbuf ? new Uint8Array(sbuf) : null, walls: (wm && wbuf) ? Object.assign({ bits: new Uint8Array(wbuf) }, wm) : null, ready: true }); if(this._fixIdealY) this._fixIdealY(); })
+        .catch(e => console.warn('[Track] Bodenraster nicht geladen', e));
+    }
+    if(!g.ready) return null;
+    const fx = (x - g.minX) / g.cell - 0.5, fz = (z - g.minZ) / g.cell - 0.5, i = Math.floor(fx), j = Math.floor(fz);
+    if(i < 0 || j < 0 || i >= g.w - 1 || j >= g.h - 1) return null;
+    const d = g.data, k = j * g.w + i, a = d[k], b = d[k + 1], c = d[k + g.w], e = d[k + g.w + 1];
+    if(a === 65535 || b === 65535 || c === 65535 || e === 65535) return null;
+    const tx = fx - i, tz = fz - j;
+    return g.base + g.scale * ((a * (1 - tx) + b * tx) * (1 - tz) + (c * (1 - tx) + e * tx) * tz);
+  }
+
+  /* Untergrund an einem Weltpunkt aus der Klassenkarte (1 Asphalt, 2 Kerb, 3 Auslauf, 4 Gras, 5 Kies) -> SURF-Wert; null ohne Karte/Daten */
+  surfaceAt(x, z){
+    const g = this._gg; if(!g || !g.ready || !g.surf) return null;
+    const i = Math.floor((x - g.minX) / g.cell), j = Math.floor((z - g.minZ) / g.cell);
+    if(i < 0 || j < 0 || i >= g.w || j >= g.h) return null;
+    const c = g.surf[j * g.w + i];
+    return c === 1 || c === 3 ? SURF.TRACK : c === 2 ? SURF.KERB : (c === 4 || c === 5) ? SURF.GRASS : null;
+  }
+
+  /* rohe Klasse (0 unbekannt, 1 Asphalt, 2 Kerb, 3 Auslauf, 4 Gras, 5 Kies) fuer die Streckenlimit-Regel; -1 ohne Karte */
+  surfaceClassAt(x, z){
+    const g = this._gg; if(!g || !g.ready || !g.surf) return -1;
+    const i = Math.floor((x - g.minX) / g.cell), j = Math.floor((z - g.minZ) / g.cell);
+    return (i < 0 || j < 0 || i >= g.w || j >= g.h) ? -1 : g.surf[j * g.w + i];
+  }
+
+  /* Wand-Karte (Leitplanken/Mauern/Gebaeude aus dem Streckenmodell): liegt der Punkt in einer Wand, Normale zur naechsten freien Zelle + Eindringtiefe */
+  wallPush(x, z){
+    const g = this._gg, w = g && g.ready && g.walls; if(!w) return null;
+    const at = (i, j) => (i < 0 || j < 0 || i >= w.w || j >= w.h) ? 0 : (w.bits[(j * w.w + i) >> 3] >> ((j * w.w + i) & 7)) & 1;
+    const ci = Math.floor((x - w.minX) / w.cell), cj = Math.floor((z - w.minZ) / w.cell);
+    if(!at(ci, cj)) return null;
+    for(let r = 1; r <= 10; r++){
+      let bx = 0, bz = 0, n = 0;
+      for(let dj = -r; dj <= r; dj++) for(let di = -r; di <= r; di++){
+        if(Math.max(Math.abs(di), Math.abs(dj)) !== r || at(ci + di, cj + dj)) continue;
+        bx += di; bz += dj; n++;
+      }
+      if(n){ const l = Math.hypot(bx, bz) || 1; return { nx: bx / l, nz: bz / l, depth: (r + 0.5) * w.cell }; }
+    }
+    return null;
+  }
+
   query(pos, lastIdx){
     const S=this.samples,N=this.N;
     let best=lastIdx, bd=Infinity;
@@ -6464,6 +6722,8 @@ class Track {
     let surf=SURF.GRASS;
     if(al<=this.halfW) surf=SURF.TRACK;
     else if(al<=this.halfW+this.kerbW) surf=SURF.KERB;
+    /* gemessene Untergrund-Karte (Strecken-GLB) hat Vorrang vor der festen Breite */
+    if(this.def.groundGrid){ this.groundAt(pos.x, pos.z); const sm = this.surfaceAt(pos.x, pos.z); if(sm !== null) surf = sm; }
     /* Boxengasse: Bereich auf einer Streckenseite, in einem Index-Bereich
        def.pitLane = { side: -1|+1, idxStart, idxEnd, innerOff, outerOff } */
     let inPitLane = false;
@@ -6508,7 +6768,12 @@ class Track {
         }
       }
     }
-    return {idx:best, lat, groundY, surf, slope, inPitLane, inPitSlowLane,
+    let pitLaneId=null, pitS=0;
+    if(this.pit && al>=this.halfW+0.3){
+      const pq=this.pit.query(pos.x,pos.z);
+      if(pq){ inPitLane=true; inPitSlowLane=true; surf=SURF.TRACK; pitLaneId=pq.lane.id; pitS=pq.s; }
+    }
+    return {idx:best, lat, groundY, surf, slope, inPitLane, inPitSlowLane, pitLaneId, pitS,
             progress:(s.dist+clamp(lon,0,this.segLen))/this.totalLen,
             tan:s.tan, side:s.side, curv:s.curv};
   }
@@ -6674,6 +6939,8 @@ class Car {
   /* --------- Prozedurales GT3-Modell (Karosserie, Flügel, Räder, Lichter) --------- */
   buildMesh(envMap){
     const g=this.group=new THREE.Group();
+    /* Gieren zuerst, dann Nicken/Rollen im Auto-System (Standardreihenfolge XYZ kippt das Auto bei Kurs != 0 ueber die Weltachsen) */
+    g.rotation.order='YXZ';
     const bodyMat=new THREE.MeshPhongMaterial({color:this.def.color, shininess:90, envMap, reflectivity:0.5, combine:THREE.MixOperation});
     const darkMat=new THREE.MeshPhongMaterial({color:0x0c0d0f, shininess:30});
     const accMat=new THREE.MeshPhongMaterial({color:this.def.accent, shininess:80, envMap, reflectivity:0.3, combine:THREE.MixOperation});
@@ -7252,10 +7519,10 @@ class Car {
       /* Nur strafen wenn die laterale Position KLAR im Pit-Lane-Bereich ist,
          nicht bloß am Rand der Detection-Zone */
       const pl = this._track?.def?.pitLane || (typeof Game !== 'undefined' && Game.track?.def?.pitLane);
-      if(pl){
-        const pitMid = (pl.innerOff + pl.outerOff) / 2;
+      const pitSys = this._track?.pit || (typeof Game !== 'undefined' && Game.track?.pit);
+      if(pl || pitSys){
         const latAbs = Math.abs(q.lat);
-        const clearlyInPit = latAbs > pl.innerOff + 1 && latAbs < pl.outerOff - 1;
+        const clearlyInPit = pitSys ? true : (latAbs > pl.innerOff + 1 && latAbs < pl.outerOff - 1);
         if(clearlyInPit && !this._pitSpeedingPenaltyGiven && this === (typeof Game !== 'undefined' ? Game.car : null)){
           this.driveThroughPenaltyPending = true;
           this.driveThroughInPit = false;
@@ -7489,7 +7756,8 @@ class Car {
 
     /* --- Reifen-Reibwerte: Untergrund × Fahrzeug × laterale Lastverlagerung --- */
     let muF = d.gripF/1.30 * baseMu * muFCorr * weatherGrip * lineGrip * rhGripMul * ((tempGrip('FL') + tempGrip('FR')) * 0.5);
-    let muR = d.gripR/1.30 * baseMu * muRCorr * weatherGrip * lineGrip * rhGripMul * ((tempGrip('RL') + tempGrip('RR')) * 0.5);
+    /* GT3: mehr Hinterachsgrip gegenueber dem Datenblatt - das Heck bricht sonst beim Gaswegnehmen/Einlenken zu schnell aus (handling-test: Heckschlupf 5.5 -> 4.4 Grad) */
+    let muR = d.gripR*(d.classType==='gt3' ? 1.12 : 1)/1.30 * baseMu * muRCorr * weatherGrip * lineGrip * rhGripMul * ((tempGrip('RL') + tempGrip('RR')) * 0.5);
     /* Streckenspezifische KI-Kalibrierung. Sie wird vom AIDriver nur für das
        Silverstone-WR-Profil gesetzt und verändert Spielerfahrzeuge nie. */
     const aiGripBoost=this._aiPaceBoost?.grip || 1;
@@ -7960,6 +8228,13 @@ class Car {
       ? Math.max(assistFactor, winterCountersteer ? 1.0 : 0, winterSpinCatch * 0.96)
       : lerp(assistFactor, Math.max(assistFactor, 0.85), powerSlip);
     this.yawRate += (yawKin - this.yawRate) * Math.min(1, dt*5.4*sideDampGrip*stabilityFactor*drsFailMul);
+    /* Stabilitaetshilfe gegen Dreher (ESP-artig): was ueber die kinematisch moegliche Gierrate (+Reserve) hinausgeht, wird abgebaut, stark beim Bremsen.
+       Normale Rutscher bleiben frei, aber ein Auto, das sich unter Bremsen/Lastwechsel zum Dreher aufschaukelt, faengt sich. */
+    if(!snowMode && !this.drsJammed && speed > 8){
+      const yawFree = Math.abs(yawKin) * 1.25 + 0.12;
+      const yawExcess = Math.abs(this.yawRate) - yawFree;
+      if(yawExcess > 0) this.yawRate -= Math.sign(this.yawRate) * yawExcess * Math.min(1, dt * (3.5 + 7 * input.brake));
+    }
     this.vy *= Math.max(0, 1 - dt*3.2*sideDampGrip*stabilityFactor*drsFailMul);
     /* Am Raidillon-Scheitel verliert ein zu schnelles Spielerauto durch die
        entlastete Hinterachse seine Richtungsstabilitaet. Der Impuls wirkt
@@ -8073,11 +8348,65 @@ class Car {
       }
     }
 
+    /* Wand-Karte des Streckenmodells: acht Punkte der Karosserie gegen Leitplanken/Mauern; tiefster Treffer schiebt das Auto heraus und prallt ab */
+    if(!_phantomSeg && !inPitAccess && track.def.groundGrid && !this._frozen){
+      const sh = Math.sin(this.heading), ch = Math.cos(this.heading), hl = 2.25, hw = 0.98;
+      let best = null;
+      for(const [lon, lat] of [[hl,0],[hl,hw],[hl,-hw],[0,hw],[0,-hw],[-hl,0],[-hl,hw],[-hl,-hw]]){
+        const p = track.wallPush(this.pos.x + sh*lon + ch*lat, this.pos.z + ch*lon - sh*lat);
+        if(p && (!best || p.depth > best.depth)) best = p;
+      }
+      if(best){
+        this.pos.x += best.nx * Math.min(best.depth, 3); this.pos.z += best.nz * Math.min(best.depth, 3);
+        let wx = sin*this.vx + cos*this.vy, wz = cos*this.vx - sin*this.vy;
+        const into = -(wx*best.nx + wz*best.nz);
+        if(into > 0){
+          const restitution = lerp(0.12, 0.34, clamp((into-1.5)/18, 0, 1));
+          wx += best.nx*into*(1+restitution); wz += best.nz*into*(1+restitution);
+          const tangent = wx*(-best.nz) + wz*best.nx, tangentLoss = clamp(0.025 + into*0.006, 0.025, 0.16);
+          wx -= (-best.nz)*tangent*tangentLoss; wz -= best.nx*tangent*tangentLoss;
+          this.vx = sin*wx + cos*wz; this.vy = cos*wx - sin*wz;
+          const sideInCarX = -(best.nx*sin + best.nz*cos), sideInCarZ = -(best.nx*cos - best.nz*sin);
+          this.yawRate = clamp(this.yawRate*0.72 - sideInCarX*sideInCarZ*into*0.035, -2.8, 2.8);
+          if(into > 2.2 && sound) sound.impact(into);
+          if(typeof Game !== 'undefined') Game.shake = Math.min(1, into*0.08);
+          if(into > 1.5){
+            const _wn = typeof performance!=='undefined' ? performance.now() : 0;
+            if(!this._wcCD || _wn-this._wcCD > 500){ this.wallContacts = (this.wallContacts||0) + 1; this._wcCD = _wn; }
+            this.applyDamageFromImpact(sideInCarX, sideInCarZ, into);
+          }
+        }
+      }
+    }
+
     // No estimated pit-divider collision. The previous 1 m lateral band had
     // no corresponding rendered wall and trapped cars on procedural tracks.
 
     if(!_phantomSeg){
-      this.pos.y = q2.groundY + (q2.surf===SURF.KERB ? Math.abs(Math.sin(this.pos.x*3 + this.pos.z*3))*0.03 : 0);
+      /* Auto auf den Boden: Hoehe unter jedem der 4 Raeder aus dem Streckenmodell; Auto-Hoehe = Mittel, Nick und Wank aus den Radpunkten */
+      this._roadPitch = null; this._roadRoll = null;
+      let _gy = null;
+      if(track.def.groundGrid){
+        const sh = Math.sin(this.heading), ch = Math.cos(this.heading), ht = 0.83;
+        const pt = (lon, lat) => track.groundAt(this.pos.x + sh*lon + ch*lat, this.pos.z + ch*lon - sh*lat);
+        const fl = pt(this.a, ht), fr = pt(this.a, -ht), rl = pt(-this.b, ht), rr = pt(-this.b, -ht);
+        /* Streckenlimit nach LibreCorsa: nur Asphalt und Kerb zaehlen als Strecke; alle vier Raeder daneben = neben der Strecke */
+        { const cl = (lon, lat) => track.surfaceClassAt(this.pos.x + sh*lon + ch*lat, this.pos.z + ch*lon - sh*lat);
+          const c4 = [cl(this.a, ht), cl(this.a, -ht), cl(-this.b, ht), cl(-this.b, -ht)];
+          this._offAll = c4.every(c => c > 0) ? c4.every(c => c !== 1 && c !== 2) : undefined; }
+        if(fl !== null && fr !== null && rl !== null && rr !== null){
+          _gy = (fl + fr + rl + rr) / 4;
+          this._roadPitch = -Math.atan(((fl + fr) / 2 - (rl + rr) / 2) / (this.a + this.b));
+          this._roadRoll = Math.atan(((fl + rl) / 2 - (fr + rr) / 2) / (2 * ht));
+          /* Karosserie nickt/wankt (Lastwechsel): die Raeder duerfen dadurch nicht in den Asphalt tauchen */
+          _gy += 0.5 * (Math.abs(this.bodyPitch || 0) * (this.a + this.b) * 0.5 + Math.abs(this.bodyRoll || 0) * ht);
+        }
+      }
+      /* Hoehe zeitlich glaetten und die Stufe pro Schritt begrenzen: kein Huepfen durch Rauschen im Boden, kein Abheben */
+      { const _ty = (_gy !== null ? _gy : q2.groundY);
+        if(this._yS == null || Math.abs(_ty - this._yS) > 1.5) this._yS = _ty;
+        else { const mx = Math.max(0.04, Math.abs(this.vx) * dt * 0.7); this._yS += clamp((_ty - this._yS) * (1 - Math.exp(-dt * 30)), -mx, mx); }
+        this.pos.y = this._yS + (q2.surf===SURF.KERB ? Math.abs(Math.sin(this.pos.x*3 + this.pos.z*3))*0.012 : 0); }
       this.query = q2;
       this.sampleIdx = q2.idx;
       this.surf = q2.surf;
@@ -8117,8 +8446,8 @@ class Car {
       const rain        = weatherHeat.rain || 0;
       /* Gleichgewicht beim normalen Fahren — Reifen bleiben stabil nahe diesem Wert */
       const cruiseBase  = 72;
-      const slideExtra  = clamp((this.sliding || 0) * 22 + Math.abs(this.yawRate) * 2.8, 0, 28);
-      const brakeExtra  = input.brake * 18;
+      const slideExtra  = clamp((this.sliding || 0) * 14 + Math.abs(this.yawRate) * 2.2, 0, 16);
+      const brakeExtra  = input.brake * 11;
       const throttleEx  = input.throttle * 5;
       const rainCool    = rain * 9;
 
@@ -8136,9 +8465,9 @@ class Car {
 
       for(const key of ['FL','FR','RL','RR']){
         const cur = this.tireTemp[key];
-        const tgt = clamp(target[key], 40, tHi + 28);
+        const tgt = clamp(target[key], 40, tHi + 14);
         /* Aufheizen schnell (Bremsen/Slides), Abkühlen sehr träge */
-        const rate = tgt > cur ? 0.28 : 0.045;
+        const rate = tgt > cur ? 0.22 : 0.10;
         this.tireTemp[key] += (tgt - cur) * Math.min(1, dt * rate);
       }
     }
@@ -8254,10 +8583,11 @@ class Car {
     /* Align the whole car with the road gradient. Previously only suspension
        pitch was rendered, leaving cars horizontal on Eau Rouge and Spielberg
        and making one axle visibly float above the asphalt. */
-    const roadPitch = -Math.atan(this.query?.slope || 0);
+    const roadPitch = this._roadPitch != null ? this._roadPitch : -Math.atan(this.query?.slope || 0);
     this.trackPitch = lerp(this.trackPitch || roadPitch, roadPitch, 1-Math.exp(-dt*12));
+    this._roadRollS = lerp(this._roadRollS || 0, this._roadRoll != null ? this._roadRoll : 0, 1-Math.exp(-dt*12));
     this.group.rotation.x = this.trackPitch + this.bodyPitch;
-    this.group.rotation.z = this.bodyRoll;
+    this.group.rotation.z = this.bodyRoll + this._roadRollS;
     this.group.position.y = this.pos.y + serviceLift + (this._track?.def?.visualCarYOffset || 0);
 
     /* Räder: Spin im inneren, Lenkwinkel im äußeren Group + Aufhängungs-Höhe pro Rad
@@ -8640,6 +8970,7 @@ class ReplayRecorder {
       if(!cs){ cs = {}; slot.cars[i] = cs; }
       cs.x = c.pos.x; cs.z = c.pos.z; cs.y = c.pos.y||0;
       cs.h = c.heading; cs.vx = c.vx; cs.color = c.def?.color||0xff2e3d;
+      cs.p = c.group ? c.group.rotation.x : 0; cs.r = c.group ? c.group.rotation.z : 0;
       if(i === 0 && playerInput){
         cs.thr = Math.round(playerInput.throttle*100)/100;
         cs.brk = Math.round(playerInput.brake*100)/100;
@@ -8703,6 +9034,7 @@ class ReplayRecorder {
       return {
         x:ca.x+(cb.x-ca.x)*alpha, z:ca.z+(cb.z-ca.z)*alpha, y:ca.y+(cb.y-ca.y)*alpha,
         h:ca.h+wrapAngle(cb.h-ca.h)*alpha, vx:ca.vx+(cb.vx-ca.vx)*alpha, color:ca.color,
+        p:(ca.p||0)+((cb.p||0)-(ca.p||0))*alpha, r:(ca.r||0)+((cb.r||0)-(ca.r||0))*alpha,
         thr:ca.thr!=null?(ca.thr+(cb.thr-ca.thr)*alpha):undefined,
         brk:ca.brk!=null?(ca.brk+(cb.brk-ca.brk)*alpha):undefined,
         str:ca.str!=null?(ca.str+(cb.str-ca.str)*alpha):undefined
@@ -9491,6 +9823,36 @@ class AIDriver {
     }
   }
 
+  /** Neues Pit-System: Ziel-Punkt + Tempo fuer die Boxengasse. null = normal fahren. */
+  _pitGuide(car,track,q,speed,pit){
+    const st=this.pitState, N=track.N;
+    if(st!=='go-to-pit' && !(st==='done-pit' && this._pitLane)){ if(st!=='done-pit') this._pitLane=null; return null; }
+    const box=car.assignedBox!=null?pit.boxes[car.assignedBox]:null;
+    let lane;
+    if(st==='go-to-pit'){ lane=box?box.lane:pit.laneAhead(q.idx); this._pitLane=lane; } else lane=this._pitLane;
+    if(!lane) return null;
+    const pr=pit.locate(lane,car.pos.x,car.pos.z), look=clamp(speed*0.9,9,28), V60=60/3.6-0.8;
+    if(st==='done-pit'){
+      if(pr.s>=lane.len-6 || pr.d>26){ this._pitLane=null; this.pitState='racing'; car.pitLimiterActive=false; return null; }
+      const t=pit.pointAt(lane,pr.s+look);
+      return {mode:'exit',x:t.x,z:t.z,vMax:pr.s<lane.gateOut?V60:60};
+    }
+    const toEntry=(lane.entryIdx-q.idx+N)%N;
+    const onPath=pr.s>2 && pr.d<24;
+    const atEntry=pr.d<26 && (toEntry*track.segLen<=45 || toEntry>=N-Math.round(25/track.segLen));
+    if(!onPath && !atEntry){
+      const dist=toEntry*track.segLen;
+      if(toEntry<N/2) this._pitApproachV=Math.sqrt(22*22+2*5*Math.max(0,dist-25));
+      return null;
+    }
+    if(box && box.lane===lane && pr.s>=box.s-26){
+      const dx=box.stopPos.x-car.pos.x, dz=box.stopPos.z-car.pos.z, dist=Math.hypot(dx,dz);
+      return {mode:'box',x:box.stopPos.x,z:box.stopPos.z,vMax:dist<2.5?0:Math.min(V60,0.9*Math.sqrt(2*3.0*Math.max(0,dist-0.5)))};
+    }
+    const t=pit.pointAt(lane,Math.max(pr.s,0)+look);
+    return {mode:'lane',x:t.x,z:t.z,vMax:pr.s<lane.gateIn?100/3.6:V60};
+  }
+
   updatePitStrategy(car, race, track){
     if(typeof Game!=='undefined'&&!Game.pitStopsEnabled) return;
     const currentLap = race ? race.lap : 1;
@@ -9682,7 +10044,8 @@ class AIDriver {
       const inp = this.input;
       this.stuckT=0; this.revT=0; this.fwdRescueT=0;
       if(!q.inPitLane && Math.abs(q.lat) > track.def.halfWidth+2){ this.pitState='go-to-pit'; return inp; }
-      if(track.def.pitLane){
+      if(track.pit){ inp.steer=0; }
+      else if(track.def.pitLane){
         const pl = track.def.pitLane;
         const pitMidOff = (pl.innerOff+pl.outerOff)/2 * pl.side;
         const li = (q.idx + Math.round(8/track.segLen)) % track.N;
@@ -9713,7 +10076,11 @@ class AIDriver {
 
     const off = car.surf===SURF.GRASS || Math.abs(q.lat)>track.def.halfWidth-0.3;
     let pitDriving=false, pitMode=null;
-    if(track.def.pitLane){
+    this._pitApproachV=0; this._pg=null;
+    if(track.pit){
+      const pg=this._pitGuide(car,track,q,speed,track.pit);
+      if(pg){ pitDriving=true; pitMode=pg.mode; this._pg=pg; }
+    } else if(track.def.pitLane){
       if(this.pitState==='go-to-pit'){ pitDriving=true; pitMode=q.inPitLane?'lane':'entry'; }
       else if(this.pitState==='done-pit'&&q.inPitLane){ pitDriving=true; pitMode='exit'; }
     }
@@ -9763,6 +10130,18 @@ class AIDriver {
       if(ahead && dist<40) tgtV = Math.min(tgtV, sc.speed*dist/40);
     }
 
+    if(this._pitApproachV) tgtV=Math.min(tgtV,this._pitApproachV);
+    // Pit-Anfahrt (neues Pit-System: Pfad folgen)
+    if(pitDriving && track.pit && this._pg){
+      const pg=this._pg; tgtV=Math.min(tgtV,pg.vMax);
+      const dxB=pg.x-car.pos.x, dzB=pg.z-car.pos.z;
+      const err=wrapAngle(Math.atan2(dxB,dzB)-car.heading);
+      const inp=this.input;
+      inp.steer+=clamp(clamp(err*1.3-car.yawRate*0.35,-1,1)-inp.steer,-4.8*dt,4.8*dt);
+      this.applyPedals(v,tgtV);
+      this.applyTractionControl(car,v,kAero);
+      return inp;
+    }
     // Pit-Anfahrt
     if(pitDriving){
       const pl=track.def.pitLane, seg=track.segLen;
@@ -12818,6 +13197,19 @@ const Game = {
   ────────────────────────────────────────────────────── */
   _pitSetupShown: false,
 
+  /** Faehrt der Spieler in die andere Boxengasse, bekommt er dort eine freie Box (die erste voraus, sonst irgendeine). */
+  updatePitLaneSwitch(){
+    const car=this.car, pit=this.track?.pit; if(!pit || !car || !car.query || car.pitStopState!=='idle') return;
+    const id=car.query.pitLaneId; if(!id) return;
+    const cur=car.assignedBox!=null ? pit.boxes[car.assignedBox] : null;
+    if(cur && cur.lane.id===id) return;
+    const lane=pit.lanes.find(l=>l.id===id); if(!lane) return;
+    const reserved=new Set(); for(const c of this.allCars) if(c!==car && c.assignedBox!=null) reserved.add(c.assignedBox);
+    for(const k of Object.values(MP.pitSlots||{})) reserved.add(k);
+    const box=pit.freeBox(lane,reserved,car.query.pitS+8);
+    if(box){ car.assignedBox=box.slot; if(this.playerBoxArrow) {this.playerBoxArrow.grp.position.x=box.stopPos.x; this.playerBoxArrow.grp.position.z=box.stopPos.z;}; }
+  },
+
   pitInteractionState(){
     const car=this.car, track=this.track;
     const box=track?.pitBoxes && car?.assignedBox != null ? track.pitBoxes[car.assignedBox] : null;
@@ -13983,7 +14375,7 @@ const Game = {
     }
 
     this.track=new Track(trackDef, scene);
-    this.track.setIdealLineVisible(this.settings.idealLine || false);
+    this.track.setIdealLineVisible(this.settings.idealLine || !!trackDef.idealLine);
     const _baseDef = CARS[this.selCar];
     const _carDef = (this.selLivery > 0 && _baseDef.liveries?.[this.selLivery])
       ? Object.assign({}, _baseDef, {_modelOverride: _baseDef.liveries[this.selLivery].model})
@@ -15970,8 +16362,14 @@ const Game = {
       this.car.assignedBox=Number.isInteger(ownSlot) && ownSlot>=0 && ownSlot<this.track.pitBoxes.length ? ownSlot : null;
       const reserved=new Set(Object.values(MP.pitSlots));
       if(this.car.assignedBox!=null) reserved.add(this.car.assignedBox);
-      this.aiCars.forEach(c => {
+      this.aiCars.forEach((c,ai) => {
         let slot=0;
+        if(this.track.pit){
+          /* beide Boxengassen nutzen: jede zweite KI parkt in der zweiten Gasse, sonst in der ersten */
+          const lanes=this.track.pit.lanes, want=lanes[(ai%2===1 && lanes[1]) ? 1 : 0];
+          const fb=this.track.pit.freeBox(want,reserved,0) || this.track.pit.freeBox(lanes[0],reserved,0) || (lanes[1] && this.track.pit.freeBox(lanes[1],reserved,0));
+          c.assignedBox=fb?fb.slot:null; if(fb) reserved.add(fb.slot); return;
+        }
         while(slot<this.track.pitBoxes.length && reserved.has(slot)) slot++;
         c.assignedBox=slot<this.track.pitBoxes.length ? slot : null;
         if(c.assignedBox!=null) reserved.add(c.assignedBox);
@@ -16793,7 +17191,8 @@ const Game = {
     const edge = this.track.halfW + this.track.kerbW + 0.6;
     const latExcess = Math.max(0, Math.abs(q.lat) - edge);
     const speed = this.car.speedKmh;
-    if(q.surf === SURF.GRASS && latExcess > 0.8 && speed > 35){
+    const offAll = this.car._offAll;
+    if((offAll !== undefined ? offAll : (q.surf === SURF.GRASS && latExcess > 0.8)) && speed > 35){
       race.offTrackTime = (race.offTrackTime || 0) + dt;
       race.maxLatExcess = Math.max(race.maxLatExcess || 0, latExcess);
       if(latExcess > 4.0 && speed > 55) race.hardCutScore = (race.hardCutScore || 0) + dt * 2.2;
@@ -17411,6 +17810,7 @@ const Game = {
       MP.updateNameTags(this.cameraRig?.cam, this.renderer);
       if(this.car && this.state==='race') Collision.check(this.car, MP.remoteCars);
       /* Boxenmenue nur nach bewusster Interaktion oeffnen. */
+      this.updatePitLaneSwitch();
       this.updatePitInteractionHint();
       /* Mechaniker-Licht pro Box: rot=arbeit aktiv, grün=fertig, off=leer */
       if(this.track && this.track.pitBoxes){
@@ -18556,6 +18956,7 @@ const Game = {
         if(!cs || !car.group) return;
         car.group.position.set(cs.x, cs.y||0, cs.z);
         car.group.rotation.y = cs.h;
+        car.group.rotation.x = cs.p || 0; car.group.rotation.z = cs.r || 0;
         // WICHTIG: auch car.pos updaten damit Chase-Kamera funktioniert
         if(car.pos){ car.pos.x=cs.x; car.pos.y=cs.y||0; car.pos.z=cs.z; }
         car.heading = cs.h;
@@ -19016,5 +19417,107 @@ addEventListener('DOMContentLoaded',()=>Game.boot());
     <h2>8. Schlussbestimmungen</h2>
     <p>Es gilt das Recht der Bundesrepublik Deutschland. Sollten einzelne Bestimmungen dieser AGB unwirksam sein, bleibt die Wirksamkeit der &uuml;brigen Bestimmungen unber&uuml;hrt.</p>
   </section>
+
+<script id="lc-hud">
+(function(){
+  const $=id=>document.getElementById(id);
+  const root=document.createElement('div'); root.id='lc';
+  root.innerHTML=`
+   <div id="lc-card" class="box"><div class="r1"><b id="lc-title">ZEITFAHREN R1</b><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="8" cy="8" r="6.2"/><path d="M8 4.5V8l2.4 1.6"/></svg><em id="lc-clock" style="font-style:normal">0:00.0</em></span></div>
+     <div class="r2"><span class="tag"><i id="lc-class">GT3</i></span><span class="tag"><i id="lc-pos">P1</i></span></div>
+     <div class="r3"><span id="lc-lapn">1</span><span id="lc-cur">--:--.---</span><span id="lc-best">--.---</span></div></div>
+   <div id="lc-pill"><div id="lc-gear">N</div><div class="mid"><div id="lc-dots">${'<span></span>'.repeat(10)}</div>
+     <div class="vals"><div><small>KM/H</small><b id="lc-spd">0</b></div><div><small>DELTA</small><b id="lc-delta">--.---</b></div></div></div><div id="lc-abs">ABS</div></div>
+   <div id="lc-banner"><div class="t"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#101216" stroke-width="2.2"><path d="M4 16 16 4M5 6l5 5M10 15l6-6"/></svg><span id="lc-bt">RUNDE GELÖSCHT</span></div><div><b id="lc-bh">STRECKENLIMIT · RUNDE GELÖSCHT</b><small id="lc-bs">NEBEN DER STRECKE</small></div></div>
+   <div id="lc-env" class="box"><div><small>AIR</small><b id="lc-air">--</b></div><div><small>TRK</small><b id="lc-trk">--</b></div><div><small>SURF</small><b id="lc-surf">DRY</b></div></div>
+   <canvas id="lc-trace" class="box" width="528" height="164"></canvas>
+   <div id="lc-mfd" class="box"><span class="tag"><i>MFD</i></span><span>PIT</span><span class="s">S</span><span id="lc-pit">Keine Stopps</span><span class="key">I</span></div>
+   <div id="lc-sheet"></div>`;
+  const attach=()=>{ const h=$('hud'); if(h && !$('lc')) h.appendChild(root); };
+  const digits=t=>(String(t||'').match(/\d+/)||['1'])[0];
+  const hist=[]; let last=0, tab=-1, sel=0, prevValid=true, bannerUntil=0;       // tab: -1 zu, 0 CAR, 1 PIT, 2 INFO
+  const car=()=>(typeof Game!=='undefined'&&Game.car)||null;
+  const maps=()=>{ const c=car(); return (c&&typeof ENGINE_MAPS!=='undefined'&&(ENGINE_MAPS[c.def.classType]||ENGINE_MAPS.gt3))||[]; };
+  const ROWS=[
+    {k:'tcLevel',  label:'Traktionskontrolle', min:1, max:6, step:1, fmt:v=>v<=1?'AUS':String(v)},
+    {k:'absLevel', label:'ABS',                min:1, max:6, step:1, fmt:v=>String(v)},
+    {k:'engineMap',label:'Motor-Map',          min:0, max:3, step:1, fmt:v=>{const m=maps()[v]; return m?m.short:String(v);}},
+    {k:'diffLock', label:'Differenzialsperre', min:20,max:80,step:5, fmt:v=>v+'%'},
+    {k:'brakeBalance',label:'Bremsbalance',    min:45,max:70,step:1, bar:true},
+  ];
+  const setv=(r,d)=>{ const c=car(); if(!c||!c.setup) return; const cur=c.setup[r.k]??(r.k==='engineMap'?2:r.min); const m=r.k==='engineMap'?Math.max(0,maps().length-1):r.max; c.setup[r.k]=Math.max(r.min,Math.min(m,cur+d*r.step)); };
+  const tyreCol=(t,lo,hi)=>t<lo-2?'#19d3f3':t>hi+2?'#ff4458':'#2be3a0';
+  function render(){
+    const el=$('lc-sheet'); if(tab<0){ el.classList.remove('on'); document.body.classList.remove('lc-sheet'); return; }
+    el.classList.add('on'); document.body.classList.add('lc-sheet'); const c=car(); if(!c){ el.innerHTML=''; return; }
+    const tabs=['AUTO','BOX','INFO'].map((t,i)=>`<div class="${i===tab?'on':''}">${t}</div>`).join('')+'<div class="k">I</div>';
+    let body='', keys='';
+    if(tab===0){
+      const st=c.setup||{};
+      body=ROWS.filter(r=>!r.bar).map((r,i)=>{ const v=st[r.k]??(r.k==='engineMap'?2:r.min), n=r.max-r.min+1, seg=(r.k==='diffLock')?0:Math.min(n,12);
+        const bars=seg?`<div class="seg">${Array.from({length:seg},(_,j)=>`<i class="${j<Math.round((v-r.min)/(r.max-r.min)*(seg-1))+1?'on':''}"></i>`).join('')}</div>`:'';
+        return `<div class="row2 ${sel===i?'sel':''}" style="${sel===i&&seg?'display:block':''}"><div style="display:flex;justify-content:space-between;width:100%"><span>${r.label}</span><b class="${v<=1&&r.k==='tcLevel'?'dim':''}">${r.fmt(v)}</b></div>${sel===i?bars:''}</div>`; }).join('');
+      const bb=st.brakeBalance??60; body+=`<div class="bb ${sel===4?'sel':''}"><small>◄ Hinten</small><b>BB ${bb}%</b><small>Vorne ►</small></div>`;
+      keys='<span><span class="c">-</span><span class="c">=</span>WÄHLEN</span><span><span class="c">,</span><span class="c">.</span>ÄNDERN</span><span><span class="c">0</span>ZU</span>';
+    } else if(tab===1){
+      const w=c.tireWear||{}, avg=Math.round(100*((w.FL||1)+(w.FR||1)+(w.RL||1)+(w.RR||1))/4), fuel=(c.fuelKg||0), cmp=(c.setup&&c.setup.compound)||'medium';
+      const stops=typeof Game!=='undefined'&&Game.pitStopsEnabled;
+      body=`<div class="row2"><span>Boxenstopps</span><b>${stops?'AN':'AUS'}</b></div><div class="row2"><span>Reifen</span><b>${cmp.toUpperCase()}</b></div><div class="row2"><span>Profil</span><b>${avg}%</b></div><div class="row2"><span>Sprit</span><b>${fuel.toFixed(1)} kg</b></div>
+        <div class="lbl">BOX ANFAHREN</div><div class="row2"><span class="dim" style="font-size:13px">In der Boxengasse anhalten (P = Limiter), dann öffnet sich das Boxen-Setup.</span></div>`;
+      keys='<span><span class="c">0</span>ZU</span>';
+    } else {
+      const comp=(typeof TIRE_COMPOUNDS!=='undefined'&&TIRE_COMPOUNDS[(c.setup&&c.setup.compound)||'medium'])||{tempRange:[72,103]}, lo=comp.tempRange[0], hi=comp.tempRange[1], w=c.tireWear||{}, t=c.tireTemp||{};
+      const card=k=>{ const T=Math.round(t[k]||0), col=tyreCol(T,lo,hi), tr=Math.round(100*(w[k]||1)); return `<div class="tcard"><div class="big" style="color:${col}">${T}°</div><small>${tr}% Profil</small><small>${k==='FL'?'vorne links':k==='FR'?'vorne rechts':k==='RL'?'hinten links':'hinten rechts'}</small></div>`; };
+      const all=['FL','FR','RL','RR'].every(k=>(t[k]||0)>=lo-2&&(t[k]||0)<=hi+2), avg=Math.round(100*['FL','FR','RL','RR'].reduce((a,k)=>a+(w[k]||1),0)/4);
+      body=`<div class="win"><span>FENSTER ${Math.round(lo)}°–${Math.round(hi)}°</span><span><span style="color:#19d3f3">KALT</span> <span style="color:#2be3a0">IM</span> <span style="color:#ff4458">HEISS</span></span></div><div class="tyres">${card('FL')}${card('FR')}${card('RL')}${card('RR')}</div>
+        <div class="foot"><span style="color:${all?'#2be3a0':'#ffb300'}">${all?'Alle vier im Fenster':'Nicht alle im Fenster'}</span><span>${avg}% Profil</span></div>`;
+      keys='<span><span class="c">0</span>ZU</span>';
+    }
+    el.innerHTML=`<div class="tabs">${tabs}</div>${body}<div class="keys">${keys}</div>`;
+  }
+  const draw=()=>{ const cv=$('lc-trace'), c=cv.getContext('2d'), W=cv.width, H=cv.height; c.clearRect(0,0,W,H); c.fillStyle='#0c0e13'; c.fillRect(0,0,W,H);
+    const n=hist.length; if(n<2) return; const step=W/180; const fill=(key,fc,sc)=>{ c.beginPath(); c.moveTo(W-(n-1)*step,H-2); for(let i=0;i<n;i++) c.lineTo(W-(n-1-i)*step, H-6-(H-14)*hist[i][key]); c.lineTo(W,H-2); c.closePath(); c.fillStyle=fc; c.fill(); c.beginPath(); for(let i=0;i<n;i++){ const x=W-(n-1-i)*step, y=H-6-(H-14)*hist[i][key]; i?c.lineTo(x,y):c.moveTo(x,y);} c.strokeStyle=sc; c.lineWidth=3; c.stroke(); };
+    fill('b','rgba(120,24,38,.75)','#ff3b4d'); fill('t','rgba(18,110,80,.75)','#2be3a0'); };
+  setInterval(()=>{
+    attach(); const G=(typeof Game!=='undefined')?Game:null; if(!G||!$('lc')) return;
+    const car_=G.car, vis=$('hud')&&!$('hud').classList.contains('hidden'); if(!vis||!car_) return;
+    const mode=G.mode==='tt'?'ZEITFAHREN':(G.mode==='practice'?'TRAINING':'RENNEN');
+    $('lc-title').textContent=mode+' R'+digits(($('lap')||{}).textContent);
+    $('lc-clock').textContent=($('laptime')||{}).textContent||'';
+    $('lc-class').textContent=String((car_.def&&(car_.def.classBadge||car_.def.classType))||'GT3').toUpperCase();
+    const pos=$('pos'); $('lc-pos').textContent=(pos&&!pos.classList.contains('hidden'))?pos.textContent.replace(/\s/g,''):'P1';
+    $('lc-lapn').textContent=digits(($('lap')||{}).textContent); $('lc-cur').textContent=($('laptime')||{}).textContent||'--';
+    $('lc-best').textContent=(($('bestlap')||{}).textContent||'--.---').replace(/^\d+:/,'');
+    $('lc-gear').textContent=($('gear')||{}).textContent||'N'; $('lc-spd').textContent=($('speed')||{}).textContent||'0';
+    const hasBest=!/^[-:.\s—]*$/.test(($('bestlap')||{}).textContent||'');
+    $('lc-delta').textContent=hasBest?(($('delta')||{}).textContent||'--.---').trim():'--.---';
+    const dots=$('lc-dots').children, n=Math.round(Math.max(0,Math.min(1,((car_.rpmRatio||0)-0.55)/0.43))*10), blink=(car_.rpmRatio||0)>0.985&&(Date.now()%200<100);
+    for(let i=0;i<10;i++) dots[i].style.background=(i<n&&!blink)?(i<5?'#2be3a0':i<8?'#ffc933':'#ff3b4d'):(blink?'#ff3b4d':'#2b2e37');
+    const w=G.weather||{}; $('lc-air').textContent=Number.isFinite(w.airTemp)?Math.round(w.airTemp)+'°':'--'; $('lc-trk').textContent=Number.isFinite(w.trackTemp)?Math.round(w.trackTemp)+'°':'--';
+    $('lc-surf').textContent=(w.rain||0)>0.5?'WET':(w.rain||0)>0.15?'DAMP':'DRY';
+    $('lc-pit').textContent=G.pitStopsEnabled?'Boxenstopp möglich':'Keine Stopps';
+    /* Streckenlimit-Meldung: einmal beim Uebergang gueltig -> ungueltig */
+    const rv=G.race?G.race.lapValid!==false:true;
+    if(prevValid&&!rv){ const why=G.race.invalidReason||''; const tl=why==='track_limits';
+      $('lc-bt').textContent=tl?'RUNDE GELÖSCHT':'RUNDE UNGÜLTIG'; $('lc-bh').textContent=tl?'STRECKENLIMIT · RUNDE GELÖSCHT':'RUNDE UNGÜLTIG'; $('lc-bs').textContent=tl?'NEBEN DER STRECKE':String(why||'').replace(/_/g,' ').toUpperCase(); $('lc-banner').classList.add('on'); bannerUntil=performance.now()+4500; }
+    prevValid=rv; if($('lc-banner').classList.contains('on')&&performance.now()>bannerUntil) $('lc-banner').classList.remove('on');
+    const now=performance.now(); if(now-last>33){ last=now; const inp=G.input||{}; hist.push({t:Math.max(0,Math.min(1,inp.throttle||0)), b:Math.max(0,Math.min(1,inp.brake||0))}); if(hist.length>180) hist.shift(); draw(); }
+    if(tab>=0) render();
+  },100);
+  addEventListener('keydown',e=>{
+    if(/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||'')) return;
+    if(e.code==='KeyI'&&!e.repeat){ tab=tab>=2?-1:tab+1; sel=0; render(); e.stopImmediatePropagation(); return; }
+    if(tab<0) return;
+    const k=e.code; let used=true;
+    if(k==='Digit0'||k==='Numpad0'){ tab=-1; render(); }
+    else if(tab===0&&(k==='Minus'||k==='NumpadSubtract')){ sel=(sel+ROWS.length-1)%ROWS.length; render(); }
+    else if(tab===0&&(k==='Equal'||k==='NumpadAdd')){ sel=(sel+1)%ROWS.length; render(); }
+    else if(tab===0&&k==='Comma'){ setv(ROWS[sel],-1); render(); }
+    else if(tab===0&&k==='Period'){ setv(ROWS[sel],1); render(); }
+    else used=false;
+    if(used){ e.preventDefault(); e.stopImmediatePropagation(); }
+  },true);
+})();
+</script>
 </body>
 </html>

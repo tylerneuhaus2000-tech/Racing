@@ -22,7 +22,7 @@ function createWindow() {
     },
   });
 
-  win.loadFile('gt3-web-racer.html');
+  win.loadFile('main-menu.html');
   win.once('ready-to-show', () => {
     win.show();
     win.focus();

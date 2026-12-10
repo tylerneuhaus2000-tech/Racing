@@ -1,0 +1,5031 @@
+[
+ {
+  "i": 0,
+  "node": "Object_4",
+  "mat": "Acuredbullring1051Mtl.003",
+  "tris": 12,
+  "area": 1147,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -382.6,
+    -24.3,
+    -344
+   ],
+   [
+    -134.9,
+    -24.3,
+    -270.1
+   ]
+  ],
+  "size": [
+   247.7,
+   0,
+   73.9
+  ],
+  "distCL": 14,
+  "dyCL": 0,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "tex": false,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 1147,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 1143,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 1,
+  "node": "Object_5",
+  "mat": "Acuredbullring1051Mtl.003_0",
+  "tris": 475,
+  "area": 171,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    58.2,
+    -10.2,
+    -422.4
+   ],
+   [
+    580.6,
+    36.1,
+    332.4
+   ]
+  ],
+  "size": [
+   522.4,
+   46.3,
+   754.8
+  ],
+  "distCL": 5.9,
+  "dyCL": 13.4,
+  "color": [
+   86,
+   89,
+   74
+  ],
+  "tex": true,
+  "band": {
+   "road": 29,
+   "kerb": 52,
+   "near": 90,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 29,
+   "kerb": 52,
+   "near": 90,
+   "far": 0
+  },
+  "roadDy": 0.39
+ },
+ {
+  "i": 2,
+  "node": "Object_6",
+  "mat": "Acuredbullring1051Mtl.003_1",
+  "tris": 1737,
+  "area": 2532,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -624.6,
+    -16.1,
+    -141
+   ],
+   [
+    564.3,
+    33.9,
+    309.1
+   ]
+  ],
+  "size": [
+   1188.9,
+   50.1,
+   450.1
+  ],
+  "distCL": 28.6,
+  "dyCL": -0.3,
+  "color": [
+   207,
+   184,
+   179
+  ],
+  "tex": true,
+  "band": {
+   "road": 216,
+   "kerb": 502,
+   "near": 1814,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 216,
+   "kerb": 502,
+   "near": 1813,
+   "far": 0
+  },
+  "roadDy": -0.13
+ },
+ {
+  "i": 3,
+  "node": "Object_7",
+  "mat": "Acuredbullring1051Mtl.003_2",
+  "tris": 6819,
+  "area": 1490,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -651.3,
+    -24.4,
+    -427.8
+   ],
+   [
+    600.7,
+    38.5,
+    344.6
+   ]
+  ],
+  "size": [
+   1252,
+   63,
+   772.5
+  ],
+  "distCL": 43.5,
+  "dyCL": 5.6,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "tex": true,
+  "band": {
+   "road": 1211,
+   "kerb": 16,
+   "near": 143,
+   "far": 120
+  },
+  "bandUp": {
+   "road": 1211,
+   "kerb": 16,
+   "near": 143,
+   "far": 120
+  },
+  "roadDy": 0.04
+ },
+ {
+  "i": 4,
+  "node": "Object_8",
+  "mat": "Acuredbullring1051Mtl.003_3",
+  "tris": 10014,
+  "area": 28754,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -625.8,
+    -24.2,
+    -415.2
+   ],
+   [
+    574.2,
+    35.8,
+    330.7
+   ]
+  ],
+  "size": [
+   1200,
+   60,
+   745.8
+  ],
+  "distCL": 39.5,
+  "dyCL": 10.4,
+  "color": [
+   0,
+   0,
+   0
+  ],
+  "tex": true,
+  "band": {
+   "road": 28745,
+   "kerb": 9,
+   "near": 0,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 28745,
+   "kerb": 9,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": 0.13
+ },
+ {
+  "i": 5,
+  "node": "Object_9",
+  "mat": "Acuredbullring1051Mtl.003_4",
+  "tris": 4032,
+  "area": 12316,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -627.1,
+    -21.5,
+    -419.8
+   ],
+   [
+    582.1,
+    35.7,
+    324.5
+   ]
+  ],
+  "size": [
+   1209.2,
+   57.3,
+   744.3
+  ],
+  "distCL": 50.4,
+  "dyCL": 11.4,
+  "color": [
+   19,
+   19,
+   20
+  ],
+  "tex": true,
+  "band": {
+   "road": 11639,
+   "kerb": 308,
+   "near": 368,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 11639,
+   "kerb": 308,
+   "near": 368,
+   "far": 0
+  },
+  "roadDy": 0.08
+ },
+ {
+  "i": 6,
+  "node": "Object_10",
+  "mat": "Acuredbullring1051Mtl.003_5",
+  "tris": 352,
+  "area": 3320,
+  "up": 0.07,
+  "side": 0.46,
+  "bbox": [
+   [
+    -461.9,
+    -22.3,
+    -404.7
+   ],
+   [
+    -87.1,
+    -2.6,
+    -300.8
+   ]
+  ],
+  "size": [
+   374.8,
+   19.8,
+   103.9
+  ],
+  "distCL": 30,
+  "dyCL": 12.5,
+  "color": [
+   109,
+   121,
+   119
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 1402,
+   "far": 1918
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 225
+  },
+  "roadDy": null
+ },
+ {
+  "i": 7,
+  "node": "Object_11",
+  "mat": "Acuredbullring1051Mtl.003_6",
+  "tris": 1826,
+  "area": 16957269,
+  "up": 0.96,
+  "side": 0,
+  "bbox": [
+   [
+    -2738,
+    -61.5,
+    -2703
+   ],
+   [
+    2814,
+    552.9,
+    1645
+   ]
+  ],
+  "size": [
+   5552,
+   614.4,
+   4347.9
+  ],
+  "distCL": 568.3,
+  "dyCL": 26.7,
+  "color": [
+   40,
+   45,
+   24
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 16957269
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 16301240
+  },
+  "roadDy": null
+ },
+ {
+  "i": 8,
+  "node": "Object_12",
+  "mat": "Acuredbullring1051Mtl.003_7",
+  "tris": 10738,
+  "area": 4164,
+  "up": 0.99,
+  "side": 0,
+  "bbox": [
+   [
+    -610.6,
+    -24.4,
+    -453.6
+   ],
+   [
+    545.5,
+    35.2,
+    341.2
+   ]
+  ],
+  "size": [
+   1156.1,
+   59.6,
+   794.8
+  ],
+  "distCL": 8.8,
+  "dyCL": 8.2,
+  "color": [
+   88,
+   87,
+   78
+  ],
+  "tex": true,
+  "band": {
+   "road": 277,
+   "kerb": 232,
+   "near": 1799,
+   "far": 1856
+  },
+  "bandUp": {
+   "road": 276,
+   "kerb": 232,
+   "near": 1791,
+   "far": 1836
+  },
+  "roadDy": 0.13
+ },
+ {
+  "i": 9,
+  "node": "Object_13",
+  "mat": "Acuredbullring1051Mtl.003_8",
+  "tris": 1074,
+  "area": 552,
+  "up": 0.99,
+  "side": 0,
+  "bbox": [
+   [
+    -644.5,
+    -24.5,
+    -426.8
+   ],
+   [
+    594.9,
+    38,
+    345.3
+   ]
+  ],
+  "size": [
+   1239.4,
+   62.5,
+   772.1
+  ],
+  "distCL": 159.5,
+  "dyCL": 10.3,
+  "color": [
+   85,
+   83,
+   74
+  ],
+  "tex": true,
+  "band": {
+   "road": 163,
+   "kerb": 7,
+   "near": 127,
+   "far": 254
+  },
+  "bandUp": {
+   "road": 161,
+   "kerb": 7,
+   "near": 126,
+   "far": 254
+  },
+  "roadDy": 0.22
+ },
+ {
+  "i": 10,
+  "node": "Object_14",
+  "mat": "Acuredbullring1051Mtl.003_9",
+  "tris": 12752,
+  "area": 2966,
+  "up": 0.27,
+  "side": 0.71,
+  "bbox": [
+   [
+    -646.9,
+    -22.3,
+    -447.9
+   ],
+   [
+    633.3,
+    40.5,
+    356.9
+   ]
+  ],
+  "size": [
+   1280.2,
+   62.8,
+   804.8
+  ],
+  "distCL": 33.8,
+  "dyCL": 11.3,
+  "color": [
+   58,
+   81,
+   130
+  ],
+  "tex": true,
+  "band": {
+   "road": 135,
+   "kerb": 4,
+   "near": 1035,
+   "far": 1791
+  },
+  "bandUp": {
+   "road": 37,
+   "kerb": 0,
+   "near": 275,
+   "far": 479
+  },
+  "roadDy": 0.74
+ },
+ {
+  "i": 11,
+  "node": "Object_15",
+  "mat": "Acuredbullring1051Mtl.003_10",
+  "tris": 2890,
+  "area": 585,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -611.2,
+    -21.4,
+    -401.5
+   ],
+   [
+    564.7,
+    36.1,
+    332.1
+   ]
+  ],
+  "size": [
+   1175.9,
+   57.6,
+   733.6
+  ],
+  "distCL": 21.4,
+  "dyCL": 12.2,
+  "color": [
+   91,
+   91,
+   76
+  ],
+  "tex": true,
+  "band": {
+   "road": 219,
+   "kerb": 304,
+   "near": 62,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 219,
+   "kerb": 303,
+   "near": 62,
+   "far": 0
+  },
+  "roadDy": 0.37
+ },
+ {
+  "i": 12,
+  "node": "Object_16",
+  "mat": "Acuredbullring1051Mtl.003_11",
+  "tris": 837,
+  "area": 768,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -529.3,
+    -5.5,
+    -9.8
+   ],
+   [
+    115.9,
+    5.8,
+    148.7
+   ]
+  ],
+  "size": [
+   645.2,
+   11.2,
+   158.5
+  ],
+  "distCL": 36,
+  "dyCL": 2.7,
+  "color": [
+   99,
+   94,
+   83
+  ],
+  "tex": true,
+  "band": {
+   "road": 7,
+   "kerb": 760,
+   "near": 1,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 7,
+   "kerb": 760,
+   "near": 1,
+   "far": 0
+  },
+  "roadDy": -0.38
+ },
+ {
+  "i": 13,
+  "node": "Object_17",
+  "mat": "Acuredbullring1051Mtl.003_12",
+  "tris": 79,
+  "area": 88,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -489.3,
+    -3.8,
+    -5.2
+   ],
+   [
+    -330.8,
+    -2.3,
+    2.3
+   ]
+  ],
+  "size": [
+   158.5,
+   1.5,
+   7.5
+  ],
+  "distCL": 8.2,
+  "dyCL": -0.4,
+  "color": [
+   113,
+   102,
+   76
+  ],
+  "tex": true,
+  "band": {
+   "road": 47,
+   "kerb": 41,
+   "near": 0,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 47,
+   "kerb": 41,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": -0.11
+ },
+ {
+  "i": 14,
+  "node": "Object_18",
+  "mat": "Acuredbullring1051Mtl.003_13",
+  "tris": 717,
+  "area": 346,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    435.8,
+    10.7,
+    159.1
+   ],
+   [
+    573.2,
+    32,
+    287.7
+   ]
+  ],
+  "size": [
+   137.4,
+   21.3,
+   128.6
+  ],
+  "distCL": 7.2,
+  "dyCL": -0.1,
+  "color": [
+   19,
+   18,
+   17
+  ],
+  "tex": true,
+  "band": {
+   "road": 333,
+   "kerb": 11,
+   "near": 2,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 333,
+   "kerb": 11,
+   "near": 2,
+   "far": 0
+  },
+  "roadDy": -0.18
+ },
+ {
+  "i": 15,
+  "node": "Object_19",
+  "mat": "Acuredbullring1051Mtl.003_14",
+  "tris": 2307,
+  "area": 1958,
+  "up": 0.56,
+  "side": 0.39,
+  "bbox": [
+   [
+    -556.5,
+    -15.5,
+    -135.1
+   ],
+   [
+    225.5,
+    -2.9,
+    -106.2
+   ]
+  ],
+  "size": [
+   781.9,
+   12.6,
+   28.9
+  ],
+  "distCL": 119.9,
+  "dyCL": 0,
+  "color": [
+   159,
+   161,
+   162
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 1958
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 1106
+  },
+  "roadDy": null
+ },
+ {
+  "i": 16,
+  "node": "Object_20",
+  "mat": "Acuredbullring1051Mtl.003_15",
+  "tris": 19983,
+  "area": 1860,
+  "up": 0.33,
+  "side": 0.63,
+  "bbox": [
+   [
+    -336.6,
+    -24.5,
+    -332.8
+   ],
+   [
+    -73.3,
+    -16.7,
+    -138.7
+   ]
+  ],
+  "size": [
+   263.3,
+   7.7,
+   194
+  ],
+  "distCL": 82.9,
+  "dyCL": 2.7,
+  "color": [
+   178,
+   175,
+   171
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 1860
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 607
+  },
+  "roadDy": null
+ },
+ {
+  "i": 17,
+  "node": "Object_21",
+  "mat": "Acuredbullring1051Mtl.003_16",
+  "tris": 19868,
+  "area": 5166,
+  "up": 0.74,
+  "side": 0.23,
+  "bbox": [
+   [
+    -341.4,
+    -24.6,
+    -333.4
+   ],
+   [
+    -68.5,
+    -16.2,
+    -138.8
+   ]
+  ],
+  "size": [
+   272.9,
+   8.4,
+   194.6
+  ],
+  "distCL": 84.1,
+  "dyCL": 2.3,
+  "color": [
+   141,
+   141,
+   142
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 5166
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 3822
+  },
+  "roadDy": null
+ },
+ {
+  "i": 18,
+  "node": "Object_22",
+  "mat": "Acuredbullring1051Mtl.003_17",
+  "tris": 608,
+  "area": 87,
+  "up": 0,
+  "side": 0.99,
+  "bbox": [
+   [
+    -336.4,
+    -24.5,
+    -327.1
+   ],
+   [
+    89.1,
+    -14,
+    -142.4
+   ]
+  ],
+  "size": [
+   425.4,
+   10.5,
+   184.7
+  ],
+  "distCL": 81,
+  "dyCL": 3.1,
+  "color": [
+   49,
+   49,
+   49
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 87
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 19,
+  "node": "Object_23",
+  "mat": "Acuredbullring1051Mtl.003_18",
+  "tris": 19992,
+  "area": 1603,
+  "up": 0.34,
+  "side": 0.61,
+  "bbox": [
+   [
+    -170.8,
+    -24.4,
+    -329.8
+   ],
+   [
+    89.1,
+    -13.1,
+    -232.6
+   ]
+  ],
+  "size": [
+   259.9,
+   11.2,
+   97.2
+  ],
+  "distCL": 86,
+  "dyCL": 1.5,
+  "color": [
+   60,
+   63,
+   106
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 1603
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 551
+  },
+  "roadDy": null
+ },
+ {
+  "i": 20,
+  "node": "Object_24",
+  "mat": "Acuredbullring1051Mtl.003_19",
+  "tris": 19300,
+  "area": 3135,
+  "up": 0.73,
+  "side": 0.23,
+  "bbox": [
+   [
+    -170.6,
+    -24.3,
+    -329.8
+   ],
+   [
+    90.7,
+    -12.6,
+    -232.6
+   ]
+  ],
+  "size": [
+   261.3,
+   11.7,
+   97.2
+  ],
+  "distCL": 86.6,
+  "dyCL": 0.9,
+  "color": [
+   54,
+   57,
+   89
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 3135
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 2283
+  },
+  "roadDy": null
+ },
+ {
+  "i": 21,
+  "node": "Object_25",
+  "mat": "Acuredbullring1051Mtl.003_20",
+  "tris": 19977,
+  "area": 15581,
+  "up": 0.46,
+  "side": 0.5,
+  "bbox": [
+   [
+    -555.2,
+    -25.4,
+    -299.7
+   ],
+   [
+    214,
+    -2,
+    -129.2
+   ]
+  ],
+  "size": [
+   769.2,
+   23.4,
+   170.5
+  ],
+  "distCL": 105.7,
+  "dyCL": 3.2,
+  "color": [
+   116,
+   110,
+   106
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 15581
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 7129
+  },
+  "roadDy": null
+ },
+ {
+  "i": 22,
+  "node": "Object_26",
+  "mat": "Acuredbullring1051Mtl.003_21",
+  "tris": 14540,
+  "area": 202,
+  "up": 0.17,
+  "side": 0.6,
+  "bbox": [
+   [
+    -343,
+    -21.7,
+    -341.3
+   ],
+   [
+    274,
+    10.6,
+    165.5
+   ]
+  ],
+  "size": [
+   617.1,
+   32.4,
+   506.8
+  ],
+  "distCL": 110.7,
+  "dyCL": 0.8,
+  "color": [
+   135,
+   135,
+   135
+  ],
+  "tex": true,
+  "band": {
+   "road": 19,
+   "kerb": 0,
+   "near": 106,
+   "far": 77
+  },
+  "bandUp": {
+   "road": 3,
+   "kerb": 0,
+   "near": 18,
+   "far": 14
+  },
+  "roadDy": 7.7
+ },
+ {
+  "i": 23,
+  "node": "Object_27",
+  "mat": "Acuredbullring1051Mtl.003_22",
+  "tris": 18570,
+  "area": 16809,
+  "up": 0.04,
+  "side": 0.94,
+  "bbox": [
+   [
+    -658,
+    -24.2,
+    -450.5
+   ],
+   [
+    634.9,
+    40.4,
+    356.6
+   ]
+  ],
+  "size": [
+   1292.9,
+   64.6,
+   807.1
+  ],
+  "distCL": 17,
+  "dyCL": 10.2,
+  "color": [
+   127,
+   128,
+   128
+  ],
+  "tex": true,
+  "band": {
+   "road": 942,
+   "kerb": 5336,
+   "near": 6257,
+   "far": 4273
+  },
+  "bandUp": {
+   "road": 36,
+   "kerb": 195,
+   "near": 219,
+   "far": 144
+  },
+  "roadDy": -0.11
+ },
+ {
+  "i": 24,
+  "node": "Object_28",
+  "mat": "Acuredbullring1051Mtl.003_23",
+  "tris": 970,
+  "area": 2021,
+  "up": 0.61,
+  "side": 0.39,
+  "bbox": [
+   [
+    -175.3,
+    -19,
+    -331.3
+   ],
+   [
+    -138.2,
+    -10.7,
+    -301.7
+   ]
+  ],
+  "size": [
+   37.1,
+   8.3,
+   29.6
+  ],
+  "distCL": 33.4,
+  "dyCL": 9.2,
+  "color": [
+   129,
+   133,
+   132
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 709,
+   "far": 1311
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 388,
+   "far": 846
+  },
+  "roadDy": null
+ },
+ {
+  "i": 25,
+  "node": "Object_29",
+  "mat": "Acuredbullring1051Mtl.003_24",
+  "tris": 1013,
+  "area": 13529,
+  "up": 0.79,
+  "side": 0.14,
+  "bbox": [
+   [
+    -483.6,
+    -24.3,
+    -333.4
+   ],
+   [
+    -138,
+    -3.9,
+    -63.8
+   ]
+  ],
+  "size": [
+   345.7,
+   20.4,
+   269.6
+  ],
+  "distCL": 49.7,
+  "dyCL": 8.1,
+  "color": [
+   115,
+   117,
+   117
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 3898,
+   "far": 9631
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 2760,
+   "far": 7931
+  },
+  "roadDy": null
+ },
+ {
+  "i": 26,
+  "node": "Object_30",
+  "mat": "Acuredbullring1051Mtl.003_25",
+  "tris": 59,
+  "area": 96,
+  "up": 0.95,
+  "side": 0.04,
+  "bbox": [
+   [
+    -311.5,
+    -19.9,
+    -290.8
+   ],
+   [
+    -298.7,
+    -19,
+    -279.8
+   ]
+  ],
+  "size": [
+   12.8,
+   0.9,
+   10.9
+  ],
+  "distCL": 22.1,
+  "dyCL": 4.8,
+  "color": [
+   166,
+   165,
+   158
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 96,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 92,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 27,
+  "node": "Object_31",
+  "mat": "Acuredbullring1051Mtl.003_26",
+  "tris": 7518,
+  "area": 37816,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -662.3,
+    -19.6,
+    -445.6
+   ],
+   [
+    621.7,
+    39.2,
+    350.8
+   ]
+  ],
+  "size": [
+   1284,
+   58.8,
+   796.4
+  ],
+  "distCL": 72.5,
+  "dyCL": -4,
+  "color": [
+   151,
+   137,
+   124
+  ],
+  "tex": true,
+  "band": {
+   "road": 38,
+   "kerb": 2340,
+   "near": 22683,
+   "far": 12755
+  },
+  "bandUp": {
+   "road": 38,
+   "kerb": 2340,
+   "near": 22683,
+   "far": 12754
+  },
+  "roadDy": 0.25
+ },
+ {
+  "i": 28,
+  "node": "Object_32",
+  "mat": "Acuredbullring1051Mtl.003_27",
+  "tris": 10184,
+  "area": 701,
+  "up": 0.99,
+  "side": 0,
+  "bbox": [
+   [
+    -610.5,
+    -19.5,
+    -406.2
+   ],
+   [
+    233.6,
+    10.7,
+    263.4
+   ]
+  ],
+  "size": [
+   844.1,
+   30.1,
+   669.6
+  ],
+  "distCL": 7.8,
+  "dyCL": 3.9,
+  "color": [
+   103,
+   89,
+   83
+  ],
+  "tex": true,
+  "band": {
+   "road": 657,
+   "kerb": 20,
+   "near": 18,
+   "far": 6
+  },
+  "bandUp": {
+   "road": 653,
+   "kerb": 20,
+   "near": 18,
+   "far": 6
+  },
+  "roadDy": -0.13
+ },
+ {
+  "i": 29,
+  "node": "Object_33",
+  "mat": "Acuredbullring1051Mtl.003_28",
+  "tris": 1333,
+  "area": 3913,
+  "up": 0.84,
+  "side": 0.11,
+  "bbox": [
+   [
+    -383.4,
+    -24.6,
+    -436.4
+   ],
+   [
+    -2,
+    -17.1,
+    -210.9
+   ]
+  ],
+  "size": [
+   381.4,
+   7.5,
+   225.5
+  ],
+  "distCL": 18,
+  "dyCL": 0.7,
+  "color": [
+   121,
+   114,
+   96
+  ],
+  "tex": true,
+  "band": {
+   "road": 579,
+   "kerb": 795,
+   "near": 1746,
+   "far": 794
+  },
+  "bandUp": {
+   "road": 342,
+   "kerb": 416,
+   "near": 1719,
+   "far": 792
+  },
+  "roadDy": -2.13
+ },
+ {
+  "i": 30,
+  "node": "Object_34",
+  "mat": "Acuredbullring1051Mtl.003_29",
+  "tris": 20000,
+  "area": 57265,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -629.2,
+    -24.6,
+    -419.4
+   ],
+   [
+    578,
+    35.7,
+    332.8
+   ]
+  ],
+  "size": [
+   1207.2,
+   60.3,
+   752.2
+  ],
+  "distCL": 4.3,
+  "dyCL": 7.7,
+  "color": [
+   140,
+   140,
+   140
+  ],
+  "tex": true,
+  "band": {
+   "road": 47140,
+   "kerb": 2411,
+   "near": 5254,
+   "far": 2461
+  },
+  "bandUp": {
+   "road": 47139,
+   "kerb": 2410,
+   "near": 5254,
+   "far": 2460
+  },
+  "roadDy": 0
+ },
+ {
+  "i": 31,
+  "node": "Object_35",
+  "mat": "Acuredbullring1051Mtl.003_30",
+  "tris": 20000,
+  "area": 4587626,
+  "up": 0,
+  "side": 1,
+  "bbox": [
+   [
+    -1212.4,
+    -27.5,
+    -607.4
+   ],
+   [
+    1657.1,
+    569.2,
+    1570.2
+   ]
+  ],
+  "size": [
+   2869.5,
+   596.7,
+   2177.6
+  ],
+  "distCL": 313.5,
+  "dyCL": 125.5,
+  "color": [
+   39,
+   47,
+   30
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 5307,
+   "far": 4582318
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 32,
+  "node": "Object_36",
+  "mat": "Acuredbullring1051Mtl.003_31",
+  "tris": 1917,
+  "area": 86,
+  "up": 0.99,
+  "side": 0,
+  "bbox": [
+   [
+    -610.3,
+    -24.4,
+    -426.3
+   ],
+   [
+    483.4,
+    35.7,
+    329.9
+   ]
+  ],
+  "size": [
+   1093.7,
+   60.2,
+   756.2
+  ],
+  "distCL": 44,
+  "dyCL": 4.8,
+  "color": [
+   124,
+   121,
+   116
+  ],
+  "tex": true,
+  "band": {
+   "road": 85,
+   "kerb": 0,
+   "near": 1,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 85,
+   "kerb": 0,
+   "near": 1,
+   "far": 0
+  },
+  "roadDy": 0.03
+ },
+ {
+  "i": 33,
+  "node": "Object_37",
+  "mat": "Acuredbullring1051Mtl.003_32",
+  "tris": 691,
+  "area": 174,
+  "up": 0,
+  "side": 0.62,
+  "bbox": [
+   [
+    -491.8,
+    -24.2,
+    -390
+   ],
+   [
+    529.5,
+    37,
+    297.5
+   ]
+  ],
+  "size": [
+   1021.3,
+   61.3,
+   687.6
+  ],
+  "distCL": 69.6,
+  "dyCL": 15.8,
+  "color": [
+   85,
+   89,
+   89
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 6,
+   "near": 130,
+   "far": 38
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 34,
+  "node": "Object_38",
+  "mat": "Acuredbullring1051Mtl.003_33",
+  "tris": 15986,
+  "area": 29024,
+  "up": 0.41,
+  "side": 0.58,
+  "bbox": [
+   [
+    -677.9,
+    -22.5,
+    -464.6
+   ],
+   [
+    361.9,
+    49,
+    316
+   ]
+  ],
+  "size": [
+   1039.8,
+   71.5,
+   780.7
+  ],
+  "distCL": 137.2,
+  "dyCL": 14.8,
+  "color": [
+   98,
+   102,
+   109
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 4216,
+   "far": 24807
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 1671,
+   "far": 10276
+  },
+  "roadDy": null
+ },
+ {
+  "i": 35,
+  "node": "Object_39",
+  "mat": "Acuredbullring1051Mtl.003_34",
+  "tris": 15745,
+  "area": 2598,
+  "up": 0,
+  "side": 1,
+  "bbox": [
+   [
+    -655.9,
+    -24.5,
+    -369.1
+   ],
+   [
+    -2.5,
+    15.9,
+    50
+   ]
+  ],
+  "size": [
+   653.4,
+   40.4,
+   419.1
+  ],
+  "distCL": 93.3,
+  "dyCL": -3,
+  "color": [
+   117,
+   118,
+   121
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 586,
+   "far": 2012
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 36,
+  "node": "Object_40",
+  "mat": "Acuredbullring1051Mtl.003_35",
+  "tris": 5764,
+  "area": 4829,
+  "up": 0.15,
+  "side": 0.84,
+  "bbox": [
+   [
+    -481,
+    -24.3,
+    -331.3
+   ],
+   [
+    -141.2,
+    -4.8,
+    -66.8
+   ]
+  ],
+  "size": [
+   339.8,
+   19.5,
+   264.5
+  ],
+  "distCL": 40.3,
+  "dyCL": 6.7,
+  "color": [
+   89,
+   91,
+   89
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 1939,
+   "far": 2890
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 396,
+   "far": 339
+  },
+  "roadDy": null
+ },
+ {
+  "i": 37,
+  "node": "Object_41",
+  "mat": "Acuredbullring1051Mtl.003_36",
+  "tris": 28,
+  "area": 7203,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -458.6,
+    -19,
+    -333
+   ],
+   [
+    -139.1,
+    -7.2,
+    -90.8
+   ]
+  ],
+  "size": [
+   319.5,
+   11.7,
+   242.2
+  ],
+  "distCL": 32.8,
+  "dyCL": 7.5,
+  "color": [
+   132,
+   130,
+   125
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 3128,
+   "far": 4075
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 3128,
+   "far": 4075
+  },
+  "roadDy": null
+ },
+ {
+  "i": 38,
+  "node": "Object_42",
+  "mat": "Acuredbullring1051Mtl.003_37",
+  "tris": 9238,
+  "area": 2349,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -629.5,
+    -24.4,
+    -419.6
+   ],
+   [
+    578.2,
+    35.7,
+    333
+   ]
+  ],
+  "size": [
+   1207.7,
+   60.2,
+   752.6
+  ],
+  "distCL": 33.8,
+  "dyCL": 5.5,
+  "color": [
+   108,
+   108,
+   108
+  ],
+  "tex": true,
+  "band": {
+   "road": 1732,
+   "kerb": 164,
+   "near": 177,
+   "far": 276
+  },
+  "bandUp": {
+   "road": 1724,
+   "kerb": 162,
+   "near": 176,
+   "far": 276
+  },
+  "roadDy": -0.03
+ },
+ {
+  "i": 39,
+  "node": "Object_43",
+  "mat": "Acuredbullring1051Mtl.003_38",
+  "tris": 379,
+  "area": 1133,
+  "up": 0.25,
+  "side": 0.75,
+  "bbox": [
+   [
+    -579.3,
+    -7.1,
+    -417.1
+   ],
+   [
+    639.5,
+    45.4,
+    367.9
+   ]
+  ],
+  "size": [
+   1218.8,
+   52.5,
+   785
+  ],
+  "distCL": 56.4,
+  "dyCL": 13.7,
+  "color": [
+   249,
+   167,
+   11
+  ],
+  "tex": true,
+  "band": {
+   "road": 159,
+   "kerb": 93,
+   "near": 579,
+   "far": 302
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 2,
+   "near": 285,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 40,
+  "node": "Object_44",
+  "mat": "Acuredbullring1051Mtl.003_39",
+  "tris": 39999,
+  "area": 1454857,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -837,
+    -30.2,
+    -700.8
+   ],
+   [
+    946.2,
+    71.1,
+    676.4
+   ]
+  ],
+  "size": [
+   1783.2,
+   101.3,
+   1377.2
+  ],
+  "distCL": 60.3,
+  "dyCL": 24.6,
+  "color": [
+   78,
+   88,
+   44
+  ],
+  "tex": true,
+  "band": {
+   "road": 14398,
+   "kerb": 14153,
+   "near": 95026,
+   "far": 1331279
+  },
+  "bandUp": {
+   "road": 14396,
+   "kerb": 14116,
+   "near": 94063,
+   "far": 1327509
+  },
+  "roadDy": -0.04
+ },
+ {
+  "i": 41,
+  "node": "Object_45",
+  "mat": "Acuredbullring1051Mtl.003_40",
+  "tris": 4421,
+  "area": 17184,
+  "up": 0.97,
+  "side": 0,
+  "bbox": [
+   [
+    -614.2,
+    -24.5,
+    -431.2
+   ],
+   [
+    731.2,
+    48.8,
+    450.2
+   ]
+  ],
+  "size": [
+   1345.5,
+   73.3,
+   881.5
+  ],
+  "distCL": 11.9,
+  "dyCL": 11.3,
+  "color": [
+   135,
+   122,
+   94
+  ],
+  "tex": true,
+  "band": {
+   "road": 53,
+   "kerb": 65,
+   "near": 2864,
+   "far": 14202
+  },
+  "bandUp": {
+   "road": 53,
+   "kerb": 65,
+   "near": 2427,
+   "far": 14194
+  },
+  "roadDy": -0.34
+ },
+ {
+  "i": 42,
+  "node": "Object_46",
+  "mat": "Acuredbullring1051Mtl.003_41",
+  "tris": 1537,
+  "area": 355,
+  "up": 0.27,
+  "side": 0.71,
+  "bbox": [
+   [
+    -654.5,
+    -22.4,
+    -448.1
+   ],
+   [
+    607.1,
+    40.4,
+    356.5
+   ]
+  ],
+  "size": [
+   1261.6,
+   62.8,
+   804.5
+  ],
+  "distCL": 29.7,
+  "dyCL": 11.5,
+  "color": [
+   143,
+   58,
+   0
+  ],
+  "tex": true,
+  "band": {
+   "road": 15,
+   "kerb": 19,
+   "near": 158,
+   "far": 165
+  },
+  "bandUp": {
+   "road": 4,
+   "kerb": 7,
+   "near": 41,
+   "far": 44
+  },
+  "roadDy": 0.79
+ },
+ {
+  "i": 43,
+  "node": "Object_47",
+  "mat": "Acuredbullring1051Mtl.003_42",
+  "tris": 4876,
+  "area": 1053,
+  "up": 0.17,
+  "side": 0.82,
+  "bbox": [
+   [
+    -492,
+    -24.3,
+    -392.7
+   ],
+   [
+    529.5,
+    38.9,
+    297.6
+   ]
+  ],
+  "size": [
+   1021.5,
+   63.2,
+   690.3
+  ],
+  "distCL": 67.9,
+  "dyCL": 16.3,
+  "color": [
+   138,
+   135,
+   132
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 818,
+   "far": 234
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 141,
+   "far": 40
+  },
+  "roadDy": null
+ },
+ {
+  "i": 44,
+  "node": "Object_48",
+  "mat": "Acuredbullring1051Mtl.003_43",
+  "tris": 952,
+  "area": 106,
+  "up": 0.43,
+  "side": 0.34,
+  "bbox": [
+   [
+    -120.8,
+    -10.6,
+    -24.8
+   ],
+   [
+    -117.4,
+    1.3,
+    -20.8
+   ]
+  ],
+  "size": [
+   3.4,
+   11.9,
+   4
+  ],
+  "distCL": 18.8,
+  "dyCL": 6.3,
+  "color": [
+   156,
+   145,
+   133
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 106,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 46,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 45,
+  "node": "Object_49",
+  "mat": "Acuredbullring1051Mtl.003_44",
+  "tris": 16206,
+  "area": 16293,
+  "up": 0.33,
+  "side": 0.63,
+  "bbox": [
+   [
+    -677.9,
+    -23.9,
+    -465.1
+   ],
+   [
+    361.9,
+    60.6,
+    316.3
+   ]
+  ],
+  "size": [
+   1039.8,
+   84.5,
+   781.4
+  ],
+  "distCL": 118.8,
+  "dyCL": 20.6,
+  "color": [
+   131,
+   124,
+   115
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 131,
+   "near": 4193,
+   "far": 11969
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 12,
+   "near": 1814,
+   "far": 3598
+  },
+  "roadDy": null
+ },
+ {
+  "i": 46,
+  "node": "Object_50",
+  "mat": "Acuredbullring1051Mtl.003_45",
+  "tris": 4574,
+  "area": 68320,
+  "up": 0.98,
+  "side": 0.02,
+  "bbox": [
+   [
+    -676.7,
+    -22.5,
+    -464.3
+   ],
+   [
+    360.9,
+    46.7,
+    316.1
+   ]
+  ],
+  "size": [
+   1037.7,
+   69.2,
+   780.4
+  ],
+  "distCL": 113.2,
+  "dyCL": 15.4,
+  "color": [
+   127,
+   124,
+   119
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 6787,
+   "far": 61533
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 6300,
+   "far": 60436
+  },
+  "roadDy": null
+ },
+ {
+  "i": 47,
+  "node": "Object_51",
+  "mat": "Acuredbullring1051Mtl.003_46",
+  "tris": 788,
+  "area": 1849,
+  "up": 0,
+  "side": 0.89,
+  "bbox": [
+   [
+    -640.2,
+    -24.4,
+    -436.1
+   ],
+   [
+    93.5,
+    -4.7,
+    -254.7
+   ]
+  ],
+  "size": [
+   733.7,
+   19.8,
+   181.4
+  ],
+  "distCL": 4.1,
+  "dyCL": 3.8,
+  "color": [
+   96,
+   132,
+   180
+  ],
+  "tex": true,
+  "band": {
+   "road": 615,
+   "kerb": 711,
+   "near": 431,
+   "far": 91
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 48,
+  "node": "Object_52",
+  "mat": "Acuredbullring1051Mtl.003_47",
+  "tris": 54,
+  "area": 194,
+  "up": 0,
+  "side": 1,
+  "bbox": [
+   [
+    -217.6,
+    -18.2,
+    -334.3
+   ],
+   [
+    590,
+    45,
+    360.9
+   ]
+  ],
+  "size": [
+   807.6,
+   63.2,
+   695.1
+  ],
+  "distCL": 23.8,
+  "dyCL": 4.2,
+  "color": [
+   231,
+   210,
+   207
+  ],
+  "tex": true,
+  "band": {
+   "road": 28,
+   "kerb": 3,
+   "near": 35,
+   "far": 128
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 49,
+  "node": "Object_53",
+  "mat": "Acuredbullring1051Mtl.003_48",
+  "tris": 42,
+  "area": 182,
+  "up": 0,
+  "side": 1,
+  "bbox": [
+   [
+    -217.6,
+    -18.2,
+    -436.2
+   ],
+   [
+    138.5,
+    -2.6,
+    -332.7
+   ]
+  ],
+  "size": [
+   356.1,
+   15.6,
+   103.5
+  ],
+  "distCL": 32,
+  "dyCL": 2.7,
+  "color": [
+   108,
+   104,
+   98
+  ],
+  "tex": true,
+  "band": {
+   "road": 1,
+   "kerb": 0,
+   "near": 91,
+   "far": 90
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 50,
+  "node": "Object_54",
+  "mat": "Acuredbullring1051Mtl.003_49",
+  "tris": 58,
+  "area": 255,
+  "up": 0,
+  "side": 1,
+  "bbox": [
+   [
+    -92.7,
+    18.6,
+    257.2
+   ],
+   [
+    372.6,
+    37.1,
+    334.3
+   ]
+  ],
+  "size": [
+   465.2,
+   18.5,
+   77.1
+  ],
+  "distCL": 10.7,
+  "dyCL": 3.6,
+  "color": [
+   46,
+   115,
+   59
+  ],
+  "tex": true,
+  "band": {
+   "road": 144,
+   "kerb": 41,
+   "near": 70,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 51,
+  "node": "Object_55",
+  "mat": "Acuredbullring1051Mtl.003_50",
+  "tris": 20000,
+  "area": 4478,
+  "up": 0.24,
+  "side": 0.54,
+  "bbox": [
+   [
+    -363.5,
+    -24.5,
+    -478.7
+   ],
+   [
+    239.2,
+    1.7,
+    -52.2
+   ]
+  ],
+  "size": [
+   602.7,
+   26.2,
+   426.5
+  ],
+  "distCL": 132.6,
+  "dyCL": 6.9,
+  "color": [
+   89,
+   84,
+   84
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 83,
+   "far": 4395
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 20,
+   "far": 1033
+  },
+  "roadDy": null
+ },
+ {
+  "i": 52,
+  "node": "Object_56",
+  "mat": "Acuredbullring1051Mtl.003_51",
+  "tris": 2625,
+  "area": 472,
+  "up": 0.56,
+  "side": 0.03,
+  "bbox": [
+   [
+    -245.6,
+    -19.5,
+    -463.7
+   ],
+   [
+    273.5,
+    8.6,
+    -187.7
+   ]
+  ],
+  "size": [
+   519.1,
+   28.1,
+   276
+  ],
+  "distCL": 9.4,
+  "dyCL": 7.6,
+  "color": [
+   148,
+   144,
+   98
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 121,
+   "far": 351
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 66,
+   "far": 197
+  },
+  "roadDy": null
+ },
+ {
+  "i": 53,
+  "node": "Object_57",
+  "mat": "Acuredbullring1051Mtl.003_52",
+  "tris": 1166,
+  "area": 136,
+  "up": 0.29,
+  "side": 0.66,
+  "bbox": [
+   [
+    -221.3,
+    -24,
+    -346
+   ],
+   [
+    -214,
+    -16.1,
+    -324.5
+   ]
+  ],
+  "size": [
+   7.3,
+   7.9,
+   21.4
+  ],
+  "distCL": 2.2,
+  "dyCL": 6.1,
+  "color": [
+   116,
+   115,
+   115
+  ],
+  "tex": true,
+  "band": {
+   "road": 86,
+   "kerb": 26,
+   "near": 24,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 37,
+   "kerb": 1,
+   "near": 1,
+   "far": 0
+  },
+  "roadDy": 6.5
+ },
+ {
+  "i": 54,
+  "node": "Object_58",
+  "mat": "Acuredbullring1051Mtl.003_53",
+  "tris": 17795,
+  "area": 344,
+  "up": 0.19,
+  "side": 0.71,
+  "bbox": [
+   [
+    -545.5,
+    -24,
+    -449.3
+   ],
+   [
+    566.9,
+    49.4,
+    369.1
+   ]
+  ],
+  "size": [
+   1112.5,
+   73.5,
+   818.5
+  ],
+  "distCL": 10.5,
+  "dyCL": 15.6,
+  "color": [
+   131,
+   132,
+   131
+  ],
+  "tex": true,
+  "band": {
+   "road": 24,
+   "kerb": 48,
+   "near": 192,
+   "far": 81
+  },
+  "bandUp": {
+   "road": 6,
+   "kerb": 8,
+   "near": 35,
+   "far": 16
+  },
+  "roadDy": 4.96
+ },
+ {
+  "i": 55,
+  "node": "Object_59",
+  "mat": "Acuredbullring1051Mtl.003_54",
+  "tris": 11722,
+  "area": 315,
+  "up": 0.2,
+  "side": 0.74,
+  "bbox": [
+   [
+    -567,
+    -17.9,
+    -446.9
+   ],
+   [
+    454.7,
+    26.5,
+    279.7
+   ]
+  ],
+  "size": [
+   1021.7,
+   44.3,
+   726.6
+  ],
+  "distCL": 88.8,
+  "dyCL": 12.4,
+  "color": [
+   156,
+   162,
+   163
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 58,
+   "far": 256
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 12,
+   "far": 53
+  },
+  "roadDy": null
+ },
+ {
+  "i": 56,
+  "node": "Object_60",
+  "mat": "Acuredbullring1051Mtl.003_55",
+  "tris": 4970,
+  "area": 88928613,
+  "up": 0.75,
+  "side": 0,
+  "bbox": [
+   [
+    -9384,
+    -425.7,
+    -6935
+   ],
+   [
+    7000,
+    959.4,
+    5006.7
+   ]
+  ],
+  "size": [
+   16384,
+   1385.1,
+   11941.7
+  ],
+  "distCL": 1955.8,
+  "dyCL": 223.7,
+  "color": [
+   91,
+   97,
+   99
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 88928613
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 66576235
+  },
+  "roadDy": null
+ },
+ {
+  "i": 57,
+  "node": "Object_61",
+  "mat": "Acuredbullring1051Mtl.003_56",
+  "tris": 1304,
+  "area": 207,
+  "up": 0.24,
+  "side": 0.34,
+  "bbox": [
+   [
+    -247.7,
+    -22.9,
+    -244.2
+   ],
+   [
+    230.2,
+    38.9,
+    -127.5
+   ]
+  ],
+  "size": [
+   477.9,
+   61.8,
+   116.7
+  ],
+  "distCL": 100.8,
+  "dyCL": 39.7,
+  "color": [
+   110,
+   129,
+   150
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 93,
+   "far": 114
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 27,
+   "far": 22
+  },
+  "roadDy": null
+ },
+ {
+  "i": 58,
+  "node": "Object_62",
+  "mat": "Acuredbullring1051Mtl.003_57",
+  "tris": 72,
+  "area": 112,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -369.1,
+    -24.3,
+    -341.6
+   ],
+   [
+    -141.9,
+    -24.2,
+    -274.4
+   ]
+  ],
+  "size": [
+   227.3,
+   0,
+   67.2
+  ],
+  "distCL": 14.2,
+  "dyCL": 0,
+  "color": [
+   21,
+   58,
+   108
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 112,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 112,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 59,
+  "node": "Object_63",
+  "mat": "Acuredbullring1051Mtl.003_58",
+  "tris": 3112,
+  "area": 495,
+  "up": 0.22,
+  "side": 0.77,
+  "bbox": [
+   [
+    -570.2,
+    -19,
+    -434.2
+   ],
+   [
+    525.1,
+    34.9,
+    298.7
+   ]
+  ],
+  "size": [
+   1095.3,
+   53.8,
+   732.9
+  ],
+  "distCL": 27.7,
+  "dyCL": 10.5,
+  "color": [
+   126,
+   128,
+   131
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 141,
+   "far": 354
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 31,
+   "far": 79
+  },
+  "roadDy": null
+ },
+ {
+  "i": 60,
+  "node": "Object_64",
+  "mat": "Acuredbullring1051Mtl.003_59",
+  "tris": 13959,
+  "area": 156091,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -676.2,
+    -26.5,
+    -517.5
+   ],
+   [
+    702.5,
+    53.8,
+    510.5
+   ]
+  ],
+  "size": [
+   1378.6,
+   80.3,
+   1028
+  ],
+  "distCL": 148.9,
+  "dyCL": 1.5,
+  "color": [
+   101,
+   99,
+   99
+  ],
+  "tex": true,
+  "band": {
+   "road": 297,
+   "kerb": 831,
+   "near": 17734,
+   "far": 137229
+  },
+  "bandUp": {
+   "road": 296,
+   "kerb": 829,
+   "near": 17729,
+   "far": 137053
+  },
+  "roadDy": 0.16
+ },
+ {
+  "i": 61,
+  "node": "Object_65",
+  "mat": "Acuredbullring1051Mtl.003_60",
+  "tris": 2416,
+  "area": 5051,
+  "up": 0.72,
+  "side": 0.27,
+  "bbox": [
+   [
+    -295.9,
+    -14.4,
+    -318.8
+   ],
+   [
+    -186.4,
+    -10.5,
+    -268.7
+   ]
+  ],
+  "size": [
+   109.5,
+   4,
+   50.1
+  ],
+  "distCL": 31.6,
+  "dyCL": 13.2,
+  "color": [
+   136,
+   138,
+   134
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 2537,
+   "far": 2514
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 1843,
+   "far": 1797
+  },
+  "roadDy": null
+ },
+ {
+  "i": 62,
+  "node": "Object_66",
+  "mat": "Acuredbullring1051Mtl.003_61",
+  "tris": 5538,
+  "area": 642,
+  "up": 0.36,
+  "side": 0.62,
+  "bbox": [
+   [
+    -661.9,
+    -29.1,
+    -437.9
+   ],
+   [
+    573.6,
+    34,
+    293.4
+   ]
+  ],
+  "size": [
+   1235.5,
+   63,
+   731.4
+  ],
+  "distCL": 32.4,
+  "dyCL": 13.6,
+  "color": [
+   165,
+   171,
+   174
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 495,
+   "far": 147
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 177,
+   "far": 53
+  },
+  "roadDy": null
+ },
+ {
+  "i": 63,
+  "node": "Object_67",
+  "mat": "Acuredbullring1051Mtl.003_62",
+  "tris": 2657,
+  "area": 595,
+  "up": 0.43,
+  "side": 0.53,
+  "bbox": [
+   [
+    -344,
+    -13.2,
+    -273.3
+   ],
+   [
+    177.8,
+    2.3,
+    -216.1
+   ]
+  ],
+  "size": [
+   521.8,
+   15.5,
+   57.2
+  ],
+  "distCL": 122.9,
+  "dyCL": 16.8,
+  "color": [
+   79,
+   78,
+   71
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 595,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 254,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 64,
+  "node": "Object_68",
+  "mat": "Acuredbullring1051Mtl.003_63",
+  "tris": 20000,
+  "area": 14265,
+  "up": 0.01,
+  "side": 0.93,
+  "bbox": [
+   [
+    -645.2,
+    -24,
+    -448.8
+   ],
+   [
+    657.9,
+    46.7,
+    375.3
+   ]
+  ],
+  "size": [
+   1303.1,
+   70.7,
+   824.1
+  ],
+  "distCL": 57.1,
+  "dyCL": 15.2,
+  "color": [
+   136,
+   137,
+   136
+  ],
+  "tex": true,
+  "band": {
+   "road": 576,
+   "kerb": 1189,
+   "near": 5724,
+   "far": 6777
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 36,
+   "near": 33,
+   "far": 27
+  },
+  "roadDy": null
+ },
+ {
+  "i": 65,
+  "node": "Object_69",
+  "mat": "Acuredbullring1051Mtl.003_64",
+  "tris": 5850,
+  "area": 1936,
+  "up": 0.3,
+  "side": 0.68,
+  "bbox": [
+   [
+    -580,
+    -7.7,
+    -159.2
+   ],
+   [
+    415.9,
+    37.1,
+    334.3
+   ]
+  ],
+  "size": [
+   995.9,
+   44.8,
+   493.5
+  ],
+  "distCL": 11.5,
+  "dyCL": 7.5,
+  "color": [
+   156,
+   155,
+   152
+  ],
+  "tex": true,
+  "band": {
+   "road": 1470,
+   "kerb": 117,
+   "near": 350,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 507,
+   "kerb": 16,
+   "near": 57,
+   "far": 0
+  },
+  "roadDy": 5.06
+ },
+ {
+  "i": 66,
+  "node": "Object_70",
+  "mat": "Acuredbullring1051Mtl.003_65",
+  "tris": 6908,
+  "area": 1410,
+  "up": 0.13,
+  "side": 0.83,
+  "bbox": [
+   [
+    -384.8,
+    -24.5,
+    -373.6
+   ],
+   [
+    -51.6,
+    -16.5,
+    -276.3
+   ]
+  ],
+  "size": [
+   333.2,
+   8,
+   97.4
+  ],
+  "distCL": 9.2,
+  "dyCL": 1.5,
+  "color": [
+   145,
+   145,
+   143
+  ],
+  "tex": true,
+  "band": {
+   "road": 937,
+   "kerb": 473,
+   "near": 0,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 166,
+   "kerb": 15,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": 2.55
+ },
+ {
+  "i": 67,
+  "node": "Object_71",
+  "mat": "Acuredbullring1051Mtl.003_66",
+  "tris": 226,
+  "area": 574,
+  "up": 0.03,
+  "side": 0.97,
+  "bbox": [
+   [
+    -482.2,
+    -11.1,
+    -148.6
+   ],
+   [
+    -407.7,
+    -4.9,
+    -65.2
+   ]
+  ],
+  "size": [
+   74.6,
+   6.2,
+   83.4
+  ],
+  "distCL": 112.7,
+  "dyCL": -6.5,
+  "color": [
+   105,
+   106,
+   110
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 574
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 16
+  },
+  "roadDy": null
+ },
+ {
+  "i": 68,
+  "node": "Object_72",
+  "mat": "Acuredbullring1051Mtl.003_67",
+  "tris": 827,
+  "area": 1052,
+  "up": 0.03,
+  "side": 0.65,
+  "bbox": [
+   [
+    -474.7,
+    -24.3,
+    -333.6
+   ],
+   [
+    -138.8,
+    -6.5,
+    -68.5
+   ]
+  ],
+  "size": [
+   335.9,
+   17.8,
+   265
+  ],
+  "distCL": 31.2,
+  "dyCL": 8,
+  "color": [
+   67,
+   69,
+   73
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 732,
+   "far": 320
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 34
+  },
+  "roadDy": null
+ },
+ {
+  "i": 69,
+  "node": "Object_73",
+  "mat": "Acuredbullring1051Mtl.003_68",
+  "tris": 10286,
+  "area": 43192,
+  "up": 0.7,
+  "side": 0.23,
+  "bbox": [
+   [
+    -463,
+    -23.9,
+    -404.9
+   ],
+   [
+    -81.7,
+    0.5,
+    -285.4
+   ]
+  ],
+  "size": [
+   381.3,
+   24.4,
+   119.6
+  ],
+  "distCL": 29.2,
+  "dyCL": 14.9,
+  "color": [
+   127,
+   127,
+   126
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 12,
+   "near": 22679,
+   "far": 20501
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 7,
+   "near": 18343,
+   "far": 11789
+  },
+  "roadDy": null
+ },
+ {
+  "i": 70,
+  "node": "Object_74",
+  "mat": "Acuredbullring1051Mtl.003_69",
+  "tris": 1848,
+  "area": 346,
+  "up": 0.63,
+  "side": 0.36,
+  "bbox": [
+   [
+    -72.2,
+    -24.2,
+    -354.6
+   ],
+   [
+    -53,
+    -19.1,
+    -340.3
+   ]
+  ],
+  "size": [
+   19.3,
+   5.1,
+   14.3
+  ],
+  "distCL": 29,
+  "dyCL": -0.4,
+  "color": [
+   127,
+   124,
+   121
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 213,
+   "far": 133
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 117,
+   "far": 100
+  },
+  "roadDy": null
+ },
+ {
+  "i": 71,
+  "node": "Object_75",
+  "mat": "Acuredbullring1051Mtl.003_70",
+  "tris": 94,
+  "area": 155,
+  "up": 0.96,
+  "side": 0.02,
+  "bbox": [
+   [
+    -71.4,
+    -24.2,
+    -354
+   ],
+   [
+    -53.6,
+    -19.2,
+    -340.9
+   ]
+  ],
+  "size": [
+   17.8,
+   5,
+   13.1
+  ],
+  "distCL": 30.1,
+  "dyCL": 0.9,
+  "color": [
+   72,
+   71,
+   70
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 80,
+   "far": 76
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 76,
+   "far": 74
+  },
+  "roadDy": null
+ },
+ {
+  "i": 72,
+  "node": "Object_76",
+  "mat": "Acuredbullring1051Mtl.003_71",
+  "tris": 2421,
+  "area": 2648,
+  "up": 0.42,
+  "side": 0.52,
+  "bbox": [
+   [
+    -30.5,
+    -21.5,
+    -297.1
+   ],
+   [
+    15.3,
+    -12.9,
+    -260.5
+   ]
+  ],
+  "size": [
+   45.8,
+   8.6,
+   36.6
+  ],
+  "distCL": 110.7,
+  "dyCL": 2.6,
+  "color": [
+   112,
+   109,
+   105
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 2648
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 1115
+  },
+  "roadDy": null
+ },
+ {
+  "i": 73,
+  "node": "Object_77",
+  "mat": "Acuredbullring1051Mtl.003_72",
+  "tris": 912,
+  "area": 453,
+  "up": 0.13,
+  "side": 0.87,
+  "bbox": [
+   [
+    -19.5,
+    -17,
+    -291.4
+   ],
+   [
+    15.6,
+    -12.9,
+    -260.9
+   ]
+  ],
+  "size": [
+   35.1,
+   4.1,
+   30.5
+  ],
+  "distCL": 115.5,
+  "dyCL": 4.2,
+  "color": [
+   161,
+   163,
+   165
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 453
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 58
+  },
+  "roadDy": null
+ },
+ {
+  "i": 74,
+  "node": "Object_78",
+  "mat": "Acuredbullring1051Mtl.003_73",
+  "tris": 600,
+  "area": 3045,
+  "up": 0.65,
+  "side": 0.34,
+  "bbox": [
+   [
+    -40.2,
+    39.3,
+    354.9
+   ],
+   [
+    -19.6,
+    55.8,
+    371.7
+   ]
+  ],
+  "size": [
+   20.6,
+   16.6,
+   16.8
+  ],
+  "distCL": 91.3,
+  "dyCL": 28.8,
+  "color": [
+   111,
+   108,
+   106
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 3045
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 1982
+  },
+  "roadDy": null
+ },
+ {
+  "i": 75,
+  "node": "Object_79",
+  "mat": "Acuredbullring1051Mtl.003_74",
+  "tris": 467,
+  "area": 5086,
+  "up": 0.58,
+  "side": 0.41,
+  "bbox": [
+   [
+    188.9,
+    48.8,
+    447.6
+   ],
+   [
+    245.7,
+    62.9,
+    490.4
+   ]
+  ],
+  "size": [
+   56.8,
+   14.1,
+   42.7
+  ],
+  "distCL": 163.2,
+  "dyCL": 27.3,
+  "color": [
+   148,
+   143,
+   139
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 5086
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 2942
+  },
+  "roadDy": null
+ },
+ {
+  "i": 76,
+  "node": "Object_80",
+  "mat": "Acuredbullring1051Mtl.003_75",
+  "tris": 406,
+  "area": 1564,
+  "up": 0.63,
+  "side": 0.36,
+  "bbox": [
+   [
+    60.6,
+    52.6,
+    475
+   ],
+   [
+    103.7,
+    65.3,
+    503.1
+   ]
+  ],
+  "size": [
+   43,
+   12.6,
+   28.2
+  ],
+  "distCL": 208.4,
+  "dyCL": 36.6,
+  "color": [
+   107,
+   104,
+   94
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 1564
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 978
+  },
+  "roadDy": null
+ },
+ {
+  "i": 77,
+  "node": "Object_81",
+  "mat": "Acuredbullring1051Mtl.003_76",
+  "tris": 644,
+  "area": 2317,
+  "up": 0.1,
+  "side": 0.64,
+  "bbox": [
+   [
+    -42.7,
+    52.7,
+    450.7
+   ],
+   [
+    24.1,
+    75,
+    494.8
+   ]
+  ],
+  "size": [
+   66.8,
+   22.2,
+   44.1
+  ],
+  "distCL": 197.4,
+  "dyCL": 38.7,
+  "color": [
+   130,
+   128,
+   127
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 2317
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 240
+  },
+  "roadDy": null
+ },
+ {
+  "i": 78,
+  "node": "Object_82",
+  "mat": "Acuredbullring1051Mtl.003_77",
+  "tris": 821,
+  "area": 3083,
+  "up": 0.54,
+  "side": 0.45,
+  "bbox": [
+   [
+    51.5,
+    37.4,
+    369.2
+   ],
+   [
+    101.2,
+    53.5,
+    404.7
+   ]
+  ],
+  "size": [
+   49.7,
+   16.1,
+   35.5
+  ],
+  "distCL": 107.1,
+  "dyCL": 25.2,
+  "color": [
+   102,
+   91,
+   83
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 3083
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 1668
+  },
+  "roadDy": null
+ },
+ {
+  "i": 79,
+  "node": "Object_83",
+  "mat": "Acuredbullring1051Mtl.003_78",
+  "tris": 1651,
+  "area": 764,
+  "up": 0.27,
+  "side": 0.72,
+  "bbox": [
+   [
+    -649.9,
+    -24.4,
+    -395
+   ],
+   [
+    633.4,
+    40.5,
+    357.3
+   ]
+  ],
+  "size": [
+   1283.3,
+   64.9,
+   752.3
+  ],
+  "distCL": 30.5,
+  "dyCL": 3.8,
+  "color": [
+   89,
+   89,
+   89
+  ],
+  "tex": true,
+  "band": {
+   "road": 7,
+   "kerb": 61,
+   "near": 296,
+   "far": 400
+  },
+  "bandUp": {
+   "road": 3,
+   "kerb": 15,
+   "near": 82,
+   "far": 108
+  },
+  "roadDy": -0.16
+ },
+ {
+  "i": 80,
+  "node": "Object_84",
+  "mat": "Acuredbullring1051Mtl.003_79",
+  "tris": 3270,
+  "area": 30874,
+  "up": 0.12,
+  "side": 0.37,
+  "bbox": [
+   [
+    -1761.4,
+    458.2,
+    269
+   ],
+   [
+    319.2,
+    1046.6,
+    1661.5
+   ]
+  ],
+  "size": [
+   2080.6,
+   588.4,
+   1392.5
+  ],
+  "distCL": 1038,
+  "dyCL": 798.9,
+  "color": [
+   111,
+   103,
+   87
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 30874
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 3819
+  },
+  "roadDy": null
+ },
+ {
+  "i": 81,
+  "node": "Object_85",
+  "mat": "Acuredbullring1051Mtl.003_80",
+  "tris": 17653,
+  "area": 2540,
+  "up": 0.31,
+  "side": 0.65,
+  "bbox": [
+   [
+    -561.7,
+    -24.3,
+    -381.6
+   ],
+   [
+    348,
+    17,
+    115.8
+   ]
+  ],
+  "size": [
+   909.7,
+   41.3,
+   497.5
+  ],
+  "distCL": 134.5,
+  "dyCL": 7.1,
+  "color": [
+   130,
+   131,
+   131
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 1167,
+   "far": 1373
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 366,
+   "far": 426
+  },
+  "roadDy": null
+ },
+ {
+  "i": 82,
+  "node": "Object_86",
+  "mat": "Acuredbullring1051Mtl.003_81",
+  "tris": 1823,
+  "area": 136,
+  "up": 0.52,
+  "side": 0.1,
+  "bbox": [
+   [
+    -428.2,
+    -2,
+    16.9
+   ],
+   [
+    -400,
+    0.9,
+    21.4
+   ]
+  ],
+  "size": [
+   28.2,
+   2.9,
+   4.5
+  ],
+  "distCL": 12.9,
+  "dyCL": 2,
+  "color": [
+   80,
+   80,
+   75
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 14,
+   "near": 122,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 9,
+   "near": 61,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 83,
+  "node": "Object_87",
+  "mat": "Acuredbullring1051Mtl.003_82",
+  "tris": 48,
+  "area": 377,
+  "up": 0,
+  "side": 1,
+  "bbox": [
+   [
+    -343.7,
+    -24.3,
+    -324.5
+   ],
+   [
+    -164.6,
+    -21.7,
+    -273.6
+   ]
+  ],
+  "size": [
+   179,
+   2.6,
+   50.9
+  ],
+  "distCL": 23.1,
+  "dyCL": 1.3,
+  "color": [
+   91,
+   92,
+   92
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 377,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 84,
+  "node": "Object_88",
+  "mat": "Acuredbullring1051Mtl.003_83",
+  "tris": 6701,
+  "area": 671,
+  "up": 0.95,
+  "side": 0.02,
+  "bbox": [
+   [
+    -617.9,
+    -21.5,
+    -400.1
+   ],
+   [
+    566.5,
+    35.9,
+    329.7
+   ]
+  ],
+  "size": [
+   1184.4,
+   57.4,
+   729.8
+  ],
+  "distCL": 12.5,
+  "dyCL": 5.9,
+  "color": [
+   120,
+   108,
+   91
+  ],
+  "tex": true,
+  "band": {
+   "road": 574,
+   "kerb": 96,
+   "near": 0,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 547,
+   "kerb": 90,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": 0.23
+ },
+ {
+  "i": 85,
+  "node": "Object_89",
+  "mat": "Acuredbullring1051Mtl.003_84",
+  "tris": 7691,
+  "area": 779,
+  "up": 0.4,
+  "side": 0.5,
+  "bbox": [
+   [
+    -674.5,
+    -24.1,
+    -371.2
+   ],
+   [
+    426,
+    28,
+    318.2
+   ]
+  ],
+  "size": [
+   1100.5,
+   52.1,
+   689.5
+  ],
+  "distCL": 59.5,
+  "dyCL": 4.3,
+  "color": [
+   99,
+   98,
+   98
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 34,
+   "near": 411,
+   "far": 334
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 10,
+   "near": 162,
+   "far": 138
+  },
+  "roadDy": null
+ },
+ {
+  "i": 86,
+  "node": "Object_90",
+  "mat": "Acuredbullring1051Mtl.003_85",
+  "tris": 18829,
+  "area": 2535,
+  "up": 0.51,
+  "side": 0.37,
+  "bbox": [
+   [
+    -564.7,
+    -24.2,
+    -444.9
+   ],
+   [
+    525.2,
+    35.8,
+    343.5
+   ]
+  ],
+  "size": [
+   1089.9,
+   59.9,
+   788.3
+  ],
+  "distCL": 25.4,
+  "dyCL": 6.7,
+  "color": [
+   131,
+   126,
+   121
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 1402,
+   "far": 1133
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 711,
+   "far": 586
+  },
+  "roadDy": null
+ },
+ {
+  "i": 87,
+  "node": "Object_91",
+  "mat": "Acuredbullring1051Mtl.003_86",
+  "tris": 1056,
+  "area": 91,
+  "up": 0.14,
+  "side": 0.56,
+  "bbox": [
+   [
+    -561,
+    -23.1,
+    -443
+   ],
+   [
+    520.7,
+    35.3,
+    342.9
+   ]
+  ],
+  "size": [
+   1081.7,
+   58.4,
+   785.9
+  ],
+  "distCL": 25,
+  "dyCL": 7.4,
+  "color": [
+   48,
+   49,
+   47
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 51,
+   "far": 40
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 7,
+   "far": 6
+  },
+  "roadDy": null
+ },
+ {
+  "i": 88,
+  "node": "Object_92",
+  "mat": "Acuredbullring1051Mtl.003_87",
+  "tris": 16796,
+  "area": 925,
+  "up": 0.25,
+  "side": 0.59,
+  "bbox": [
+   [
+    -167.4,
+    -11.6,
+    -375.1
+   ],
+   [
+    57.1,
+    34.5,
+    233.6
+   ]
+  ],
+  "size": [
+   224.5,
+   46.1,
+   608.7
+  ],
+  "distCL": 49.6,
+  "dyCL": 14,
+  "color": [
+   123,
+   103,
+   69
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 464,
+   "far": 461
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 115,
+   "far": 120
+  },
+  "roadDy": null
+ },
+ {
+  "i": 89,
+  "node": "Object_93",
+  "mat": "Acuredbullring1051Mtl.003_88",
+  "tris": 18308,
+  "area": 773,
+  "up": 0.37,
+  "side": 0.47,
+  "bbox": [
+   [
+    -652.3,
+    -24.2,
+    -439.3
+   ],
+   [
+    418.8,
+    11.9,
+    213.7
+   ]
+  ],
+  "size": [
+   1071.1,
+   36.1,
+   653.1
+  ],
+  "distCL": 115.4,
+  "dyCL": 5.4,
+  "color": [
+   95,
+   96,
+   96
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 238,
+   "far": 536
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 90,
+   "far": 199
+  },
+  "roadDy": null
+ },
+ {
+  "i": 90,
+  "node": "Object_94",
+  "mat": "Acuredbullring1051Mtl.003_89",
+  "tris": 13337,
+  "area": 3117,
+  "up": 0.27,
+  "side": 0.71,
+  "bbox": [
+   [
+    -650.7,
+    -22.3,
+    -449
+   ],
+   [
+    629.5,
+    40.5,
+    356.4
+   ]
+  ],
+  "size": [
+   1280.2,
+   62.8,
+   805.3
+  ],
+  "distCL": 34.6,
+  "dyCL": 11.2,
+  "color": [
+   127,
+   127,
+   126
+  ],
+  "tex": true,
+  "band": {
+   "road": 148,
+   "kerb": 9,
+   "near": 1082,
+   "far": 1878
+  },
+  "bandUp": {
+   "road": 41,
+   "kerb": 0,
+   "near": 293,
+   "far": 498
+  },
+  "roadDy": 0.76
+ },
+ {
+  "i": 91,
+  "node": "Object_95",
+  "mat": "Acuredbullring1051Mtl.003_90",
+  "tris": 17313,
+  "area": 1603,
+  "up": 0.01,
+  "side": 0.91,
+  "bbox": [
+   [
+    -640.8,
+    -24.1,
+    -423.5
+   ],
+   [
+    578.1,
+    36.9,
+    339.5
+   ]
+  ],
+  "size": [
+   1218.9,
+   61,
+   763
+  ],
+  "distCL": 72.2,
+  "dyCL": 9.4,
+  "color": [
+   116,
+   124,
+   81
+  ],
+  "tex": true,
+  "band": {
+   "road": 373,
+   "kerb": 379,
+   "near": 684,
+   "far": 167
+  },
+  "bandUp": {
+   "road": 2,
+   "kerb": 3,
+   "near": 3,
+   "far": 1
+  },
+  "roadDy": 0.04
+ },
+ {
+  "i": 92,
+  "node": "Object_96",
+  "mat": "Acuredbullring1051Mtl.003_91",
+  "tris": 60,
+  "area": 104,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -361.7,
+    -24.2,
+    -339.4
+   ],
+   [
+    -149.2,
+    -24.2,
+    -276.6
+   ]
+  ],
+  "size": [
+   212.5,
+   0,
+   62.8
+  ],
+  "distCL": 14.1,
+  "dyCL": 0,
+  "color": [
+   183,
+   183,
+   183
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 104,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 104,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 93,
+  "node": "Object_97",
+  "mat": "Acuredbullring1051Mtl.003_92",
+  "tris": 3049,
+  "area": 789,
+  "up": 0.13,
+  "side": 0.46,
+  "bbox": [
+   [
+    51.4,
+    0.1,
+    -9.6
+   ],
+   [
+    72.8,
+    16.4,
+    7.8
+   ]
+  ],
+  "size": [
+   21.4,
+   16.3,
+   17.4
+  ],
+  "distCL": 76.1,
+  "dyCL": 18.2,
+  "color": [
+   138,
+   115,
+   90
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 789
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 99
+  },
+  "roadDy": null
+ },
+ {
+  "i": 94,
+  "node": "Object_98",
+  "mat": "Acuredbullring1051Mtl.003_93",
+  "tris": 280,
+  "area": 14484890,
+  "up": 0,
+  "side": 0.98,
+  "bbox": [
+   [
+    -4324.6,
+    -187.7,
+    -2816.3
+   ],
+   [
+    4624.4,
+    1593.6,
+    6050.7
+   ]
+  ],
+  "size": [
+   8949,
+   1781.3,
+   8867.1
+  ],
+  "distCL": 2185.5,
+  "dyCL": 623.1,
+  "color": [
+   40,
+   43,
+   31
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 14484890
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 95,
+  "node": "Object_99",
+  "mat": "Acuredbullring1051Mtl.003_94",
+  "tris": 72,
+  "area": 831,
+  "up": 0.57,
+  "side": 0.43,
+  "bbox": [
+   [
+    -38.7,
+    42.7,
+    355.3
+   ],
+   [
+    240.9,
+    60.9,
+    498.5
+   ]
+  ],
+  "size": [
+   279.6,
+   18.3,
+   143.2
+  ],
+  "distCL": 150.2,
+  "dyCL": 29.9,
+  "color": [
+   71,
+   78,
+   83
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 831
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 474
+  },
+  "roadDy": null
+ },
+ {
+  "i": 96,
+  "node": "Object_100",
+  "mat": "Acuredbullring1051Mtl.003_95",
+  "tris": 19995,
+  "area": 3314,
+  "up": 0.01,
+  "side": 0.84,
+  "bbox": [
+   [
+    -645.1,
+    -24,
+    -449
+   ],
+   [
+    657.9,
+    46.8,
+    375.3
+   ]
+  ],
+  "size": [
+   1303,
+   70.9,
+   824.3
+  ],
+  "distCL": 36.1,
+  "dyCL": 13.7,
+  "color": [
+   108,
+   106,
+   107
+  ],
+  "tex": true,
+  "band": {
+   "road": 95,
+   "kerb": 252,
+   "near": 1341,
+   "far": 1626
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 8,
+   "near": 14,
+   "far": 16
+  },
+  "roadDy": null
+ },
+ {
+  "i": 97,
+  "node": "Object_101",
+  "mat": "Acuredbullring1051Mtl.003_96",
+  "tris": 728,
+  "area": 1046,
+  "up": 0,
+  "side": 0.72,
+  "bbox": [
+   [
+    -384.6,
+    -22.9,
+    -373.6
+   ],
+   [
+    -52,
+    -16.6,
+    -276.6
+   ]
+  ],
+  "size": [
+   332.6,
+   6.4,
+   97
+  ],
+  "distCL": 9.2,
+  "dyCL": 2.9,
+  "color": [
+   94,
+   96,
+   102
+  ],
+  "tex": true,
+  "band": {
+   "road": 1046,
+   "kerb": 0,
+   "near": 0,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 98,
+  "node": "Object_102",
+  "mat": "Acuredbullring1051Mtl.003_97",
+  "tris": 2752,
+  "area": 128,
+  "up": 0.36,
+  "side": 0.48,
+  "bbox": [
+   [
+    -330.2,
+    -24,
+    -321.4
+   ],
+   [
+    -231.1,
+    -19.9,
+    -291.1
+   ]
+  ],
+  "size": [
+   99.1,
+   4.1,
+   30.3
+  ],
+  "distCL": 9.3,
+  "dyCL": 2.8,
+  "color": [
+   139,
+   143,
+   145
+  ],
+  "tex": true,
+  "band": {
+   "road": 48,
+   "kerb": 81,
+   "near": 0,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 19,
+   "kerb": 27,
+   "near": 0,
+   "far": 0
+  },
+  "roadDy": 4.05
+ },
+ {
+  "i": 99,
+  "node": "Object_103",
+  "mat": "Merged_materials",
+  "tris": 4588,
+  "area": 305,
+  "up": 0.25,
+  "side": 0.74,
+  "bbox": [
+   [
+    -617.1,
+    -24.3,
+    -409.9
+   ],
+   [
+    565.8,
+    35.7,
+    316.9
+   ]
+  ],
+  "size": [
+   1182.8,
+   59.9,
+   726.7
+  ],
+  "distCL": 30.3,
+  "dyCL": 15,
+  "color": [
+   166,
+   165,
+   158
+  ],
+  "tex": true,
+  "band": {
+   "road": 43,
+   "kerb": 35,
+   "near": 211,
+   "far": 15
+  },
+  "bandUp": {
+   "road": 16,
+   "kerb": 4,
+   "near": 56,
+   "far": 0
+  },
+  "roadDy": -0.07
+ },
+ {
+  "i": 100,
+  "node": "Object_104",
+  "mat": "Merged_materials",
+  "tris": 4735,
+  "area": 140,
+  "up": 0.5,
+  "side": 0.49,
+  "bbox": [
+   [
+    -661.8,
+    -24.1,
+    -437.5
+   ],
+   [
+    573.2,
+    33.6,
+    293.3
+   ]
+  ],
+  "size": [
+   1235,
+   57.7,
+   730.8
+  ],
+  "distCL": 91.8,
+  "dyCL": -5,
+  "color": [
+   166,
+   165,
+   158
+  ],
+  "tex": true,
+  "band": {
+   "road": 59,
+   "kerb": 11,
+   "near": 60,
+   "far": 10
+  },
+  "bandUp": {
+   "road": 41,
+   "kerb": 4,
+   "near": 25,
+   "far": 0
+  },
+  "roadDy": 5.26
+ },
+ {
+  "i": 101,
+  "node": "Object_105",
+  "mat": "Merged_materials",
+  "tris": 3171,
+  "area": 114,
+  "up": 0.64,
+  "side": 0.17,
+  "bbox": [
+   [
+    -616.3,
+    -18.7,
+    -178.7
+   ],
+   [
+    243.7,
+    16.5,
+    263.2
+   ]
+  ],
+  "size": [
+   860.1,
+   35.2,
+   441.9
+  ],
+  "distCL": 45,
+  "dyCL": -0.8,
+  "color": [
+   166,
+   165,
+   158
+  ],
+  "tex": true,
+  "band": {
+   "road": 22,
+   "kerb": 37,
+   "near": 56,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 6,
+   "kerb": 17,
+   "near": 50,
+   "far": 0
+  },
+  "roadDy": 4.07
+ },
+ {
+  "i": 102,
+  "node": "Object_106",
+  "mat": "Merged_materials",
+  "tris": 4644,
+  "area": 163,
+  "up": 0.47,
+  "side": 0.42,
+  "bbox": [
+   [
+    -648.9,
+    -24.2,
+    -439.2
+   ],
+   [
+    569.5,
+    35.9,
+    341.2
+   ]
+  ],
+  "size": [
+   1218.3,
+   60,
+   780.3
+  ],
+  "distCL": 168.3,
+  "dyCL": 13.3,
+  "color": [
+   166,
+   165,
+   158
+  ],
+  "tex": true,
+  "band": {
+   "road": 34,
+   "kerb": 2,
+   "near": 94,
+   "far": 33
+  },
+  "bandUp": {
+   "road": 34,
+   "kerb": 2,
+   "near": 34,
+   "far": 7
+  },
+  "roadDy": -0.1
+ },
+ {
+  "i": 103,
+  "node": "Object_107",
+  "mat": "Merged_materials",
+  "tris": 2012,
+  "area": 332,
+  "up": 0.28,
+  "side": 0.69,
+  "bbox": [
+   [
+    -479.2,
+    -24.5,
+    -326.8
+   ],
+   [
+    290.1,
+    9.3,
+    168.4
+   ]
+  ],
+  "size": [
+   769.3,
+   33.7,
+   495.2
+  ],
+  "distCL": 125,
+  "dyCL": -2.4,
+  "color": [
+   166,
+   165,
+   158
+  ],
+  "tex": true,
+  "band": {
+   "road": 45,
+   "kerb": 21,
+   "near": 156,
+   "far": 110
+  },
+  "bandUp": {
+   "road": 44,
+   "kerb": 17,
+   "near": 18,
+   "far": 14
+  },
+  "roadDy": -0.13
+ },
+ {
+  "i": 104,
+  "node": "Object_108",
+  "mat": "Merged_materials",
+  "tris": 2956,
+  "area": 23,
+  "up": 0.41,
+  "side": 0.49,
+  "bbox": [
+   [
+    -311.8,
+    -20.1,
+    -291.1
+   ],
+   [
+    -299.6,
+    -18.1,
+    -283
+   ]
+  ],
+  "size": [
+   12.2,
+   1.9,
+   8.2
+  ],
+  "distCL": 19.8,
+  "dyCL": 4.8,
+  "color": [
+   166,
+   165,
+   158
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 0,
+   "near": 23,
+   "far": 0
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 0,
+   "near": 9,
+   "far": 0
+  },
+  "roadDy": null
+ },
+ {
+  "i": 105,
+  "node": "Object_109",
+  "mat": "Merged_materials",
+  "tris": 2634,
+  "area": 85,
+  "up": 0.21,
+  "side": 0.71,
+  "bbox": [
+   [
+    -670.8,
+    -23.7,
+    -392.7
+   ],
+   [
+    499.7,
+    40.7,
+    344.3
+   ]
+  ],
+  "size": [
+   1170.5,
+   64.4,
+   737
+  ],
+  "distCL": 23,
+  "dyCL": 10.2,
+  "color": [
+   166,
+   165,
+   158
+  ],
+  "tex": true,
+  "band": {
+   "road": 12,
+   "kerb": 24,
+   "near": 32,
+   "far": 18
+  },
+  "bandUp": {
+   "road": 2,
+   "kerb": 6,
+   "near": 6,
+   "far": 4
+  },
+  "roadDy": 3.69
+ },
+ {
+  "i": 106,
+  "node": "Object_111",
+  "mat": "Merged_materials",
+  "tris": 2,
+  "area": 11986,
+  "up": 1,
+  "side": 0,
+  "bbox": [
+   [
+    -666.9,
+    -23.4,
+    -266
+   ],
+   [
+    -525,
+    -17.3,
+    -179
+   ]
+  ],
+  "size": [
+   141.8,
+   6.1,
+   87
+  ],
+  "distCL": 14,
+  "dyCL": -0.2,
+  "color": [
+   166,
+   165,
+   158
+  ],
+  "tex": true,
+  "band": {
+   "road": 0,
+   "kerb": 6173,
+   "near": 0,
+   "far": 5813
+  },
+  "bandUp": {
+   "road": 0,
+   "kerb": 6173,
+   "near": 0,
+   "far": 5813
+  },
+  "roadDy": null
+ }
+]

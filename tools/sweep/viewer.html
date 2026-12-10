@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="de"><meta charset="utf-8"><title>Sweep Replay Viewer</title>
+<style>
+body{margin:0;background:#111;color:#ddd;font:12px system-ui;display:flex;height:100vh}
+#side{width:430px;display:flex;flex-direction:column;border-right:1px solid #333}
+#tools{padding:6px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#list{flex:1;overflow:auto}table{border-collapse:collapse;width:100%}td,th{padding:2px 5px;text-align:right;white-space:nowrap}th{position:sticky;top:0;background:#222;cursor:pointer}
+tr.s{background:#2a4}tr:hover{background:#333}.bad{color:#f66}.ok{color:#6f6}
+#main{flex:1;position:relative}canvas{width:100%;height:100%;display:block}
+#hud{position:absolute;left:8px;top:8px;background:#000a;padding:6px 8px;border-radius:4px;max-width:420px}
+button,select,input{background:#222;color:#ddd;border:1px solid #444;padding:2px 6px}
+</style>
+<div id=side><div id=tools>
+<select id=flt><option value=ok>nur saubere Runden</option><option value=all>alle</option><option value=wall>Wandkontakt</option><option value=off>Track-Limits</option><option value=abort>Abbruch</option></select>
+<select id=srt><option value=f>nach Fitness</option><option value=lap>nach Rundenzeit</option><option value=id>nach ID</option></select>
+<button id=clr>Auswahl leeren</button><button id=top>Top 10 zeigen</button><br>
+<button id=play>▶/❚❚</button><input id=spd type=range min=0.25 max=8 step=0.25 value=1><span id=spdv>1×</span>
+<label><input type=checkbox id=trail checked>Spur</label><label><input type=checkbox id=hot>Fehler-Hotspots</label>
+<span id=cnt></span></div><div id=list></div></div>
+<div id=main><canvas id=cv></canvas><div id=hud>Lade …</div></div>
+<script>
+const COL=['#ff5','#5ff','#f5f','#7f7','#f95','#9bf','#f77','#fff','#c9f','#9fc'];
+let meta,rows=[],view=[],sel=new Map(),img=new Image(),t=0,playing=true,spd=1,hot=null;
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');let V={x:0,y:0,s:0.7};
+const $=id=>document.getElementById(id);
+async function init(){
+ const [m,txt]=await Promise.all([fetch('/assets/tracks/redbull_ring_2025_ground.json').then(r=>r.json()),fetch('/tools/sweep/out/results.jsonl').then(r=>r.text())]);
+ meta=m;rows=txt.split('\n').filter(Boolean).map(l=>{try{return JSON.parse(l)}catch(e){return null}}).filter(Boolean);
+ img.src='/assets/tracks/redbull_ring_2025_ground_surf.png';await new Promise(r=>img.onload=r);
+ fetch('/tools/sweep/out/hotspots.json').then(r=>r.json()).then(h=>hot=h).catch(()=>{});
+ V.s=Math.min(cv.clientWidth/img.width,cv.clientHeight/img.height);rebuild();requestAnimationFrame(loop);
+}
+function cls(r){return r.abort?'abort':r.wall?'wall':r.offMax>0.75?'off':'ok'}
+function rebuild(){const f=$('flt').value,s=$('srt').value;view=rows.filter(r=>f==='all'||(f==='ok'?cls(r)==='ok'&&r.lap:cls(r)===f));
+ view.sort((a,b)=>s==='id'?a.id-b.id:s==='lap'?(a.lap||999)-(b.lap||999):a.f-b.f);$('cnt').textContent=view.length+' / '+rows.length+' Tests';
+ const sh=view.slice(0,400);$('list').innerHTML='<table><tr><th>ID<th>Zeit<th>Plan<th>off s<th>Wand<th>Slip°<th>Fit</tr>'+sh.map(r=>`<tr data-id=${r.id} class="${sel.has(r.id)?'s':''}"><td>${r.id}<td class="${r.lap?'ok':'bad'}">${r.lap?r.lap.toFixed(2):cls(r)}<td>${r.plan}<td>${r.off}<td class="${r.wall?'bad':''}">${r.wall}<td>${r.slip}<td>${r.f}`).join('')+'</table>';}
+$('list').onclick=e=>{const tr=e.target.closest('tr[data-id]');if(tr)toggle(+tr.dataset.id)};
+async function toggle(id){if(sel.has(id)){sel.delete(id);}else{const r=rows.find(x=>x.id===id);const b=await fetch('/tools/sweep/out/replays.bin',{headers:{Range:`bytes=${r.ro}-${r.ro+r.rn*8-1}`}}).then(x=>x.arrayBuffer());sel.set(id,{r,q:new Int16Array(b),c:COL[sel.size%COL.length]});}
+ document.querySelectorAll('tr[data-id]').forEach(tr=>tr.classList.toggle('s',sel.has(+tr.dataset.id)));t=0}
+$('flt').onchange=$('srt').onchange=rebuild;$('clr').onclick=()=>{sel.clear();rebuild()};
+$('top').onclick=async()=>{sel.clear();for(const r of view.slice(0,10))await toggle(r.id)};
+$('play').onclick=()=>playing=!playing;$('spd').oninput=e=>{spd=+e.target.value;$('spdv').textContent=spd+'×'};
+cv.onwheel=e=>{e.preventDefault();const k=e.deltaY<0?1.15:1/1.15,rc=cv.getBoundingClientRect(),mx=e.clientX-rc.left,my=e.clientY-rc.top;V.x=mx-(mx-V.x)*k;V.y=my-(my-V.y)*k;V.s*=k};
+let drag=null;cv.onmousedown=e=>drag=[e.clientX,e.clientY];onmouseup=()=>drag=null;onmousemove=e=>{if(drag){V.x+=e.clientX-drag[0];V.y+=e.clientY-drag[1];drag=[e.clientX,e.clientY]}};
+const P=(q,i)=>[(q[i*4]/10)*V.s+V.x,(q[i*4+1]/10)*V.s+V.y];
+let last=performance.now();
+function loop(n){const dt=(n-last)/1000;last=n;cv.width=cv.clientWidth*devicePixelRatio;cv.height=cv.clientHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ if(playing)t+=dt*spd*10;cx.imageSmoothingEnabled=false;cx.drawImage(img,V.x,V.y,img.width*V.s,img.height*V.s);
+ if($('hot').checked&&hot){for(const h of hot){cx.fillStyle=h.kind==='wall'?'#f44c':'#fa0c';cx.beginPath();cx.arc((h.x-meta.minX)*V.s+V.x,(h.z-meta.minZ)*V.s+V.y,3+Math.min(8,Math.sqrt(h.n)),0,7);cx.fill()}}
+ let maxN=0,txt='';
+ for(const [id,o] of sel){const n=o.q.length/4;maxN=Math.max(maxN,n);const i=Math.min(Math.floor(t),n-1);
+  if($('trail').checked){cx.strokeStyle=o.c;cx.globalAlpha=.6;cx.lineWidth=2;cx.beginPath();for(let k=0;k<=i;k+=1){const [x,y]=P(o.q,k);k?cx.lineTo(x,y):cx.moveTo(x,y)}cx.stroke();cx.globalAlpha=1}
+  const [x,y]=P(o.q,i),h=o.q[i*4+2]/1000;cx.save();cx.translate(x,y);cx.rotate(-h+Math.PI);cx.fillStyle=o.c;cx.fillRect(-2.5*V.s*0.5-3,-5,10,10);cx.restore();
+  txt+=`<div style="color:${o.c}">#${id} ${o.r.lap?o.r.lap.toFixed(2)+' s':cls(o.r)} · ${(o.q[i*4+3]/10).toFixed(0)} km/h · Wand ${o.r.wall} · off ${o.r.off}s</div>`;}
+ if(t>maxN+10)t=0;$('hud').innerHTML=(txt||'Tests links anklicken (mehrere möglich). Mausrad = Zoom, ziehen = verschieben.')+(maxN?`<div>t=${(Math.min(t,maxN)/10).toFixed(1)} s</div>`:'');requestAnimationFrame(loop)}
+init();
+</script></html>
