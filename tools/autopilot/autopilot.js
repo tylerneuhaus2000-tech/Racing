@@ -14,6 +14,12 @@
   function create(track, limits, opts){
     const L = Object.assign({}, GT3, limits || {});
     const O = Object.assign({ margin: 2.3, spacing: 2.0, pace: 1.0, iters: 400, steerLock: v => 0.38 / (1 + 0.035 * v), powerFactor: 0.85, crossTrack: 0.9, brakeLead: 0.5, brakeGain: 0.6, muLongScale: 0.92, counterSteer: 0.9, smoothIters: 6, smoothWin: 5, maxCurv: 0.12, minRadiusCurv: 1 / 14 }, opts || {});
+    /* exactLine: die vorgegebene Linie selbst ist die Referenz (kein Randabstand, kein Umweg ueber die Mittellinie); Hoehe von der naechsten Streckenstelle */
+    if(O.exactLine && O.customLine){
+      const T = track.samples, c = O.customLine, pts = [];
+      for(let i = 0; i < c.x.length; i++){ let by = 0, bd = 1e18; for(let j = 0; j < track.N; j++){ const p = T[j].pos, d = (p.x - c.x[i]) ** 2 + (p.z - c.z[i]) ** 2; if(d < bd){ bd = d; by = p.y; } } pts.push({ pos: { x: c.x[i], y: by, z: c.z[i] } }); }
+      track = { samples: pts, N: pts.length, halfW: track.halfW };
+    }
     const S = track.samples, N0 = track.N;
     /* 1. Mittellinie gleichmaessig neu abtasten */
     const cl = [];
@@ -34,7 +40,8 @@
     /* 2. Rennlinie: Punkte entlang der Normalen verschieben, bis die Kruemmung minimal ist (Elastic Band) */
     const off = new Float64Array(n);
     const P = (i, o) => [cl[i].x + nx[i] * o, cl[i].z + nz[i] * o];
-    if(O.customLine){
+    if(O.exactLine && O.customLine){ /* off bleibt 0: exakt auf der Linie */ }
+    else if(O.customLine){
       /* eigene Linie (Linien-Editor): Querversatz zur Mittellinie aus der naechsten Stelle der vorgegebenen Punktfolge */
       const cx = O.customLine.x, cz = O.customLine.z, m = cx.length;
       for(let i = 0; i < n; i++){ let bj = 0, bd = 1e18; for(let j = 0; j < m; j++){ const d = (cx[j] - cl[i].x) ** 2 + (cz[j] - cl[i].z) ** 2; if(d < bd){ bd = d; bj = j; } }

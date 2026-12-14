@@ -3057,7 +3057,7 @@ body.lc-sheet #lc #lc-mfd{opacity:.45}
      registering the corrected mesh, centerline and elevation profile. -->
 <script src="assets/tracks/redbull-ring.js?v=20260913l" defer></script>
 <script src="assets/tracks/redbull-ring-line.js?v=1" defer></script>
-<script src="assets/tracks/silverstone-gp-line.js?v=3" defer></script>
+<script src="assets/tracks/silverstone-gp-line.js?v=5" defer></script>
 <script src="assets/tracks/spa_francorchamps_2022.js?v=20260914a" defer></script>
 <script src="assets/tracks/monza-mesh.js?v=20260910h" defer></script>
 <script src="assets/tracks/silverstone-gp-ai.js?v=1" defer></script>
@@ -4323,6 +4323,30 @@ class SoundManager {
     this.sampleEngineHP = ctx.createBiquadFilter(); this.sampleEngineHP.type='highpass'; this.sampleEngineHP.frequency.value=38;
     this.sampleEngineHP.connect(this.sampleEngineLP).connect(this.sampleEngineGain).connect(this.master);
 
+    /* Ferrari 296 GT3: 120-Grad-V6 Biturbo. Zuendfrequenz = U/min/60*3. Oberwellenreiche Welle + Halb-/Kurbelordnung + leicht verstimmte
+       zweite Baenke (V6-Rauheit) -> Formant-Filter (Auspuff) -> Turbo-Pfeifen, Wastegate-Zischen, Schubknallen */
+    {
+      const N=40, im=new Float32Array(N), re=new Float32Array(N);
+      for(let h=1;h<N;h++){ im[h]=(1/Math.pow(h,1.05))*(h>=4&&h<=7?1.25:1)*(h%2===0?1.1:1); }
+      const wave=ctx.createPeriodicWave(re,im);
+      this.v6Bus=ctx.createGain(); this.v6Bus.gain.value=0;
+      this.v6a=ctx.createOscillator(); this.v6a.setPeriodicWave(wave);
+      this.v6b=ctx.createOscillator(); this.v6b.setPeriodicWave(wave);
+      this.v6half=ctx.createOscillator(); this.v6half.type='sawtooth';
+      this.v6crank=ctx.createOscillator(); this.v6crank.type='triangle';
+      const gb=ctx.createGain(), gh=ctx.createGain(), gc=ctx.createGain(); gb.gain.value=0.8; gh.gain.value=0.10; gc.gain.value=0.14;
+      this.v6mix=ctx.createGain();
+      this.v6a.connect(this.v6mix); this.v6b.connect(gb).connect(this.v6mix); this.v6half.connect(gh).connect(this.v6mix); this.v6crank.connect(gc).connect(this.v6mix);
+      this.v6shape=ctx.createWaveShaper(); const cv=new Float32Array(256); for(let i=0;i<256;i++){ const x=i/128-1; cv[i]=Math.tanh(1.6*x); } this.v6shape.curve=cv;
+      this.v6f1=ctx.createBiquadFilter(); this.v6f1.type='peaking'; this.v6f1.frequency.value=950; this.v6f1.Q.value=1.1; this.v6f1.gain.value=6;
+      this.v6f2=ctx.createBiquadFilter(); this.v6f2.type='peaking'; this.v6f2.frequency.value=2600; this.v6f2.Q.value=0.9; this.v6f2.gain.value=4;
+      this.v6lp=ctx.createBiquadFilter(); this.v6lp.type='lowpass'; this.v6lp.frequency.value=3000; this.v6lp.Q.value=0.6;
+      this.v6mix.connect(this.v6shape).connect(this.v6f1).connect(this.v6f2).connect(this.v6lp).connect(this.v6Bus).connect(this.master);
+      this.v6a.start(); this.v6b.start(); this.v6half.start(); this.v6crank.start();
+      this.turbo=ctx.createOscillator(); this.turbo.type='sine'; this.turboG=ctx.createGain(); this.turboG.gain.value=0; this.turbo.connect(this.turboG).connect(this.master); this.turbo.start();
+      this.intake=noiseSrc('bandpass',700,0.8);   // Ansauggeraeusch
+      this.v6prevThr=0; this.v6boost=0;
+    }
     this.squeal = noiseSrc('bandpass', 1050, 9);   // Reifenquietschen
     this.wind   = noiseSrc('lowpass', 380);        // Windgeräusch
     this.grass  = noiseSrc('lowpass', 750);        // Gras/Kies-Rumpeln
@@ -4342,7 +4366,7 @@ class SoundManager {
     if(cls === 'hypercar') return {base:48, span:470, sub:.22, overtone:.42, drive:1.05, lp:4600, pulse:.82, hybrid:.018};
     if(cls === 'lmp2') return {base:55, span:540, sub:.18, overtone:.50, drive:1.22, lp:5200, pulse:1.00};
     if(id.includes('lamborghini') || id.includes('scv12')) return {base:50, span:650, sub:.16, overtone:.64, drive:1.28, lp:5600, pulse:1.10};
-    if(id.includes('ferrari') || id.includes('296')) return {base:58, span:560, sub:.15, overtone:.58, drive:1.16, lp:5400, pulse:1.06, turbo:.012};
+    if(id.includes('ferrari') || id.includes('296')) return {v6:true, base:58, span:560, sub:.15, overtone:.58, drive:1.16, lp:5400, pulse:1.06, turbo:.012};
     if(id.includes('mustang') || id.includes('bentley') || id.includes('amg')) return {base:38, span:390, sub:.38, overtone:.30, drive:1.02, lp:4200, pulse:.72};
     if(id.includes('porsche')) return {base:46, span:520, sub:.20, overtone:.48, drive:1.14, lp:5000, pulse:.96};
     if(cls === 'gt3') return {base:44, span:455, sub:.30, overtone:.36, drive:1.05, lp:4500, pulse:.86, turbo:.008};
@@ -4454,9 +4478,30 @@ class SoundManager {
     this.driveGain.gain.setTargetAtTime(0.85 + throttle*rpmRatio*sig.drive, t, 0.045);
     this.engineLP.frequency.setTargetAtTime(240+throttle*sig.lp+rpmRatio*1500, t, 0.035);
     const cut = shiftCut?0.18:(throttle<0.04&&rpmRatio>0.55?0.72:1);
+    if(this.v6Bus){
+      if(sig.v6){
+        const rpm=950+rpmRatio*7050, ff=rpm/60*3, jit=1+Math.sin(t*23+rpmRatio*5)*0.0035*(0.4+throttle);
+        this.v6a.frequency.setTargetAtTime(ff*jit,t,0.015); this.v6b.frequency.setTargetAtTime(ff*1.006,t,0.015);
+        this.v6half.frequency.setTargetAtTime(ff*0.5,t,0.02); this.v6crank.frequency.setTargetAtTime(ff/3,t,0.02);
+        this.v6lp.frequency.setTargetAtTime(1500+throttle*4200+rpmRatio*2600,t,0.035);
+        this.v6f1.frequency.setTargetAtTime(700+rpmRatio*600,t,0.08);
+        this.v6Bus.gain.setTargetAtTime((0.10+throttle*0.20+rpmRatio*0.07)*cut,t,0.04);
+        this.engineGain.gain.setTargetAtTime(0.0,t,0.05);
+        this.sampleEngineGain.gain.setTargetAtTime(0,t,0.05);
+        this.v6boost+= (throttle*Math.pow(rpmRatio,1.4)-this.v6boost)*0.08;
+        this.turbo.frequency.setTargetAtTime(2400+this.v6boost*5200,t,0.05);
+        this.turboG.gain.setTargetAtTime(this.v6boost*0.012,t,0.05);
+        this.intake.g.gain.setTargetAtTime((0.004+throttle*0.03)*(0.4+rpmRatio),t,0.05);
+        this.intake.f.frequency.setTargetAtTime(500+rpmRatio*1400,t,0.08);
+        /* Wastegate/Blow-off beim Gaswegnehmen, Schubknallen im Schiebebetrieb */
+        if(this.v6prevThr>0.6 && throttle<0.12 && rpmRatio>0.3 && t-(this._v6bo||0)>0.4){ this._v6bo=t; this._burst(2600,'highpass',0.07*Math.min(1,this.v6boost*3+0.3),0.32); }
+        if((throttle<0.04 && rpmRatio>0.45 && Math.random()<0.07) || (shiftCut && Math.random()<0.25)){ this._burst(650,'lowpass',0.16,0.06); this._thump(70+rpmRatio*40,0.10); }
+        this.v6prevThr=throttle;
+      } else { this.v6Bus.gain.setTargetAtTime(0,t,0.05); this.turboG.gain.setTargetAtTime(0,t,0.05); this.intake.g.gain.setTargetAtTime(0,t,0.05); }
+    }
     const sampleOn = this.sampleLoops.length > 0 && this.sampleActiveKey;
-    this.engineGain.gain.setTargetAtTime((0.095+throttle*0.17+rpmRatio*0.045)*cut*(sampleOn?0.36:1), t, 0.045);
-    if(sampleOn){
+    this.engineGain.gain.setTargetAtTime(sig.v6?0:(0.095+throttle*0.17+rpmRatio*0.045)*cut*(sampleOn?0.36:1), t, 0.045);
+    if(sampleOn && !sig.v6){
       const rpm = 900 + rpmRatio*8200;
       this.sampleEngineGain.gain.setTargetAtTime((0.02+throttle*0.18+rpmRatio*0.07)*cut, t, 0.04);
       this.sampleEngineLP.frequency.setTargetAtTime(1200 + throttle*5600 + rpmRatio*1800, t, 0.05);
@@ -4474,6 +4519,14 @@ class SoundManager {
     this.wind.g.gain.setTargetAtTime(Math.min(0.09,(speed/85)**2*0.09), t, 0.15);
     this.grass.g.gain.setTargetAtTime(onGrass? Math.min(0.2,speed*0.004):0, t, 0.05);
   }
+  _burst(freq,type,gain,dur){ // kurzer gefilterter Rauschstoss (Zischen/Knall)
+    const ctx=this.ctx, t=ctx.currentTime, s=ctx.createBufferSource(); s.buffer=this.noiseBuf;
+    const f=ctx.createBiquadFilter(); f.type=type; f.frequency.value=freq; const g=ctx.createGain();
+    g.gain.setValueAtTime(gain,t); g.gain.exponentialRampToValueAtTime(0.0008,t+dur);
+    s.connect(f).connect(g).connect(this.master); s.start(t,Math.random()); s.stop(t+dur+0.02);
+  }
+  _thump(freq,gain){ const ctx=this.ctx,t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain(); o.type='sine'; o.frequency.setValueAtTime(freq*1.6,t); o.frequency.exponentialRampToValueAtTime(freq,t+0.05);
+    g.gain.setValueAtTime(gain,t); g.gain.exponentialRampToValueAtTime(0.0008,t+0.09); o.connect(g).connect(this.master); o.start(t); o.stop(t+0.1); }
   blip(){ // Schaltgeräusch
     if(!this.ready) return;
     const ctx=this.ctx, t=ctx.currentTime;
@@ -5202,11 +5255,14 @@ class Track {
 
   /** Ideallinie direkt aus den gebackenen Linien-Punkten (x,z,v): Band folgt exakt der Linie, Hoehe aus dem Bodenraster, Farbe nach Bremsbedarf */
   _buildIdealFromPoints(IL){
-    const M=IL.x.length, X=IL.x, Z=IL.z, V=IL.v, S=this.samples, N=this.N;
+    const M=IL.x.length, S=this.samples, N=this.N;
+    /* Anzeige glaetten: Punkte (Gekritzel der Autopilot-/Editor-Linie) und Tempo (kurze Dellen auf Geraden) */
+    const smooth=(src,passes)=>{ let a=Float64Array.from(src), b=new Float64Array(M); for(let p=0;p<passes;p++){ for(let i=0;i<M;i++) b[i]=(a[(i-1+M)%M]+2*a[i]+a[(i+1)%M])/4; [a,b]=[b,a]; } return a; };
+    const X=IL.precise?IL.x:smooth(IL.x,10), Z=IL.precise?IL.z:smooth(IL.z,10), V=smooth(IL.v,IL.precise?4:8);
     let len=0; for(let i=0;i<M;i++) len+=Math.hypot(X[(i+1)%M]-X[i],Z[(i+1)%M]-Z[i]);
     const look=Math.max(2,Math.round(50/(len/M)));
     const need=new Float32Array(M);
-    for(let i=0;i<M;i++){ let vm=V[i]; for(let k=1;k<=look;k++) vm=Math.min(vm,V[(i+k)%M]); need[i]=clamp((V[i]-vm)/Math.max(V[i],1),0,1); }
+    for(let i=0;i<M;i++){ let vm=V[i]; for(let k=1;k<=look;k++) vm=Math.min(vm,V[(i+k)%M]); need[i]=clamp(((V[i]-vm)/Math.max(V[i],1)-0.045)*1.12,0,1); }
     const col=b=>{ if(b>0.38) return [0.97,0.04,0.04]; if(b>0.20) return [0.97,lerp(0.38,0.05,(b-0.20)/0.18),0.03]; if(b>0.09) return [0.97,lerp(0.65,0.38,(b-0.09)/0.11),0.03]; if(b>0.03) return [lerp(0.82,0.97,(b-0.03)/0.06),lerp(0.94,0.65,(b-0.03)/0.06),0.03]; return [0.08,0.90,0.16]; };
     const positions=[], colors=[], indices=[], hw=0.65;
     for(let i=0;i<=M;i++){

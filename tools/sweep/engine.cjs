@@ -5,6 +5,7 @@
 const fs = require('node:fs'); const path = require('node:path'); const vm = require('node:vm');
 const root = path.resolve(__dirname, '../..');
 function create(opts = {}) {
+  const SIL = (opts.track || process.env.TRACK) === 'silverstone', PFX = SIL ? 'silverstone_gp_ground' : 'redbull_ring_2025_ground', TID = SIL ? 'silverstone-gp' : 'redbullring-custom';
   const THREE = require(path.join(root, 'tools/lc-physics/node_modules/three/build/three.cjs'));
   const html = fs.readFileSync(path.join(root, 'gt3-web-racer.html'), 'utf8');
   const slice = (a, b) => { const s = html.indexOf(a), e = html.indexOf(b, s); if (s < 0 || e < 0) throw Error('Marker fehlt: ' + a); return html.slice(s, e); };
@@ -14,14 +15,14 @@ function create(opts = {}) {
     `const Game = {pitStopsEnabled:false, weather:{...WEATHER_PRESETS.dry,lineDry:1}, _raceTimeS:0};
      Car.prototype.buildMesh = function(){this.group=new THREE.Group();this.parts={};};
      Car.prototype.updateMesh = function(){};`].join('\n'), ctx);
-  vm.runInContext(fs.readFileSync(path.join(root, 'assets/tracks/redbull-ring.js'), 'utf8').replace(/^[\s\S]*?(?=TRACKS\.push)/, ''), vm.runInContext('(()=>{ globalThis.TRACKS = globalThis.TRACKS || []; return 0; })()', ctx) === 0 ? ctx : ctx);
+  vm.runInContext(fs.readFileSync(path.join(root, SIL ? 'tools/track-fix/silverstone-def.js' : 'assets/tracks/redbull-ring.js'), 'utf8').replace(/^[\s\S]*?(?=TRACKS\.push)/, ''), vm.runInContext('(()=>{ globalThis.TRACKS = globalThis.TRACKS || []; return 0; })()', ctx) === 0 ? ctx : ctx);
   vm.runInContext(fs.readFileSync(path.join(root, 'tools/autopilot/autopilot.js'), 'utf8'), ctx);
   const rd = f => { const b = fs.readFileSync(path.join(root, 'assets/tracks', f)); return b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength); };
-  const meta = JSON.parse(fs.readFileSync(path.join(root, 'assets/tracks/redbull_ring_2025_ground.json'), 'utf8')), wmeta = JSON.parse(fs.readFileSync(path.join(root, 'assets/tracks/redbull_ring_2025_ground_walls.json'), 'utf8'));
-  ctx.__grid = Object.assign({ ready: true, data: new Uint16Array(rd('redbull_ring_2025_ground.bin')), surf: new Uint8Array(rd('redbull_ring_2025_ground_surf.bin')), walls: Object.assign({ bits: new Uint8Array(rd('redbull_ring_2025_ground_walls.bin')) }, wmeta) }, meta);
+  const meta = JSON.parse(fs.readFileSync(path.join(root, 'assets/tracks/' + PFX + '.json'), 'utf8')), wmeta = JSON.parse(fs.readFileSync(path.join(root, 'assets/tracks/' + PFX + '_walls.json'), 'utf8'));
+  ctx.__grid = Object.assign({ ready: true, data: new Uint16Array(rd('' + PFX + '.bin')), surf: new Uint8Array(rd('' + PFX + '_surf.bin')), walls: Object.assign({ bits: new Uint8Array(rd('' + PFX + '_walls.bin')) }, wmeta) }, meta);
   vm.runInContext(`
   (() => {
-    const def = TRACKS.find(t => t.id === 'redbullring-custom'); const track = Object.create(Track.prototype);
+    const def = TRACKS.find(t => t.id === '${TID}'); if(${SIL}){ def.groundGrid='x'; def.noWalls=true; } const track = Object.create(Track.prototype);
     Object.assign(track, { def, halfW: def.halfWidth, kerbW: def.kerbW || 1.4, wallDist: def.wallDist || (def.halfWidth + 13) }); track.buildSpline(); track._gg = __grid; globalThis.__track = track; Game.track = track;
     globalThis.__runLap = function(cfg) {
       const t = __track, N = t.N, dt = 1 / 120; const cd = Object.assign({}, CARS.find(c => c.id === (cfg.carId || 'ferrari296gt3')));

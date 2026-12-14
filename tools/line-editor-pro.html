@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Linien-Editor PRO – 1 cm</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  :root{--bg:#0c0f14;--panel:#141a22;--line:#26303c;--txt:#e8edf3;--dim:#8a97a8;--acc:#ffb020;--good:#3dff7a;--bad:#ff4458}
+  *{box-sizing:border-box} html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+  #app{display:grid;grid-template-columns:1fr 340px;height:100%}
+  #cv{width:100%;height:100%;display:block;cursor:crosshair;background:#06080b}
+  #side{background:var(--panel);border-left:1px solid var(--line);padding:12px;overflow:auto}
+  h1{font-size:15px;margin:0 0 2px} .sub{color:var(--dim);font-size:11px;margin-bottom:10px}
+  .card{background:#10161d;border:1px solid var(--line);border-radius:10px;padding:9px 11px;margin-bottom:9px}
+  .big{font-size:28px;font-weight:800;color:var(--acc)} .row{display:flex;justify-content:space-between;gap:8px;padding:1px 0}.row span:first-child{color:var(--dim)}
+  label{display:block;color:var(--dim);font-size:11px;margin:6px 0 2px} input[type=range]{width:100%}
+  input[type=number]{width:100%;background:#0a0f15;color:var(--txt);border:1px solid var(--line);border-radius:6px;padding:4px 6px;font:inherit}
+  button{background:#1b2430;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:6px 9px;cursor:pointer;font:inherit;margin:2px 2px 2px 0}
+  button:hover{border-color:var(--acc)} button.pri{background:var(--acc);color:#111;border-color:var(--acc);font-weight:700}
+  .chk{display:flex;align-items:center;gap:8px;margin:3px 0}.chk input{accent-color:var(--acc)}
+  .hint{color:var(--dim);font-size:11px;line-height:1.6} kbd{background:#1b2430;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+  .ok{color:var(--good)} .bad{color:var(--bad)} .two{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #hud{position:absolute;left:10px;bottom:10px;background:#000b;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;pointer-events:none}
+</style></head>
+<body>
+<div id="app">
+  <div style="position:relative"><canvas id="cv"></canvas><div id="hud">…</div></div>
+  <div id="side">
+    <h1>Linien-Editor PRO</h1><div class="sub" id="trk">zentimetergenau · Streckenränder aus dem Streckenmodell</div>
+    <div class="card"><div class="big" id="lap">--.- s</div>
+      <div class="row"><span>Länge</span><b id="len">-</b></div><div class="row"><span>Höchsttempo / langsamster Punkt</span><b id="vv">-</b></div>
+      <div class="row"><span>Knoten</span><b id="nn">-</b></div><div class="row"><span>Linie außerhalb der Fahrbahn</span><b id="outside">-</b></div></div>
+    <div class="card"><b>Gewählter Knoten <span id="selN">–</span></b>
+      <div class="two"><div><label>X (m)</label><input id="nx" type="number" step="0.01"></div><div><label>Z (m)</label><input id="nz" type="number" step="0.01"></div></div>
+      <div class="row"><span>Abstand linker Rand</span><b id="dL">-</b></div><div class="row"><span>Abstand rechter Rand</span><b id="dR">-</b></div>
+      <div class="row"><span>Kurvenradius</span><b id="rad">-</b></div><div class="row"><span>Tempo (Plan)</span><b id="spd">-</b></div>
+      <div class="two"><div><label>Soll-Abstand zum Rand (cm)</label><input id="gap" type="number" step="1" value="50"></div>
+        <div><label>&nbsp;</label><button id="toL">an linken Rand</button><button id="toR">an rechten Rand</button></div></div>
+      <div class="hint">Pfeiltasten: 1 cm · <kbd>Shift</kbd> 10 cm · <kbd>Alt</kbd> 1 mm</div></div>
+    <div class="card">
+      <label>Auto-Tempo (Grip-Faktor) <b id="paceV">1.40</b></label><input id="pace" type="range" min="0.8" max="1.5" step="0.01" value="1.4">
+      <label>Motorleistung (Faktor) <b id="powV">1.20</b></label><input id="pow" type="range" min="0.6" max="1.3" step="0.01" value="1.2">
+      <div class="chk"><input type="checkbox" id="sMap" checked><span>Untergrund-Karte</span></div>
+      <div class="chk"><input type="checkbox" id="sEdge" checked><span>Fahrbahn-/Kerb-Ränder</span></div>
+      <div class="chk"><input type="checkbox" id="sNodes" checked><span>Knoten</span></div>
+      <div class="chk"><input type="checkbox" id="sSnap"><span>Beim Ziehen an Rand einrasten (Soll-Abstand)</span></div>
+      <div class="chk"><input type="checkbox" id="sCurv"><span>Krümmungskamm anzeigen</span></div></div>
+    <div class="card"><button class="pri" id="save">Speichern (JSON)</button><button id="load">Laden…</button><input type="file" id="file" accept=".json" style="display:none">
+      <br><button id="undo">Rückgängig</button><button id="redo">Wiederholen</button><button id="fit">Ganze Strecke</button><button id="ins">Knoten einfügen (I)</button><button id="del">Knoten löschen (Entf)</button><button id="dens">Knoten verdichten</button>
+      <div class="hint" style="margin-top:6px">Datei nach <b id="fname">assets/tracks/…_line.json</b> legen, dann <b>LINEJSON=… node tools/bake-ideal-line.mjs</b> (die Datei trägt <b>precise: true</b> → 0,5-m-Spline ohne Glättung).</div></div>
+    <div class="card hint"><b style="color:var(--txt)">Bedienung</b><br>
+      <kbd>Ziehen</kbd> Knoten · leer ziehen/<kbd>Leertaste</kbd>: verschieben · <kbd>Mausrad</kbd> zoomt bis 1 mm/Pixel<br>
+      <kbd>Doppelklick</kbd> auf Linie: Knoten einfügen · <kbd>Tab</kbd>/<kbd>Shift+Tab</kbd> nächster/voriger Knoten<br>
+      <kbd>⌘/Strg+Z</kbd> rückgängig · <kbd>G</kbd> Raster an/aus · <kbd>F</kbd> auf Knoten zoomen<br>
+      Farbe der Linie: Tempo (rot langsam → grün schnell). Rand-Abstände sind die kürzeste Entfernung zur Fahrbahn-Kante im Modell.</div>
+  </div>
+</div>
+<script>document.write('<script src="./autopilot/autopilot.js?t=' + Date.now() + '"><\/script>');</script>
+<script>
+(async function(){
+  const $ = id => document.getElementById(id), cv = $('cv'), ctx = cv.getContext('2d'), hud = $('hud'), bust = '?t=' + Date.now();
+  const q = new URLSearchParams(location.search).get('track') || 'silverstone';
+  const TK = q === 'silverstone' ? { g: 'silverstone_gp_ground', def: '../tools/track-fix/silverstone-def.js', line: 'silverstone_gp_line.json', id: 'silverstone-gp', edges: 'silverstone_edges.json', name: 'Silverstone' }
+                                  : { g: 'redbull_ring_2025_ground', def: '../assets/tracks/redbull-ring.js', line: 'redbull_ring_line.json', id: 'redbullring-custom', edges: 'redbull_ring_edges.json', name: 'Red Bull Ring' };
+  $('trk').textContent = TK.name + ' · zentimetergenau · Ränder aus dem Streckenmodell'; $('fname').textContent = 'assets/tracks/' + TK.line; document.title = 'Linien-Editor PRO – ' + TK.name;
+  const J = f => fetch(f + bust, { cache: 'no-store' }).then(r => r.json());
+  const meta = await J('../assets/tracks/' + TK.g + '.json'), E = await J('../assets/tracks/' + TK.edges);
+  const img = new Image(); img.src = '../assets/tracks/' + TK.g + '_surf.png' + bust; await img.decode();
+  const def = JSON.parse((await (await fetch(TK.def + bust, { cache: 'no-store' })).text()).match(/TRACKS\.push\((\{.*\})\);/s)[1]);
+  const R = def.pts, S = []; for (let i = 0; i < R.length; i++) { const a = R[i], b = R[(i+1)%R.length], n = Math.max(1, Math.round(Math.hypot(b[0]-a[0], b[1]-a[1]) / 3)); for (let k = 0; k < n; k++) { const t = k/n; S.push({ pos: { x: a[0]+(b[0]-a[0])*t, y: a[2]+(b[2]-a[2])*t, z: a[1]+(b[1]-a[1])*t } }); } }
+  const track = { samples: S, N: S.length, halfW: def.halfWidth };
+  // ---------- Rand-Index (2-m-Raster) ----------
+  const BIN = 2, grid = new Map(); const segs = [];
+  for (const [kind, arr] of [['r', E.road], ['k', E.kerb]]) for (const s of arr) { const id = segs.length; segs.push({ a: [s[0], s[1]], b: [s[2], s[3]], k: kind }); const x0 = Math.floor(Math.min(s[0], s[2])/BIN), x1 = Math.floor(Math.max(s[0], s[2])/BIN), z0 = Math.floor(Math.min(s[1], s[3])/BIN), z1 = Math.floor(Math.max(s[1], s[3])/BIN); for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) { const key = x+','+z; (grid.get(key) || grid.set(key, []).get(key)).push(id); } }
+  const closestOnSeg = (s, x, z) => { const abx = s.b[0]-s.a[0], abz = s.b[1]-s.a[1], den = abx*abx+abz*abz, t = den > 1e-12 ? Math.max(0, Math.min(1, ((x-s.a[0])*abx+(z-s.a[1])*abz)/den)) : 0; return [s.a[0]+abx*t, s.a[1]+abz*t]; };
+  // naechster Randpunkt; side: +1 links (n = (-tz,tx)), -1 rechts, 0 egal; nur Asphalt-Kante ('r') wenn kinds='r'
+  function nearestEdge(x, z, nx, nz, side, maxR = 30, kinds = 'r'){
+    let best = null, bd = 1e18; for (let r = 0; r <= maxR; r += BIN) { const cx = Math.floor(x/BIN), cz = Math.floor(z/BIN), rr = Math.ceil(r/BIN);
+      for (let dx = -rr; dx <= rr; dx++) for (let dz = -rr; dz <= rr; dz++) { if (Math.max(Math.abs(dx), Math.abs(dz)) !== rr) continue; const l = grid.get((cx+dx)+','+(cz+dz)); if (!l) continue;
+        for (const id of l) { const s = segs[id]; if (kinds === 'r' && s.k !== 'r') continue; const p = closestOnSeg(s, x, z), d = Math.hypot(p[0]-x, p[1]-z); if (d >= bd) continue; if (side) { const sd = (p[0]-x)*nx + (p[1]-z)*nz; if (sd*side < 0) continue; } bd = d; best = p; } }
+      if (best && bd <= r) break; }
+    return best ? { p: best, d: bd } : null;
+  }
+  const params = () => ({ pace: +$('pace').value, powerFactor: +$('pow').value, brakeLead: 0.65 });
+  // ---------- Spline (identisch zur Bake-Formel) ----------
+  const cr = (a, b, c, d, t) => { const t2 = t*t, t3 = t2*t; return 0.5*((2*b)+(-a+c)*t+(2*a-5*b+4*c-d)*t2+(-a+3*b-3*c+d)*t3); };
+  function dense(nodes, step){ const n = nodes.length, xs = [], zs = [], seg = []; for (let i = 0; i < n; i++) { const p0 = nodes[(i-1+n)%n], p1 = nodes[i], p2 = nodes[(i+1)%n], p3 = nodes[(i+2)%n]; const len = Math.hypot(p2[0]-p1[0], p2[1]-p1[1]), st = Math.max(4, Math.ceil(len/step)); for (let k = 0; k < st; k++) { const t = k/st; xs.push(cr(p0[0], p1[0], p2[0], p3[0], t)); zs.push(cr(p0[1], p1[1], p2[1], p3[1], t)); seg.push(i); } } return { xs, zs, seg }; }
+  let offPts = [], nodes = [], hist = [], fut = [], sel = 0, ap = null, D = null, apLine = null;
+  try { const sj = await J('../assets/tracks/' + TK.line); if (Array.isArray(sj.nodes) && sj.nodes.length >= 12) { nodes = sj.nodes.map(p => p.slice()); if (sj.params) { $('pace').value = sj.params.pace; $('pow').value = sj.params.powerFactor; } } } catch (e) {}
+  if (!nodes.length) { const a0 = Autopilot.create(track, {}, params()); for (let i = 0; i < a0.line.px.length; i += 12) nodes.push([a0.line.px[i], a0.line.pz[i]]); }
+  $('paceV').textContent = (+$('pace').value).toFixed(2); $('powV').textContent = (+$('pow').value).toFixed(2);
+  const push = () => { hist.push(JSON.stringify(nodes)); if (hist.length > 200) hist.shift(); fut = []; };
+  // ---------- Ansicht ----------
+  let V = { x: 0, y: 0, s: 1 }; const w2s = (x, z) => [x*V.s + V.x, z*V.s + V.y], s2w = (px, py) => [(px - V.x)/V.s, (py - V.y)/V.s];
+  const resize = () => { cv.width = cv.clientWidth * devicePixelRatio; cv.height = cv.clientHeight * devicePixelRatio; };
+  const fit = () => { let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9; for (const p of nodes) { x0 = Math.min(x0, p[0]); x1 = Math.max(x1, p[0]); z0 = Math.min(z0, p[1]); z1 = Math.max(z1, p[1]); } V.s = Math.min(cv.width/(x1-x0+60), cv.height/(z1-z0+60)); V.x = cv.width/2 - (x0+x1)/2*V.s; V.y = cv.height/2 - (z0+z1)/2*V.s; };
+  const focus = (x, z, s) => { V.s = s; V.x = cv.width/2 - x*s; V.y = cv.height/2 - z*s; };
+  const heat = t => { const c = Math.max(0, Math.min(1, t)); return c < .5 ? `rgb(255,${Math.round(c*2*220)},40)` : `rgb(${Math.round(255-(c-.5)*2*215)},${220+Math.round((c-.5)*2*35)},${40+Math.round((c-.5)*2*60)})`; };
+  // ---------- Neuberechnung ----------
+  let timer = null; function recompute(now){ clearTimeout(timer); const go = () => { D = dense(nodes, 0.25); const fd = dense(nodes, 0.1), S2 = []; { let accD = 0, nx2 = 0; for (let i = 0; i < fd.xs.length; i++) { const j = (i+1) % fd.xs.length, seg = Math.hypot(fd.xs[j]-fd.xs[i], fd.zs[j]-fd.zs[i]); while (nx2 <= accD + seg) { const t = seg > 0 ? (nx2 - accD)/seg : 0, x = fd.xs[i] + (fd.xs[j]-fd.xs[i])*t, z = fd.zs[i] + (fd.zs[j]-fd.zs[i])*t; let bd = 1e18, by = 0; for (const q of S) { const d = (q.pos.x-x)**2 + (q.pos.z-z)**2; if (d < bd) { bd = d; by = q.pos.y; } } S2.push({ pos: { x, y: by, z } }); nx2 += 2; } accD += seg; } }
+      /* Tempo auf der exakten Linie rechnen (wie beim Einbacken): Krümmung aus der glatten Spline, nicht aus der Mittellinie */
+      ap = Autopilot.create({ samples: S2, N: S2.length, halfW: track.halfW }, {}, Object.assign({}, params(), { customLine: { x: S2.map(q => q.pos.x), z: S2.map(q => q.pos.z) } })); apLine = ap.line; vAt0.c = null; stats(); draw(); }; if (now) go(); else { D = dense(nodes, 0.25); draw(); timer = setTimeout(go, 160); } }
+  const vAt = (x, z) => { if (!apLine) return 0; let bd = 1e18, bi = 0; for (let i = 0; i < apLine.px.length; i++) { const d = (apLine.px[i]-x)**2 + (apLine.pz[i]-z)**2; if (d < bd) { bd = d; bi = i; } } return apLine.v[bi]; };
+  function nodeFrame(i){ const n = nodes.length, a = nodes[(i-1+n)%n], b = nodes[(i+1)%n], tx = b[0]-a[0], tz = b[1]-a[1], l = Math.hypot(tx, tz) || 1; return { tx: tx/l, tz: tz/l, nx: -tz/l, nz: tx/l }; }
+  function stats(){
+    let len = 0; for (let i = 0; i < D.xs.length; i++) { const j = (i+1) % D.xs.length; len += Math.hypot(D.xs[j]-D.xs[i], D.zs[j]-D.zs[i]); }
+    $('lap').textContent = ap.lapTimeEst.toFixed(2) + ' s'; $('len').textContent = (len/1000).toFixed(3) + ' km'; $('nn').textContent = nodes.length;
+    const v = Array.from(apLine.v); $('vv').textContent = (Math.max(...v)*3.6).toFixed(0) + ' / ' + (Math.min(...v)*3.6).toFixed(0) + ' km/h';
+    let out = 0; offPts = []; for (let i = 0; i < D.xs.length; i += 8) { if (insideRoad(D.xs[i], D.zs[i])) continue; const nD = D.xs.length, ia = (i-2+nD)%nD, ib = (i+2)%nD, tx = D.xs[ib]-D.xs[ia], tz = D.zs[ib]-D.zs[ia], tl = Math.hypot(tx, tz) || 1, nx = -tz/tl, nz = tx/tl; const eL = nearestEdge(D.xs[i], D.zs[i], nx, nz, +1, 6), eR = nearestEdge(D.xs[i], D.zs[i], nx, nz, -1, 6); if (eL && eR) continue; const ne = nearestEdge(D.xs[i], D.zs[i], 0, 0, 0, 3); if (ne && ne.d < 0.6) continue; out += 4; offPts.push([D.xs[i], D.zs[i]]); } $('outside').textContent = out ? out.toFixed(0) + ' m' : '0 m'; $('outside').title = 'Raster sagt Auslauf/Gras UND keine Fahrbahnkante innerhalb 60 cm'; $('outside').className = out ? 'bad' : 'ok';
+    selInfo();
+  }
+  const surfBin = new Uint8Array(await (await fetch('../assets/tracks/' + TK.g + '_surf.bin' + bust, { cache: 'no-store' })).arrayBuffer());
+  const insideRoad = (x, z) => { const c = surfBin[Math.floor(z - meta.minZ)*meta.w + Math.floor(x - meta.minX)]; return c === 1 || c === 2; };
+  function selInfo(){
+    const p = nodes[sel]; if (!p) return; $('selN').textContent = '#' + sel; if (document.activeElement !== $('nx')) $('nx').value = p[0].toFixed(3); if (document.activeElement !== $('nz')) $('nz').value = p[1].toFixed(3);
+    const f = nodeFrame(sel), L = nearestEdge(p[0], p[1], f.nx, f.nz, +1), Rr = nearestEdge(p[0], p[1], f.nx, f.nz, -1);
+    $('dL').textContent = L ? (L.d*100).toFixed(1) + ' cm' : '-'; $('dR').textContent = Rr ? (Rr.d*100).toFixed(1) + ' cm' : '-';
+    const n = nodes.length, a = nodes[(sel-1+n)%n], c = nodes[(sel+1)%n], ab = Math.hypot(p[0]-a[0], p[1]-a[1]), bc = Math.hypot(c[0]-p[0], c[1]-p[1]), ac = Math.hypot(c[0]-a[0], c[1]-a[1]), ar = Math.abs((p[0]-a[0])*(c[1]-a[1]) - (p[1]-a[1])*(c[0]-a[0]))/2; $('rad').textContent = ar > 1e-6 ? (ab*bc*ac/(4*ar)).toFixed(0) + ' m' : 'gerade';
+    $('spd').textContent = (vAt(p[0], p[1])*3.6).toFixed(0) + ' km/h';
+  }
+  // ---------- Zeichnen ----------
+  let showGrid = true;
+  function draw(){
+    const W = cv.width, H = cv.height; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = '#06080b'; ctx.fillRect(0, 0, W, H);
+    if ($('sMap').checked) { ctx.imageSmoothingEnabled = false; ctx.globalAlpha = V.s > 30 ? 0.35 : 0.9; const [ix, iy] = w2s(meta.minX, meta.minZ); ctx.drawImage(img, ix, iy, img.width*meta.cell*V.s, img.height*meta.cell*V.s); ctx.globalAlpha = 1; }
+    if (showGrid && V.s > 120) { const st = V.s > 800 ? 0.01 : V.s > 300 ? 0.05 : 0.1, [wx0, wz0] = s2w(0, 0), [wx1, wz1] = s2w(W, H); ctx.lineWidth = 1; ctx.strokeStyle = V.s > 800 ? 'rgba(120,140,170,.16)' : 'rgba(120,140,170,.10)'; ctx.beginPath(); for (let x = Math.floor(wx0/st)*st; x < wx1; x += st) { const [sx] = w2s(x, 0); ctx.moveTo(sx, 0); ctx.lineTo(sx, H); } for (let z = Math.floor(wz0/st)*st; z < wz1; z += st) { const [, sy] = w2s(0, z); ctx.moveTo(0, sy); ctx.lineTo(W, sy); } ctx.stroke(); }
+    if ($('sEdge').checked) { const [wx0, wz0] = s2w(0, 0), [wx1, wz1] = s2w(W, H); for (const [arr, col] of [[E.kerb, '#ff5a5a'], [E.road, '#ffffff']]) { ctx.strokeStyle = col; ctx.lineWidth = Math.max(1, devicePixelRatio); ctx.beginPath(); for (const s of arr) { if ((s[0] < wx0 && s[2] < wx0) || (s[0] > wx1 && s[2] > wx1) || (s[1] < wz0 && s[3] < wz0) || (s[1] > wz1 && s[3] > wz1)) continue; const [a, b] = w2s(s[0], s[1]), [c, d] = w2s(s[2], s[3]); ctx.moveTo(a, b); ctx.lineTo(c, d); } ctx.stroke(); } }
+    if (D) { const vmax = apLine ? Math.max(...apLine.v) : 1, vmin = apLine ? Math.min(...apLine.v) : 0; ctx.lineWidth = Math.max(2, 0.04*V.s < 2 ? 2 : Math.min(0.04*V.s, 10)); ctx.lineCap = 'round'; let last = null;
+      for (let i = 0; i < D.xs.length; i += (V.s > 20 ? 1 : 4)) { const j = (i + (V.s > 20 ? 1 : 4)) % D.xs.length; const [a, b] = w2s(D.xs[i], D.zs[i]), [c, d] = w2s(D.xs[j], D.zs[j]); if (Math.max(a, c) < 0 || Math.min(a, c) > W || Math.max(b, d) < 0 || Math.min(b, d) > H) continue; const t = apLine ? (vAt0(D.xs[i], D.zs[i]) - vmin)/(vmax - vmin + 1e-6) : .5; ctx.strokeStyle = heat(t); ctx.beginPath(); ctx.moveTo(a, b); ctx.lineTo(c, d); ctx.stroke(); } }
+    if ($('sCurv').checked && D) { ctx.strokeStyle = 'rgba(80,200,255,.6)'; ctx.lineWidth = 1; ctx.beginPath(); for (let i = 2; i < D.xs.length - 2; i += 8) { const k = 1/Math.max(5, rad3(i)) * 60 * (curvSign(i)), tx = D.xs[i+1]-D.xs[i-1], tz = D.zs[i+1]-D.zs[i-1], l = Math.hypot(tx, tz) || 1; const [a, b] = w2s(D.xs[i], D.zs[i]), [c, d] = w2s(D.xs[i] + (-tz/l)*k, D.zs[i] + (tx/l)*k); ctx.moveTo(a, b); ctx.lineTo(c, d); } ctx.stroke(); }
+    if ($('sNodes').checked) for (let i = 0; i < nodes.length; i++) { const [x, y] = w2s(nodes[i][0], nodes[i][1]); if (x < -20 || y < -20 || x > W + 20 || y > H + 20) continue; ctx.fillStyle = i === sel ? '#ffb020' : '#fff'; ctx.strokeStyle = '#000'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, i === sel ? 7 : 4.5, 0, 7); ctx.fill(); ctx.stroke(); if (i === sel) { const [a, b] = [x, y]; ctx.strokeStyle = '#ffb020'; ctx.beginPath(); ctx.moveTo(a - 14, b); ctx.lineTo(a + 14, b); ctx.moveTo(a, b - 14); ctx.lineTo(a, b + 14); ctx.stroke(); } }
+    ctx.fillStyle = 'rgba(255,40,70,.9)'; for (const q of offPts) { const [x, y] = w2s(q[0], q[1]); ctx.beginPath(); ctx.arc(x, y, Math.max(6, 0.5*V.s), 0, 7); ctx.fill(); }
+    // Massstab
+    const nice = [0.01, 0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 5, 10, 20, 50, 100, 200]; let m = nice.find(v => v*V.s >= 90*devicePixelRatio) || 200; ctx.strokeStyle = '#fff'; ctx.fillStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(20, H - 24); ctx.lineTo(20 + m*V.s, H - 24); ctx.stroke(); ctx.font = (12*devicePixelRatio) + 'px monospace'; ctx.fillText(m >= 1 ? m + ' m' : (m*100) + ' cm', 20, H - 32);
+  }
+  const vAt0 = (x, z) => { if (!apLine) return 0; if (!vAt0.c || vAt0.c.n !== apLine.px.length) { vAt0.c = { n: apLine.px.length, g: new Map() }; const B = 10; for (let i = 0; i < apLine.px.length; i++) { const k = Math.floor(apLine.px[i]/B)+','+Math.floor(apLine.pz[i]/B); (vAt0.c.g.get(k) || vAt0.c.g.set(k, []).get(k)).push(i); } } const B = 10, bx = Math.floor(x/B), bz = Math.floor(z/B); let bd = 1e18, bi = 0; for (let dx = -1; dx <= 1; dx++) for (let dz = -1; dz <= 1; dz++) { const l = vAt0.c.g.get((bx+dx)+','+(bz+dz)); if (l) for (const i of l) { const d = (apLine.px[i]-x)**2 + (apLine.pz[i]-z)**2; if (d < bd) { bd = d; bi = i; } } } return apLine.v[bi]; };
+  const rad3 = i => { const n = D.xs.length, a = (i-6+n)%n, c = (i+6)%n, ab = Math.hypot(D.xs[i]-D.xs[a], D.zs[i]-D.zs[a]), bc = Math.hypot(D.xs[c]-D.xs[i], D.zs[c]-D.zs[i]), ac = Math.hypot(D.xs[c]-D.xs[a], D.zs[c]-D.zs[a]), ar = Math.abs((D.xs[i]-D.xs[a])*(D.zs[c]-D.zs[a]) - (D.zs[i]-D.zs[a])*(D.xs[c]-D.xs[a]))/2; return ar > 1e-9 ? ab*bc*ac/(4*ar) : 1e6; };
+  const curvSign = i => { const n = D.xs.length, a = (i-6+n)%n, c = (i+6)%n; return Math.sign((D.xs[i]-D.xs[a])*(D.zs[c]-D.zs[i]) - (D.zs[i]-D.zs[a])*(D.xs[c]-D.xs[i])); };
+  // ---------- Eingabe ----------
+  let drag = null, pan = null, spaceDown = false;
+  const mpos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left)*devicePixelRatio, (e.clientY - r.top)*devicePixelRatio]; };
+  const pick = (px, py) => { let bi = -1, bd = (12*devicePixelRatio)**2; nodes.forEach((p, i) => { const [x, y] = w2s(p[0], p[1]), d = (x-px)**2 + (y-py)**2; if (d < bd) { bd = d; bi = i; } }); return bi; };
+  cv.onmousedown = e => { const [px, py] = mpos(e), i = pick(px, py); if (e.altKey && i >= 0 && nodes.length > 12) { push(); nodes.splice(i, 1); sel = Math.min(sel, nodes.length-1); recompute(); return; } if (i >= 0 && !spaceDown) { sel = i; push(); drag = { i, fine: e.shiftKey }; selInfo(); draw(); } else pan = [px, py]; };
+  addEventListener('mouseup', () => { drag = null; pan = null; recompute(true); });
+  cv.onmousemove = e => { const [px, py] = mpos(e), [wx, wz] = s2w(px, py);
+    if (drag) { let [x, z] = [wx, wz]; if (drag.fine) { const p = nodes[drag.i]; x = p[0] + (wx - p[0])*0.1; z = p[1] + (wz - p[1])*0.1; } if ($('sSnap').checked) { const f = nodeFrame(drag.i), g = (+$('gap').value || 0)/100, L = nearestEdge(x, z, f.nx, f.nz, +1), Rr = nearestEdge(x, z, f.nx, f.nz, -1), c = (L && (!Rr || L.d < Rr.d)) ? L : Rr; if (c && c.d < 1.5) { const dx = x - c.p[0], dz = z - c.p[1], l = Math.hypot(dx, dz) || 1; x = c.p[0] + dx/l*g; z = c.p[1] + dz/l*g; } } nodes[drag.i] = [x, z]; recompute(); selInfo(); }
+    else if (pan) { V.x += px - pan[0]; V.y += py - pan[1]; pan = [px, py]; draw(); }
+    const ne = nearestEdge(wx, wz, 0, 0, 0, 20); hud.innerHTML = `X ${wx.toFixed(3)} · Z ${wz.toFixed(3)} m · Zoom ${V.s.toFixed(1)} px/m (${(100/V.s).toFixed(2)} cm/px)` + (ne ? ` · Rand ${(ne.d*100).toFixed(1)} cm` : ''); };
+  cv.onwheel = e => { e.preventDefault(); const [px, py] = mpos(e), k = Math.exp(-e.deltaY*0.0015), ns = Math.max(0.3, Math.min(4000, V.s*k)), [wx, wz] = s2w(px, py); V.s = ns; V.x = px - wx*V.s; V.y = py - wz*V.s; draw(); };
+  cv.ondblclick = e => { const [px, py] = mpos(e), [wx, wz] = s2w(px, py); let bi = 0, bd = 1e18; for (let i = 0; i < D.xs.length; i++) { const d = (D.xs[i]-wx)**2 + (D.zs[i]-wz)**2; if (d < bd) { bd = d; bi = i; } } if (Math.sqrt(bd)*V.s > 30*devicePixelRatio) return; push(); nodes.splice(D.seg[bi] + 1, 0, [D.xs[bi], D.zs[bi]]); sel = D.seg[bi] + 1; recompute(true); };
+  const move = (dx, dz) => { push(); nodes[sel] = [nodes[sel][0] + dx, nodes[sel][1] + dz]; recompute(true); };
+  addEventListener('keydown', e => { if (e.target.tagName === 'INPUT' && e.target.type === 'number') { if (e.key === 'Enter') { push(); nodes[sel] = [+$('nx').value, +$('nz').value]; e.target.blur(); recompute(true); } return; }
+    const st = e.altKey ? 0.001 : e.shiftKey ? 0.1 : 0.01;
+    if (e.code === 'Space') { spaceDown = true; e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { move(-st, 0); e.preventDefault(); } else if (e.key === 'ArrowRight') { move(st, 0); e.preventDefault(); } else if (e.key === 'ArrowUp') { move(0, -st); e.preventDefault(); } else if (e.key === 'ArrowDown') { move(0, st); e.preventDefault(); }
+    else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); }
+    else if (e.key === 'Tab') { e.preventDefault(); sel = (sel + (e.shiftKey ? -1 : 1) + nodes.length) % nodes.length; focus(nodes[sel][0], nodes[sel][1], Math.max(V.s, 60)); selInfo(); draw(); }
+    else if (e.key === 'Delete' || e.key === 'Backspace') { if (nodes.length > 12) { push(); nodes.splice(sel, 1); sel = Math.min(sel, nodes.length-1); recompute(true); } }
+    else if (e.key.toLowerCase() === 'i') insertAfter(); else if (e.key.toLowerCase() === 'g') { showGrid = !showGrid; draw(); } else if (e.key.toLowerCase() === 'f') { focus(nodes[sel][0], nodes[sel][1], 400); draw(); } });
+  addEventListener('keyup', e => { if (e.code === 'Space') spaceDown = false; });
+  function undo(){ if (!hist.length) return; fut.push(JSON.stringify(nodes)); nodes = JSON.parse(hist.pop()); sel = Math.min(sel, nodes.length-1); recompute(true); }
+  function redo(){ if (!fut.length) return; hist.push(JSON.stringify(nodes)); nodes = JSON.parse(fut.pop()); recompute(true); }
+  function insertAfter(){ push(); const a = nodes[sel], b = nodes[(sel+1)%nodes.length], k = D.seg.indexOf(sel), m = D.seg.lastIndexOf(sel), mid = D.xs.length ? Math.floor((k+m)/2 + (m-k)/4) : 0; nodes.splice(sel+1, 0, [D.xs[Math.min(m, mid + Math.floor((m-k)/4))] ?? (a[0]+b[0])/2, D.zs[Math.min(m, mid + Math.floor((m-k)/4))] ?? (a[1]+b[1])/2]); sel++; recompute(true); }
+  function toEdge(side){ const p = nodes[sel], f = nodeFrame(sel), c = nearestEdge(p[0], p[1], f.nx, f.nz, side); if (!c) return; push(); const dx = p[0] - c.p[0], dz = p[1] - c.p[1], l = Math.hypot(dx, dz) || 1, g = (+$('gap').value || 0)/100; nodes[sel] = [c.p[0] + dx/l*g, c.p[1] + dz/l*g]; recompute(true); }
+  $('toL').onclick = () => toEdge(+1); $('toR').onclick = () => toEdge(-1); $('undo').onclick = undo; $('redo').onclick = redo; $('fit').onclick = () => { fit(); draw(); }; $('ins').onclick = insertAfter; $('del').onclick = () => { if (nodes.length > 12) { push(); nodes.splice(sel, 1); sel = Math.min(sel, nodes.length-1); recompute(true); } };
+  $('dens').onclick = () => { push(); const out = []; for (let i = 0; i < nodes.length; i++) { out.push(nodes[i]); const a = nodes[i], b = nodes[(i+1)%nodes.length], k = D.seg.indexOf(i), m = D.seg.lastIndexOf(i); const mi = Math.floor((k+m+1)/2); out.push([D.xs[mi], D.zs[mi]]); } nodes = out; recompute(true); };
+  ['pace', 'pow'].forEach(id => $(id).oninput = () => { $('paceV').textContent = (+$('pace').value).toFixed(2); $('powV').textContent = (+$('pow').value).toFixed(2); recompute(); });
+  ['sMap', 'sEdge', 'sNodes', 'sCurv'].forEach(id => $(id).onchange = draw);
+  $('save').onclick = () => { const out = { track: TK.id, created: new Date().toISOString(), precise: true, params: params(), lapTimeEst: +ap.lapTimeEst.toFixed(2), nodes: nodes.map(p => [+p[0].toFixed(3), +p[1].toFixed(3)]) }; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(out, null, 1)], { type: 'application/json' })); a.download = TK.line; a.click(); };
+  $('load').onclick = () => $('file').click(); $('file').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { const j = JSON.parse(await f.text()); if (Array.isArray(j.nodes) && j.nodes.length >= 12) { push(); nodes = j.nodes.map(p => p.slice()); if (j.params) { $('pace').value = j.params.pace; $('pow').value = j.params.powerFactor; } recompute(true); } } catch (err) { alert('Ungueltige Datei'); } };
+  addEventListener('resize', () => { resize(); draw(); });
+  window.proEditor = { get off(){ return offPts; }, get nodes(){ return nodes; }, edge: nearestEdge, get lap(){ return ap && ap.lapTimeEst; } };
+  resize(); fit(); recompute(true);
+})();
+</script></body></html>
